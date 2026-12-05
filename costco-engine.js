@@ -211,6 +211,80 @@ function groceryList(hand, idx, ticked) {
   };
 }
 
+
+/* ---------------------------------------------------------------- banking
+
+   Surplus from a pack is stock, not loss. A 6 lb bag of thighs covers three
+   meals whether or not this fortnight cooks three, so what is left is banked
+   for an unplanned meal later — which is exactly what the source means when
+   it says "freeze extra for a later meal".
+
+   coverage is a property of the INGREDIENT at a given meal's portion size,
+   so it reads the same whether or not the current hand exploits it.         */
+
+function coverage(meal, packId, idx) {
+  var use = (meal.uses || []).filter(function (u) { return u.pack === packId; })[0];
+  if (!use) return 0;
+  if (use.covers) return use.covers;
+  var p = idx.packs[packId];
+  return Math.round(1 / portionOf(use, p)) || 1;
+}
+
+/* For each pack the plan buys: how much is used, and how much is banked.
+   `banks` on the pack says whether the surplus actually keeps. */
+function banked(hand, idx, ticked) {
+  var dem = demand(hand, idx, ticked, false);
+  var need = packsNeeded(dem);
+  var out = [];
+  Object.keys(need).forEach(function (id) {
+    var p = idx.packs[id] || { name: id };
+    var spare = need[id] - dem[id];
+    if (spare <= 0.001) return;
+    var oneMeal = smallestPortion(hand, idx, id);
+    out.push({
+      id: id, name: p.name, size: p.size,
+      sparePacks: Math.round(spare * 100) / 100,
+      /* how many more meals of this kind the spare would cover */
+      spareMeals: oneMeal ? Math.floor(spare / oneMeal + 1e-9) : 0,
+      keeps: p.banks === true,
+      unknown: p.banks == null
+    });
+  });
+  return out.sort(function (a, b) { return b.spareMeals - a.spareMeals; });
+}
+
+function smallestPortion(hand, idx, packId) {
+  var best = 0;
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    (meal.uses || []).forEach(function (u) {
+      if (u.pack !== packId) return;
+      var v = portionOf(u, idx.packs[packId]);
+      if (!best || v < best) best = v;
+    });
+  });
+  return best;
+}
+
+/* The source curates which leftovers are worth mentioning — all of them sit on
+   drivers (tenderloin, shrimp, beef), never on staples. Quote those rather
+   than computing fractions, which would report 7/8 of a pasta pack as news. */
+function leftoverNotes(hand, idx) {
+  var seen = {}, out = [];
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    (meal.uses || []).forEach(function (u) {
+      if (!u.leftover || seen[u.pack + u.leftover]) return;
+      seen[u.pack + u.leftover] = 1;
+      var p = idx.packs[u.pack] || { name: u.pack };
+      out.push({ pack: u.pack, name: p.name, note: u.leftover, keeps: p.banks === true });
+    });
+  });
+  return out;
+}
+
 function byAisleThenName(a, b) {
   return a.aisle.localeCompare(b.aisle) || a.name.localeCompare(b.name);
 }
@@ -218,6 +292,7 @@ function byAisleThenName(a, b) {
 function round(n) { return Math.round(n * 100) / 100; }
 
 var api = { index: index, demand: demand, packsNeeded: packsNeeded,
+            coverage: coverage, banked: banked, leftoverNotes: leftoverNotes,
             tripCost: tripCost, marginalCost: marginalCost,
             overlapShare: overlapShare, nightsCovered: nightsCovered,
             groceryList: groceryList, portionOf: portionOf };

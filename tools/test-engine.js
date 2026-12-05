@@ -92,5 +92,56 @@ console.log(`  Costco run $${t.costco}, enhancements $${t.enhancements}, total $
 console.log(`  nights covered ${E.nightsCovered(hand, real)}`);
 hand.forEach(h => console.log(`  marginal: ${real.meals[h].name} $${E.marginalCost(hand, h, real)}`));
 
+
+/* ---- banking: surplus is stock, not loss ---- */
+console.log('\nBanking (surplus as stock)');
+{
+  const bank = {
+    packs: [
+      { id: 'thighs',  name: 'Thighs',  price: 18, covers: 3, banks: true },
+      { id: 'lettuce', name: 'Lettuce', price: 4,  covers: 3, banks: false },
+      { id: 'mystery', name: 'Mystery', price: 5,  covers: 2 }
+    ],
+    meals: [
+      { id: 'x', name: 'X', nights: 2,
+        /* 1/3 as the parser emits it; 0.34 would contradict covers:3 and
+           really would leave room for only one more meal */
+        uses: [{ pack: 'thighs', portion: 0.3333, covers: 3 },
+               { pack: 'lettuce', portion: 0.3333 },
+               { pack: 'mystery', portion: 0.5 }] }
+    ]
+  };
+  const bi = E.index(bank);
+  is('coverage is intrinsic, not hand-relative', E.coverage(bi.meals.x, 'thighs', bi), 3);
+  const b = E.banked(['x'], bi);
+  const thighs = b.find(r => r.id === 'thighs');
+  is('one meal of a 3-meal bag banks 2 more', thighs.spareMeals, 2);
+  is('and the source says it keeps', thighs.keeps, true);
+  is('lettuce surplus does not keep', b.find(r => r.id === 'lettuce').keeps, false);
+  is('an unflagged pack is unknown, not assumed', b.find(r => r.id === 'mystery').unknown, true);
+}
+{
+  /* and against the real data, where portions come from "supports N meals" */
+  const real = E.index(JSON.parse(require('fs').readFileSync(__dirname + '/../data/costco.json','utf8')));
+  const b = E.banked(['chicken-black-bean-rice-bowls'], real);
+  is('a 6 lb bag of thighs used once banks 2 more meals',
+     b.find(r => r.id === 'boneless-skinless-chicken-thighs').spareMeals, 2);
+  is('the cucumber 3-pack is fully used, so it does not bank',
+     b.some(r => r.id === 'cucumber'), false);
+}
+
+/* ---- leftover notes come from the source, not from arithmetic ---- */
+console.log('\nLeftover notes are quoted, not computed');
+{
+  const real = E.index(JSON.parse(require('fs').readFileSync(__dirname + '/../data/costco.json','utf8')));
+  const hand = ['pork-tenderloin-tacos-with-corn-salsa', 'turkey-chili-with-rice-beans-corn',
+                'lentil-bolognese-with-spaghetti-carrots-peas'];
+  const notes = E.leftoverNotes(hand, real);
+  is('only the curated ones surface', notes.map(n => `${n.name}: ${n.note}`),
+     ['Pork Tenderloin: freeze 1 tenderloin for a later meal',
+      'Ground Turkey, 93% Lean: 1.5 lb left']);
+  is('no staple sneaks in', notes.some(n => /Pasta|Rice|Tomatoes/.test(n.name)), false);
+  is('the tenderloin is known to keep', notes[0].keeps, true);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
