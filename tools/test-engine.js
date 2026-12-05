@@ -94,12 +94,12 @@ hand.forEach(h => console.log(`  marginal: ${real.meals[h].name} $${E.marginalCo
 
 
 /* ---- banking: surplus is stock, not loss ---- */
-console.log('\nBanking (surplus as stock)');
+console.log('\nThe extra (surplus as stock)');
 {
   const bank = {
     packs: [
-      { id: 'thighs',  name: 'Thighs',  price: 18, covers: 3, banks: true },
-      { id: 'lettuce', name: 'Lettuce', price: 4,  covers: 3, banks: false },
+      { id: 'thighs',  name: 'Thighs',  price: 18, covers: 3, keeps: true, packLabel: '6 lb pack' },
+      { id: 'lettuce', name: 'Lettuce', price: 4,  covers: 3, keeps: false },
       { id: 'mystery', name: 'Mystery', price: 5,  covers: 2 }
     ],
     meals: [
@@ -113,9 +113,10 @@ console.log('\nBanking (surplus as stock)');
   };
   const bi = E.index(bank);
   is('coverage is intrinsic, not hand-relative', E.coverage(bi.meals.x, 'thighs', bi), 3);
-  const b = E.banked(['x'], bi);
+  const b = E.extra(['x'], bi);
   const thighs = b.find(r => r.id === 'thighs');
-  is('one meal of a 3-meal bag banks 2 more', thighs.spareMeals, 2);
+  is('one meal of a 3-meal bag leaves 2 more', thighs.extraMeals, 2);
+  is('and says so in plain words', thighs.label, 'Leaves 4 lb extra');
   is('and the source says it keeps', thighs.keeps, true);
   is('lettuce surplus does not keep', b.find(r => r.id === 'lettuce').keeps, false);
   is('an unflagged pack is unknown, not assumed', b.find(r => r.id === 'mystery').unknown, true);
@@ -123,14 +124,17 @@ console.log('\nBanking (surplus as stock)');
 {
   /* and against the real data, where portions come from "supports N meals" */
   const real = E.index(JSON.parse(require('fs').readFileSync(__dirname + '/../data/costco.json','utf8')));
-  const b = E.banked(['chicken-black-bean-rice-bowls'], real);
-  is('a 6 lb bag of thighs used once banks 2 more meals',
-     b.find(r => r.id === 'boneless-skinless-chicken-thighs').spareMeals, 2);
+  const b = E.extra(['chicken-black-bean-rice-bowls'], real);
+  const th = b.find(r => r.id === 'boneless-skinless-chicken-thighs');
+  is('a 6 lb bag of thighs used once leaves 2 more meals', th.extraMeals, 2);
+  is('phrased against the real pack', th.label, 'Leaves 4 lb extra');
   /* 2 of a 3-count bag really does leave one, now that portions come from
      amount over pack size rather than 1/supports */
   is('2 cucumbers of a 3-pack leaves one', b.some(r => r.id === 'cucumber'), true);
   is('but whether a spare cucumber keeps is unknown, not assumed',
      b.find(r => r.id === 'cucumber').unknown, true);
+  is('a counted pack is phrased in units, not pounds',
+     b.find(r => r.id === 'cucumber').label, 'Leaves 1 extra');
 
   /* the prices gave a second, independent check on portions */
   const salmon = JSON.parse(require('fs').readFileSync(__dirname + '/../data/costco.json','utf8'))

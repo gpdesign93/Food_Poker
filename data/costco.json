@@ -21,7 +21,7 @@
       "priceSource": "Verified - Tasting Table, 2026, also $20.99 in The Kitchn",
       "verified": true,
       "price": 24.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "carrots",
@@ -35,7 +35,7 @@
       "priceSource": "Verified - Costco online snapshot, Nov 2026",
       "verified": true,
       "price": 7.59,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-broccoli-florets",
@@ -49,7 +49,7 @@
       "priceSource": "Verified - Mashed / Costco Columbus, 2026",
       "verified": true,
       "price": 11.11,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "bell-peppers",
@@ -63,7 +63,7 @@
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
       "price": 7.5,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-corn",
@@ -77,7 +77,7 @@
       "priceSource": "Estimate - priced as Frozen Mixed Vegetables, 5 lb $10.20, verified",
       "verified": false,
       "price": 10.2,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "shredded-cheddar-cheese",
@@ -91,7 +91,7 @@
       "priceSource": "Estimate - planning price, pack price not verified",
       "verified": false,
       "priceNote": "planning estimate, no pack price given",
-      "banks": null
+      "keeps": null
     },
     {
       "id": "boneless-skinless-chicken-thighs",
@@ -105,7 +105,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 14.94,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "canned-crushed-tomatoes",
@@ -119,7 +119,7 @@
       "priceSource": "Verified - BeefSteakVeg pantry staples, 2026",
       "verified": true,
       "price": 9.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-green-beans",
@@ -133,7 +133,7 @@
       "priceSource": "Verified - Mashed / Costco Columbus, 2026, same as broccoli",
       "verified": true,
       "price": 11.11,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "flour-tortillas",
@@ -147,7 +147,7 @@
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
       "price": 6,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-edamame",
@@ -161,7 +161,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 8.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "shredded-mozzarella-cheese",
@@ -175,7 +175,7 @@
       "priceSource": "Estimate - planning price, pack price not verified",
       "verified": false,
       "priceNote": "planning estimate, no pack price given",
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-peas",
@@ -189,7 +189,7 @@
       "priceSource": "Estimate - range $5.97-$9.29 for 5 lb, 2026",
       "verified": false,
       "price": 7,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-stir-fry-vegetables",
@@ -203,7 +203,7 @@
       "priceSource": "Verified - Tasting Table, 2026",
       "verified": true,
       "price": 10.59,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "greek-yogurt-plain-nonfat",
@@ -217,7 +217,7 @@
       "priceSource": "Verified - GrabGuides 2026 list, also $8.99 for 3 lb in PNW",
       "verified": true,
       "price": 6.5,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "pasta-penne",
@@ -231,7 +231,7 @@
       "priceSource": "Verified - Tasting Table, Barilla penne 8-pack, 2026",
       "verified": true,
       "price": 9.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "ground-beef-85-lean",
@@ -245,7 +245,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 21.96,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "pasta-spaghetti",
@@ -259,7 +259,7 @@
       "priceSource": "Verified - Tasting Table, Barilla pasta 8-pack, 2026",
       "verified": true,
       "price": 9.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "sweet-potatoes",
@@ -273,7 +273,7 @@
       "priceSource": "Verified - RetailShout, Nov 2026",
       "verified": true,
       "price": 2.26,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "canned-black-beans",
@@ -287,7 +287,7 @@
       "priceSource": "Verified - Tasting Table, Goya 8-pack, 2026",
       "verified": true,
       "price": 8.49,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "canned-chickpeas",
@@ -301,7 +301,7 @@
       "priceSource": "Estimate - priced as Canned Black Beans, same can size",
       "verified": false,
       "price": 8.49,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "cucumber",
@@ -315,7 +315,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 2.25,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "ground-turkey-93-lean",
@@ -329,7 +329,7 @@
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
       "price": 17,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "italian-sausage-mild",
@@ -343,7 +343,7 @@
       "priceSource": "Verified - DiningAndCooking, Kirkland Mild Italian Sausage $10.99, 2026",
       "verified": true,
       "price": 10.99,
-      "banks": true
+      "keeps": true
     },
     {
       "id": "quinoa",
@@ -357,7 +357,7 @@
       "priceSource": "Verified - AislePrompt 2026 haul, also $9.99 in BeefSteakVeg",
       "verified": true,
       "price": 12,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "russet-potatoes",
@@ -371,7 +371,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 8,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "salsa-mild",
@@ -385,7 +385,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 4,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "dry-lentils",
@@ -399,7 +399,7 @@
       "priceSource": "Verified - CalculatorProtein, 2026, 1 lb bag about $1.99",
       "verified": true,
       "price": 1.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "eggs",
@@ -413,7 +413,7 @@
       "priceSource": "Verified - Tasting Table, Boston-area Costco, 2026, also $7.49 for 24 in PNW",
       "verified": true,
       "price": 4.89,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-cauliflower-florets",
@@ -427,7 +427,7 @@
       "priceSource": "Estimate - priced as Frozen Broccoli Florets, same pack",
       "verified": false,
       "price": 11.11,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "canned-pinto-beans",
@@ -441,7 +441,7 @@
       "priceSource": "Estimate - priced as Canned Black Beans, same can size",
       "verified": false,
       "price": 8.49,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-salmon-fillets",
@@ -455,7 +455,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 29.97,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-shrimp-raw",
@@ -469,7 +469,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 14.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "apples",
@@ -483,7 +483,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 7.5,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "pork-loin-boneless",
@@ -497,7 +497,7 @@
       "priceSource": "Verified - ThePricer, Costco boneless loin $2.48-$3.10/lb, 2026",
       "verified": true,
       "price": 23.46,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "rotisserie-chicken",
@@ -511,7 +511,7 @@
       "priceSource": "Verified - multiple 2026 sources, $4.99 each",
       "verified": true,
       "price": 4.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "bacon",
@@ -525,7 +525,7 @@
       "priceSource": "Verified - SugarFreeChic, Kirkland bacon 4 lb under $20, June 2026",
       "verified": true,
       "price": 19,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "canned-tuna",
@@ -539,7 +539,7 @@
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
       "price": 14.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "indian-curry-sauce-mild-jarred",
@@ -553,7 +553,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 8,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "frozen-mixed-vegetables",
@@ -567,7 +567,7 @@
       "priceSource": "Verified - MoneyLion, Kirkland Organic Mixed Vegetables 5 lb $10.20, 2026",
       "verified": true,
       "price": 10.2,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "milk-whole",
@@ -581,7 +581,7 @@
       "priceSource": "Verified - Tasting Table, Kirkland whole milk $3.69/gallon, 2026",
       "verified": true,
       "price": 3.69,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "naan-bread",
@@ -595,7 +595,7 @@
       "priceSource": "Estimate - planning price",
       "verified": false,
       "price": 8,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "pork-tenderloin",
@@ -611,7 +611,7 @@
       "pricePerLb": 2.99,
       "priceNote": "sold by weight, no fixed pack price",
       "soldByWeight": true,
-      "banks": true
+      "keeps": true
     },
     {
       "id": "sliced-bread-whole-wheat",
@@ -625,7 +625,7 @@
       "priceSource": "Verified - Tasting Table, Pepperidge Farm 2-loaf pack $5.79, 2026",
       "verified": true,
       "price": 5.79,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "alfredo-sauce-jarred",
@@ -639,7 +639,7 @@
       "priceSource": "Verified - DiningAndCooking, Rao's Alfredo Sauce $10.99, 2026",
       "verified": true,
       "price": 10.99,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "cheese-tortellini-refrigerated",
@@ -653,7 +653,7 @@
       "unitPrice": "$13.99 / pack",
       "priceSource": "Verified - Durham Deal Drop, Costco Olivieri tortellini $13.99, Nov 2026",
       "verified": true,
-      "banks": null
+      "keeps": null
     },
     {
       "id": "pork-loin-top-loin-chops-boneless",
@@ -669,7 +669,7 @@
       "pricePerLb": 2.99,
       "priceNote": "sold by weight, no fixed pack price",
       "soldByWeight": true,
-      "banks": true
+      "keeps": true
     }
   ],
   "meals": [

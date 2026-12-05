@@ -241,14 +241,14 @@ meals.forEach((m) => {
   if (m.uses.some((u) => u.pack === 'bell-peppers') && !m.note) m.note = PEPPER;
 });
 
-/* Whether a pack's SURPLUS keeps - distinct from whether the cooked MEAL
+/* Whether a pack's leftover keeps - distinct from whether the cooked MEAL
    freezes, which the ratings give per meal. Only the source's own "freeze
    the extra" wording is evidence; everything else stays unknown. */
-packs.forEach((p) => { p.banks = null; });
+packs.forEach((p) => { p.keeps = null; });
 meals.forEach((m) => m.uses.forEach((u) => {
   if (!u.leftover) return;
   const pack = [...packs.values()].find((p) => p.id === u.pack);
-  if (pack && /freeze/i.test(u.leftover)) pack.banks = true;
+  if (pack && /freeze/i.test(u.leftover)) pack.keeps = true;
 }));
 
 /* ---------- 7. emit ------------------------------------------------------- */

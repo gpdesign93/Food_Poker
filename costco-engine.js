@@ -212,12 +212,12 @@ function groceryList(hand, idx, ticked) {
 }
 
 
-/* ---------------------------------------------------------------- banking
+/* ---------------------------------------------------------------- the extra
 
    Surplus from a pack is stock, not loss. A 6 lb bag of thighs covers three
-   meals whether or not this fortnight cooks three, so what is left is banked
-   for an unplanned meal later — which is exactly what the source means when
-   it says "freeze extra for a later meal".
+   meals whether or not this fortnight cooks three, so what is left over is
+   there for an unplanned meal later — which is exactly what the source means
+   when it says "freeze extra for a later meal".
 
    coverage is a property of the INGREDIENT at a given meal's portion size,
    so it reads the same whether or not the current hand exploits it.         */
@@ -230,9 +230,10 @@ function coverage(meal, packId, idx) {
   return Math.round(1 / portionOf(use, p)) || 1;
 }
 
-/* For each pack the plan buys: how much is used, and how much is banked.
-   `banks` on the pack says whether the surplus actually keeps. */
-function banked(hand, idx, ticked) {
+/* For each pack the plan buys: how much is used, and how much is left over.
+   `keeps` on the pack says whether that extra actually survives. Each row
+   carries the sentence to show, so the wording stays in one place. */
+function extra(hand, idx, ticked) {
   var dem = demand(hand, idx, ticked, false);
   var need = packsNeeded(dem);
   var out = [];
@@ -241,16 +242,39 @@ function banked(hand, idx, ticked) {
     var spare = need[id] - dem[id];
     if (spare <= 0.001) return;
     var oneMeal = smallestPortion(hand, idx, id);
+    var extraMeals = oneMeal ? Math.floor(spare / oneMeal + 1e-9) : 0;
     out.push({
       id: id, name: p.name, size: p.size,
-      sparePacks: Math.round(spare * 100) / 100,
-      /* how many more meals of this kind the spare would cover */
-      spareMeals: oneMeal ? Math.floor(spare / oneMeal + 1e-9) : 0,
-      keeps: p.banks === true,
-      unknown: p.banks == null
+      extraPacks: Math.round(spare * 100) / 100,
+      extraMeals: extraMeals,
+      label: extraLabel(p, spare, extraMeals),
+      keeps: p.keeps === true,
+      unknown: p.keeps == null
     });
   });
-  return out.sort(function (a, b) { return b.spareMeals - a.spareMeals; });
+  return out.sort(function (a, b) { return b.extraMeals - a.extraMeals; });
+}
+
+/* "Leaves 1 lb extra" where the pack states a weight, otherwise fall back to
+   meals, then to packs. Never invent a unit the pack does not give. */
+function extraLabel(pack, spare, extraMeals) {
+  var lb = (pack.packLabel || pack.size || '').match(/([\d.]+)\s*lb/);
+  if (lb) {
+    var amount = spare * +lb[1];
+    return 'Leaves ' + trim(amount) + ' lb extra';
+  }
+  var ct = (pack.packLabel || pack.size || '').match(/([\d.]+)[- ](?:pack|count)/);
+  if (ct) {
+    var n = Math.round(spare * +ct[1]);
+    if (n >= 1) return 'Leaves ' + n + ' extra';
+  }
+  if (extraMeals >= 1) return 'Leaves enough for ' + extraMeals +
+                              (extraMeals === 1 ? ' more meal' : ' more meals');
+  return 'Leaves ' + trim(spare) + ' of a pack extra';
+}
+
+function trim(n) {
+  return (Math.round(n * 100) / 100).toString().replace(/\.00?$/, '');
 }
 
 function smallestPortion(hand, idx, packId) {
@@ -279,7 +303,7 @@ function leftoverNotes(hand, idx) {
       if (!u.leftover || seen[u.pack + u.leftover]) return;
       seen[u.pack + u.leftover] = 1;
       var p = idx.packs[u.pack] || { name: u.pack };
-      out.push({ pack: u.pack, name: p.name, note: u.leftover, keeps: p.banks === true });
+      out.push({ pack: u.pack, name: p.name, note: u.leftover, keeps: p.keeps === true });
     });
   });
   return out;
@@ -292,7 +316,7 @@ function byAisleThenName(a, b) {
 function round(n) { return Math.round(n * 100) / 100; }
 
 var api = { index: index, demand: demand, packsNeeded: packsNeeded,
-            coverage: coverage, banked: banked, leftoverNotes: leftoverNotes,
+            coverage: coverage, extra: extra, leftoverNotes: leftoverNotes,
             tripCost: tripCost, marginalCost: marginalCost,
             overlapShare: overlapShare, nightsCovered: nightsCovered,
             groceryList: groceryList, portionOf: portionOf };
