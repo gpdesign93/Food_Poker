@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Food Poker — Costco dataset",
+  "description": "Two tables: packs (things you buy) and meals (cards you deal). Meals reference packs by id and say what fraction of a pack they consume, which is what makes bulk coordination and trip costing computable.",
+  "type": "object",
+  "required": ["meals"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "packs": {
+      "type": "array",
+      "description": "Purchasable units. One pack = one thing that goes in the cart.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id":    { "type": "string", "description": "slug, referenced by meals[].uses[].pack" },
+          "name":  { "type": "string", "description": "as it reads on a shopping list" },
+          "store": { "type": "string", "default": "costco", "description": "costco | grocery | pantry — drives list grouping" },
+          "aisle": { "type": "string", "description": "optional; groups the shopping list" },
+          "price": { "type": "number", "description": "price for ONE pack, in dollars" },
+          "size":  { "type": "string", "description": "human label, e.g. '6 lb bag', '2 x 3 lb' " },
+          "covers": { "type": "number", "description": "roughly how many meals one pack serves. The bulk signal. Used as the default portion (1/covers) when a meal does not give one." },
+          "perishable": { "type": "boolean", "description": "true = should be used early in the fortnight" },
+          "freezes": { "type": "boolean", "description": "true = safe to split across both weeks" }
+        }
+      }
+    },
+    "meals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "id":     { "type": "string" },
+          "name":   { "type": "string" },
+          "costco": { "type": "boolean", "description": "true = a Costco-sourced meal. Costco mode favours these." },
+          "nights": { "type": "number", "default": 2, "description": "how many dinners this stretches to. The whole point of the fortnight maths." },
+          "effort":     { "type": "integer", "minimum": 1, "maximum": 5 },
+          "indulgence": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "health":     { "type": "integer", "minimum": 0, "maximum": 100 },
+          "rating":     { "type": "integer", "minimum": 1, "maximum": 5 },
+          "chips":      { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+          "uses": {
+            "type": "array",
+            "description": "Packs this meal draws on. Two meals naming the same pack is the overlap the app exploits.",
+            "items": {
+              "type": "object",
+              "required": ["pack"],
+              "properties": {
+                "pack":    { "type": "string", "description": "a packs[].id" },
+                "portion": { "type": "number", "exclusiveMinimum": 0, "description": "fraction of one pack consumed, e.g. 0.5. Defaults to 1/covers." }
+              }
+            }
+          },
+          "alsoNeeds": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Non-pack odds and ends — the existing 'notable' list. Free text is fine."
+          },
+          "cost": { "type": "number", "description": "Optional hand estimate. Ignored when uses[] can derive a real figure." },
+          "dateNight": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
