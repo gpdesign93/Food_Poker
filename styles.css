@@ -19,6 +19,15 @@
 
   --gold:#e7b45a;
   --red:#d8543f;
+  /* The accent never travels alone: text that sits ON it, and the dark
+     tint that pairs with it. Tokenising them is what lets Costco mode
+     re-point one accent and carry every control with it. */
+  --on-accent:#241a06;
+  --accent-soft:#3d2c10;
+  --accent-deep:#9a6f1f;
+  --accent-lo:#f2c56d;
+  --accent-hi:#dda23f;
+  --data:var(--gold);
   --green:#5fbf8b;
   --amber:#e2a13c;
 
@@ -78,7 +87,7 @@ button, input, .tab, .pchip { touch-action:manipulation; }
 .pip {
   display:grid; place-items:center;
   width:26px; height:26px; border-radius:8px;
-  background:var(--gold); color:#20180a; font-size:15px;
+  background:var(--gold); color:var(--on-accent); font-size:15px;
   line-height:1.05;                 /* centres the ♠ in the tile */
   box-shadow:0 2px 10px rgba(231,180,90,.28);
 }
@@ -110,7 +119,7 @@ button, input, .tab, .pchip { touch-action:manipulation; }
   gap:12px; margin-bottom:10px;
 }
 .rule-head label { font-size:14px; font-weight:650; color:var(--ink-dim); }
-.rule-val { font-size:14px; font-weight:700; color:var(--gold); text-align:right; }
+.rule-val { font-size:14px; font-weight:700; color:var(--data); text-align:right; }
 
 .ends {
   display:flex; justify-content:space-between;
@@ -162,7 +171,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
 }
 /* :active is the only press feedback left once the tap highlight is off,
    so make it unmissable rather than a faint tint */
-.step:active { background:var(--gold); color:#241a06; transform:scale(.92); }
+.step:active { background:var(--gold); color:var(--on-accent); transform:scale(.92); }
 .step-val {
   flex:1; text-align:center; font-size:20px; font-weight:800;
   font-variant-numeric:tabular-nums;
@@ -205,7 +214,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   display:inline-flex; align-items:center; gap:6px;
 }
 .pchip:active { transform:scale(.96); }
-.pchip.on { background:#3d2c10; border-color:var(--gold); color:var(--gold); }
+.pchip.on { background:var(--accent-soft); border-color:var(--gold); color:var(--gold); }
 .pchip.on::before { content:"\2713"; font-weight:900; }
 /* toggle */
 .toggle {
@@ -224,7 +233,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   width:24px; height:24px; border-radius:50%;
   background:var(--ink-faint); transition:transform .2s cubic-bezier(.3,1.4,.5,1), background .18s;
 }
-.toggle input:checked + .track { background:#3d2c10; border-color:var(--gold); }
+.toggle input:checked + .track { background:var(--accent-soft); border-color:var(--gold); }
 .toggle input:checked + .track .thumb { transform:translateX(22px); background:var(--gold); }
 .toggle input:focus-visible + .track { outline:2px solid var(--gold); outline-offset:3px; }
 .toggle-text strong { display:block; font-size:15px; }
@@ -238,14 +247,14 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
      so name it rather than letting 800 synthesise a fake bold */
   font-family:var(--display);
   font-size:19px; font-weight:700; letter-spacing:.01em;
-  color:#241a06;
-  background:linear-gradient(180deg,#f2c56d,#dda23f);
-  box-shadow:0 6px 0 #9a6f1f, 0 12px 26px rgba(0,0,0,.42);
+  color:var(--on-accent);
+  background:linear-gradient(180deg,var(--accent-lo),var(--accent-hi));
+  box-shadow:0 6px 0 var(--accent-deep), 0 12px 26px rgba(0,0,0,.42);
   transition:transform .09s, box-shadow .09s;
 }
 .deal-btn:active {
   transform:translateY(5px);
-  box-shadow:0 1px 0 #9a6f1f, 0 6px 14px rgba(0,0,0,.4);
+  box-shadow:0 1px 0 var(--accent-deep), 0 6px 14px rgba(0,0,0,.4);
 }
 .deal-hint { margin:10px 0 0; font-size:12.5px; color:var(--ink-faint); min-height:1em; }
 
@@ -381,7 +390,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   color:var(--ink-faint);
   transition:border-color .15s, color .15s, background .15s;
 }
-.add-card:active { border-color:var(--gold); color:var(--gold); background:rgba(61,44,16,.4); }
+.add-card:active { border-color:var(--gold); color:var(--gold); background:var(--accent-soft); }
 .add-plus { font-size:32px; line-height:1; font-weight:300; }
 .add-label { font-size:12.5px; font-weight:650; letter-spacing:.01em; }
 
@@ -396,7 +405,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
 }
 .tool:active { background:var(--line); }
-.tool.on { background:#3d2c10; border-color:var(--gold); color:var(--gold); }
+.tool.on { background:var(--accent-soft); border-color:var(--gold); color:var(--gold); }
 
 /* ------------------------------- bank --------------------------- */
 .bank-tools { display:flex; gap:10px; padding:2px 0 12px; }
@@ -414,7 +423,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   color:var(--ink); font-size:15px; font-weight:650; white-space:nowrap;
 }
 .pill-btn:active { transform:scale(.97); }
-.pill-btn.primary { background:var(--gold); border-color:var(--gold); color:#241a06; font-weight:800; }
+.pill-btn.primary { background:var(--gold); border-color:var(--gold); color:var(--on-accent); font-weight:800; }
 .pill-btn.danger { color:var(--red); border-color:#4a2a24; }
 .pill-btn.wide { width:100%; margin-top:14px; }
 
@@ -472,7 +481,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
 .box {
   flex:0 0 auto; width:24px; height:24px; border-radius:7px;
   border:2px solid var(--ink-faint); display:grid; place-items:center;
-  color:#241a06; font-size:14px; font-weight:900; transition:.15s;
+  color:var(--on-accent); font-size:14px; font-weight:900; transition:.15s;
 }
 .shop-item input:checked ~ .box { background:var(--gold); border-color:var(--gold); }
 .shop-item input:not(:checked) ~ .box { color:transparent; }
@@ -943,3 +952,95 @@ body.is-costco { padding-bottom: calc(150px + var(--safe-b)); }
 #mealSheet .use-name { flex: 1 1 auto; }
 #mealSheet .use-amt { flex: 0 0 auto; margin-left: auto; font-variant-numeric: tabular-nums; }
 #mealSheet .use-share { flex: 1 0 100%; font-style: italic; }
+
+/* ================================================================
+   Costco mode colours
+
+   Costco's own logo standards give PMS 186 for the red and PMS 286 for
+   the blue; those convert to #C8102E and #0033A0. The darker PMS blue is
+   unreadable on the felt, so a lifted blue carries it on dark ground.
+   These are the store's colours used to say which store the plan is for
+   — the app's own wordmark and spade stay as they are.
+
+   Re-pointing --gold is what does the work: every control that reads the
+   accent token follows, which is most of them. The three collisions that
+   follow are the ones a swapped accent genuinely breaks.
+   ================================================================ */
+
+body.is-costco {
+  --gold:        #e0203f;
+  --on-accent:   #ffffff;
+  --accent-soft: #3d1017;
+  --accent-deep: #8d0b20;
+  --accent-lo:   #e0203f;
+  --accent-hi:   #C8102E;
+  --data:        #4d86e8;
+}
+
+/* over budget was --red, which against a red accent stops reading as a
+   warning at all — amber is the only warm colour left that still alarms */
+body.is-costco #tripCost.over { color: var(--amber); }
+
+/* the shopping-list count sat on --red too, beside a now-red active tab */
+body.is-costco .tab-badge { background: var(--cq-blue, #0033A0); }
+
+/* the pip keeps its gold glow halo unless told otherwise */
+body.is-costco .pip { box-shadow: 0 2px 10px rgba(200, 16, 46, .35); }
+
+/* data accents: the blue carries the figures and the section labels */
+body.is-costco .shop-head,
+body.is-costco #mealSheet .need-title,
+body.is-costco .pantry-group-head span { color: var(--data); }
+body.is-costco .trip { border-top: 2px solid var(--accent-hi); }
+
+/* ---- the price point, per card ----
+
+   The dataset splits cleanly into three bands of thirty: under $15,
+   $15-20 and $20-25. So the glyph is the data, not a label invented for
+   the UI, and a tap always has thirty meals to draw from. */
+
+.cost-price .tier-on  { color: var(--card-ink); }
+.cost-price .tier-off { color: #cbc2ab; }
+.cost-price .tier-sep { color: var(--card-ink-dim); margin: 0 3px; }
+.price-btn {
+  font: inherit; color: inherit; padding: 3px 5px; margin: -3px -5px;
+  border-radius: 7px; display: inline-flex; align-items: baseline;
+}
+.price-btn:active { background: rgba(0, 0, 0, .08); }
+
+.price-pop {
+  position: absolute; left: 7px; right: 7px; bottom: 7px; z-index: 6;
+  background: var(--card-ink); border-radius: 11px; padding: 5px;
+  display: flex; gap: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
+  animation: popIn .13s ease both;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(6px); } }
+.price-pop button {
+  flex: 1; min-height: 38px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .5px;
+  color: #e7e0cf; background: rgba(255, 255, 255, .09);
+}
+.price-pop button.on { background: var(--gold); color: var(--on-accent); }
+.price-pop button:active { transform: scale(.94); }
+
+/* the sheet repeats the three bands, spelled out */
+#mealSheet .tierrow { display: flex; gap: 6px; margin-top: 2px; }
+#mealSheet .tierrow button {
+  flex: 1; min-height: 50px; border-radius: 11px;
+  background: var(--felt-0); border: 1px solid var(--line); color: var(--ink-dim);
+  display: flex; flex-direction: column; gap: 1px;
+  align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800;
+}
+#mealSheet .tierrow button.on {
+  background: var(--gold); border-color: var(--gold); color: var(--on-accent);
+}
+#mealSheet .tierrow small { font-size: 9.5px; font-weight: 500; opacity: .8; }
+
+/* The mode pill carries the brand itself, so switching mode is visibly a
+   change of store and not just a change of deck. */
+body.is-costco .mode-seg .seg-btn.is-on {
+  background: var(--accent-hi);
+  color: #fff;
+}

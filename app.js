@@ -557,7 +557,11 @@ function buildSlot(slot) {
   var slotEl = document.createElement('div');
   slotEl.className = 'slot' + (slot.locked ? ' locked' : '');
 
-  slotEl.appendChild(cardEl(meal, slot.isDate));
+  var card = cardEl(meal, slot.isDate);
+  slotEl.appendChild(card);
+  card.addEventListener('pricetier', function (e) {
+    retierSlot(slot, slotEl, e.detail);
+  });
 
   var tools = document.createElement('div');
   tools.className = 'slot-tools';
@@ -1502,8 +1506,14 @@ function init() {
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSheets();
+    if (e.key === 'Escape') { closePricePop(); closeSheets(); }
   });
+
+  document.addEventListener('click', function (e) {
+    if (!pricePopEl) return;
+    if (e.target.closest('.price-pop, .price-btn')) return;
+    closePricePop();
+  }, true);
 }
 
 
@@ -1566,12 +1576,26 @@ function handMeals(except) {
 /* The first pack a meal leans on for protein. The dataset names the
    protein ingredients in order, so the first use that matches one of them
    is the main. */
-var PROTEIN_RE = /chicken|beef|turkey|pork|bacon|sausage|salmon|shrimp|tuna|egg|lentil|chickpea|bean|tofu|edamame/;
+/* Families, not pack ids. Pork loin, pork tenderloin and loin chops are
+   three packs but one meat, and a hand of all three reads as three pork
+   dinners however the data files them. */
+var PROTEIN_FAMILY = [
+  [/pork|sausage/,                  'pork'],
+  [/chicken/,                       'chicken'],
+  [/beef/,                          'beef'],
+  [/turkey/,                        'turkey'],
+  [/bacon/,                         'bacon'],
+  [/salmon|shrimp|tuna/,            'seafood'],
+  [/egg/,                           'egg'],
+  [/lentil|chickpea|bean|edamame|tofu/, 'legume']
+];
 
 function mainProtein(meal) {
   var uses = meal.uses || [];
   for (var i = 0; i < uses.length; i++) {
-    if (PROTEIN_RE.test(uses[i].pack)) return uses[i].pack;
+    for (var f = 0; f < PROTEIN_FAMILY.length; f++) {
+      if (PROTEIN_FAMILY[f][0].test(uses[i].pack)) return PROTEIN_FAMILY[f][1];
+    }
   }
   return null;
 }
@@ -1611,9 +1635,11 @@ function costcoWeight(meal, o) {
   var over = meal.indulgence - (ceiling + 0.6);
   if (over > 0) w *= Math.exp(-(over * over) * 2.2);
 
-  var targetPrice = 8 + (o.price / 100) * 20;
-  var dp = (meal.price - targetPrice) / 6.5;
-  w *= Math.exp(-(dp * dp) / 2);
+  if (!o.tierPicked) {
+    var targetPrice = 8 + (o.price / 100) * 20;
+    var dp = (meal.price - targetPrice) / 6.5;
+    w *= Math.exp(-(dp * dp) / 2);
+  }
 
   if (o.soFar.length) {
     var share = CostcoEngine.overlapShare(meal, o.soFar, o.idx);
@@ -1705,6 +1731,26 @@ function shortName(meal) {
   return (sp > 12 ? cut.slice(0, sp) : cut) + '\u2026';
 }
 
+/* The source bands the 90 meals into three thirties: under $15, $15-20,
+   $20-25. The glyph is that band, so it is data rather than a label
+   invented for the card, and picking one always has thirty to draw on. */
+var TIERS = [
+  { n: 1, glyph: '$',   band: 'under $15' },
+  { n: 2, glyph: '$$',  band: '$15\u201320' },
+  { n: 3, glyph: '$$$', band: '$20\u201325' }
+];
+
+function tierOf(meal) {
+  if (meal.priceTier) return meal.priceTier;
+  return meal.price < 15 ? 1 : meal.price < 20 ? 2 : 3;
+}
+
+function tierGlyph(meal) {
+  var t = tierOf(meal);
+  return '<span class="tier-on">' + '$' .repeat(t) + '</span>' +
+         (t < 3 ? '<span class="tier-off">' + '$'.repeat(3 - t) + '</span>' : '');
+}
+
 function shareNote(covers) {
   if (covers > 8) return '<span class="use-share">a staple &mdash; one pack lasts months</span>';
   if (covers >= 2) return '<span class="use-share">pack covers ' + covers +
@@ -1734,7 +1780,12 @@ function costcoCardEl(meal) {
         '<div class="' + nameClass(meal.name) + '">' + esc(meal.name) + '</div>' +
         '<div class="card-costs">' +
           '<span class="cost-nights">' + nights + ' nights</span>' +
-          '<span class="cost-price">$' + Math.round(meal.price) + '</span>' +
+          '<button type="button" class="cost-price price-btn" ' +
+            'aria-label="Price point: ' + TIERS[tierOf(meal) - 1].band +
+            '. Change it.">' +
+            tierGlyph(meal) + '<span class="tier-sep">·</span>$' +
+            Math.round(meal.price) +
+          '</button>' +
         '</div>' +
         '<div class="card-foot">' +
           '<span class="stars' + (rating ? '' : ' unrated') + '">' + starRow(rating) + '</span>' +
@@ -1744,12 +1795,60 @@ function costcoCardEl(meal) {
     '</div>';
 
   function open() { openMealSheet(meal, el); }
-  el.addEventListener('click', open);
+  el.addEventListener('click', function (e) {
+    /* the price is its own control — tapping it must not open the sheet */
+    if (e.target.closest('.price-btn, .price-pop')) return;
+    closePricePop();
+    open();
+  });
   el.addEventListener('keydown', function (e) {
+    if (e.target !== el) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
   });
 
+  $('.price-btn', el).addEventListener('click', function (e) {
+    e.stopPropagation();
+    if ($('.price-pop', el)) { closePricePop(); return; }
+    closePricePop();
+    el.appendChild(pricePop(meal, el));
+  });
+
   return el;
+}
+
+/* One popover at a time, and it closes on the next tap anywhere else. */
+var pricePopEl = null;
+
+function closePricePop() {
+  if (pricePopEl && pricePopEl.parentNode) pricePopEl.remove();
+  pricePopEl = null;
+}
+
+function pricePop(meal, cardEl) {
+  var cur = tierOf(meal);
+  var pop = document.createElement('div');
+  pop.className = 'price-pop';
+  pop.setAttribute('role', 'group');
+  pop.setAttribute('aria-label', 'Swap for a meal at this price');
+  pop.innerHTML = TIERS.map(function (t) {
+    return '<button type="button" data-tier="' + t.n + '"' +
+      (t.n === cur ? ' class="on"' : '') +
+      ' aria-label="' + t.glyph + ', ' + t.band + '">' + t.glyph + '</button>';
+  }).join('');
+
+  $$('button', pop).forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var tier = +b.getAttribute('data-tier');
+      closePricePop();
+      cardEl.dispatchEvent(new CustomEvent('pricetier', {
+        detail: tier, bubbles: true
+      }));
+    });
+  });
+
+  pricePopEl = pop;
+  return pop;
 }
 
 /* ------------------------------------------------------- the detail sheet
@@ -1807,6 +1906,12 @@ function openMealSheet(meal, cardEl) {
         healthColor(meal.health) + '"></i></div>' +
       (meal.healthNote ? '<p class="metric-note">' + esc(meal.healthNote) + '</p>' : '') +
     '</div>' +
+    '<div class="need-title">Price point</div>' +
+    '<div class="tierrow">' + TIERS.map(function (t) {
+      return '<button type="button" data-tier="' + t.n + '"' +
+        (t.n === tierOf(meal) ? ' class="on"' : '') + '>' + t.glyph +
+        '<small>' + t.band + '</small></button>';
+    }).join('') + '</div>' +
     '<div class="need-title">From Costco</div>' +
     '<ul class="uses">' + uses + '</ul>' +
     (notes.length
@@ -1860,8 +1965,52 @@ function openMealSheet(meal, cardEl) {
     });
   });
 
+  $$('#mealBody .tierrow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!sheetMeal || !sheetMeal.card) return;
+      var card = sheetMeal.card;
+      closeSheets();
+      card.dispatchEvent(new CustomEvent('pricetier', {
+        detail: +b.getAttribute('data-tier'), bubbles: true
+      }));
+    });
+  });
+
   $('#mealSwap').hidden = !cardEl;
   openSheet($('#mealSheet'));
+}
+
+/* Swapping a single card to a price band. The band is the user's choice,
+   so the price term drops out of the weighting and the rest of it —
+   effort, the dial, sharing, history — still decides which of the thirty
+   turns up. This is how a hand ends up deliberately mixed: a couple of
+   cheap nights paying for one good one. */
+function retierSlot(slot, slotEl, tier) {
+  var idx = costcoIndex();
+  if (!idx) return;
+
+  var used = new Set(theHand().map(function (x) { return x.mealId; }));
+  used.delete(slot.mealId);
+
+  var o = costcoOpts(idx);
+  o.soFar = handMeals(slot);
+  o.tierPicked = true;
+
+  var pool = costcoMeals().filter(function (m) { return tierOf(m) === tier; });
+  var pick = pickWeighted(pool, used, o, costcoWeight);
+  if (!pick) { toast('Nothing left at that price'); return; }
+
+  slot.mealId = pick.id;
+  slot.locked = false;
+
+  var fresh = buildSlot(slot);
+  fresh.classList.add('anim-swap');
+  slotEl.replaceWith(fresh);
+
+  remember([slot]);
+  save();
+  renderList();
+  renderTrip();
 }
 
 /* ---------------------------------------------------------------- the bar */
