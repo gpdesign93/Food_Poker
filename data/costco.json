@@ -20,7 +20,8 @@
       "unitPrice": "$1.00 / lb dry",
       "priceSource": "Verified - Tasting Table, 2026, also $20.99 in The Kitchn",
       "verified": true,
-      "price": 24.99
+      "price": 24.99,
+      "banks": null
     },
     {
       "id": "carrots",
@@ -33,7 +34,8 @@
       "unitPrice": "$1.27 / lb",
       "priceSource": "Verified - Costco online snapshot, Nov 2026",
       "verified": true,
-      "price": 7.59
+      "price": 7.59,
+      "banks": null
     },
     {
       "id": "frozen-broccoli-florets",
@@ -46,7 +48,8 @@
       "unitPrice": "$2.78 / lb",
       "priceSource": "Verified - Mashed / Costco Columbus, 2026",
       "verified": true,
-      "price": 11.11
+      "price": 11.11,
+      "banks": null
     },
     {
       "id": "bell-peppers",
@@ -59,7 +62,8 @@
       "unitPrice": "$1.25 each",
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
-      "price": 7.5
+      "price": 7.5,
+      "banks": null
     },
     {
       "id": "frozen-corn",
@@ -72,7 +76,8 @@
       "unitPrice": "$2.04 / lb",
       "priceSource": "Estimate - priced as Frozen Mixed Vegetables, 5 lb $10.20, verified",
       "verified": false,
-      "price": 10.2
+      "price": 10.2,
+      "banks": null
     },
     {
       "id": "shredded-cheddar-cheese",
@@ -85,7 +90,8 @@
       "unitPrice": "$1.50 / cup",
       "priceSource": "Estimate - planning price, pack price not verified",
       "verified": false,
-      "priceNote": "planning estimate, no pack price given"
+      "priceNote": "planning estimate, no pack price given",
+      "banks": null
     },
     {
       "id": "boneless-skinless-chicken-thighs",
@@ -98,7 +104,8 @@
       "unitPrice": "$2.49 / lb",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 14.94
+      "price": 14.94,
+      "banks": null
     },
     {
       "id": "canned-crushed-tomatoes",
@@ -111,7 +118,8 @@
       "unitPrice": "$0.83 / can",
       "priceSource": "Verified - BeefSteakVeg pantry staples, 2026",
       "verified": true,
-      "price": 9.99
+      "price": 9.99,
+      "banks": null
     },
     {
       "id": "frozen-green-beans",
@@ -124,7 +132,8 @@
       "unitPrice": "$2.78 / lb",
       "priceSource": "Verified - Mashed / Costco Columbus, 2026, same as broccoli",
       "verified": true,
-      "price": 11.11
+      "price": 11.11,
+      "banks": null
     },
     {
       "id": "flour-tortillas",
@@ -137,7 +146,8 @@
       "unitPrice": "$0.15 each",
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
-      "price": 6
+      "price": 6,
+      "banks": null
     },
     {
       "id": "frozen-edamame",
@@ -150,7 +160,8 @@
       "unitPrice": "$2.25 / lb",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 8.99
+      "price": 8.99,
+      "banks": null
     },
     {
       "id": "shredded-mozzarella-cheese",
@@ -163,7 +174,8 @@
       "unitPrice": "$1.50 / cup",
       "priceSource": "Estimate - planning price, pack price not verified",
       "verified": false,
-      "priceNote": "planning estimate, no pack price given"
+      "priceNote": "planning estimate, no pack price given",
+      "banks": null
     },
     {
       "id": "frozen-peas",
@@ -176,7 +188,8 @@
       "unitPrice": "$1.40 / lb",
       "priceSource": "Estimate - range $5.97-$9.29 for 5 lb, 2026",
       "verified": false,
-      "price": 7
+      "price": 7,
+      "banks": null
     },
     {
       "id": "frozen-stir-fry-vegetables",
@@ -189,7 +202,8 @@
       "unitPrice": "$2.12 / lb",
       "priceSource": "Verified - Tasting Table, 2026",
       "verified": true,
-      "price": 10.59
+      "price": 10.59,
+      "banks": null
     },
     {
       "id": "greek-yogurt-plain-nonfat",
@@ -202,7 +216,8 @@
       "unitPrice": "$0.14 / oz",
       "priceSource": "Verified - GrabGuides 2026 list, also $8.99 for 3 lb in PNW",
       "verified": true,
-      "price": 6.5
+      "price": 6.5,
+      "banks": null
     },
     {
       "id": "pasta-penne",
@@ -215,7 +230,8 @@
       "unitPrice": "$1.25 / lb",
       "priceSource": "Verified - Tasting Table, Barilla penne 8-pack, 2026",
       "verified": true,
-      "price": 9.99
+      "price": 9.99,
+      "banks": null
     },
     {
       "id": "ground-beef-85-lean",
@@ -228,7 +244,8 @@
       "unitPrice": "$5.49 / lb",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 21.96
+      "price": 21.96,
+      "banks": null
     },
     {
       "id": "pasta-spaghetti",
@@ -241,7 +258,8 @@
       "unitPrice": "$1.25 / lb",
       "priceSource": "Verified - Tasting Table, Barilla pasta 8-pack, 2026",
       "verified": true,
-      "price": 9.99
+      "price": 9.99,
+      "banks": null
     },
     {
       "id": "sweet-potatoes",
@@ -254,7 +272,8 @@
       "unitPrice": "$0.45 / lb",
       "priceSource": "Verified - RetailShout, Nov 2026",
       "verified": true,
-      "price": 2.26
+      "price": 2.26,
+      "banks": null
     },
     {
       "id": "canned-black-beans",
@@ -267,7 +286,8 @@
       "unitPrice": "$1.06 / can",
       "priceSource": "Verified - Tasting Table, Goya 8-pack, 2026",
       "verified": true,
-      "price": 8.49
+      "price": 8.49,
+      "banks": null
     },
     {
       "id": "canned-chickpeas",
@@ -280,7 +300,8 @@
       "unitPrice": "$1.06 / can",
       "priceSource": "Estimate - priced as Canned Black Beans, same can size",
       "verified": false,
-      "price": 8.49
+      "price": 8.49,
+      "banks": null
     },
     {
       "id": "cucumber",
@@ -293,7 +314,8 @@
       "unitPrice": "$0.75 each",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 2.25
+      "price": 2.25,
+      "banks": null
     },
     {
       "id": "ground-turkey-93-lean",
@@ -306,7 +328,8 @@
       "unitPrice": "$4.25 / lb",
       "priceSource": "Verified - AislePrompt 2026 haul",
       "verified": true,
-      "price": 17
+      "price": 17,
+      "banks": null
     },
     {
       "id": "italian-sausage-mild",
@@ -319,7 +342,8 @@
       "unitPrice": "$3.67 / lb",
       "priceSource": "Verified - DiningAndCooking, Kirkland Mild Italian Sausage $10.99, 2026",
       "verified": true,
-      "price": 10.99
+      "price": 10.99,
+      "banks": true
     },
     {
       "id": "quinoa",
@@ -332,7 +356,8 @@
       "unitPrice": "$3.00 / lb",
       "priceSource": "Verified - AislePrompt 2026 haul, also $9.99 in BeefSteakVeg",
       "verified": true,
-      "price": 12
+      "price": 12,
+      "banks": null
     },
     {
       "id": "russet-potatoes",
@@ -345,7 +370,8 @@
       "unitPrice": "$0.80 / lb",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 8
+      "price": 8,
+      "banks": null
     },
     {
       "id": "salsa-mild",
@@ -358,7 +384,8 @@
       "unitPrice": "$1.00 / cup",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 4
+      "price": 4,
+      "banks": null
     },
     {
       "id": "dry-lentils",
@@ -371,7 +398,8 @@
       "unitPrice": "$1.99 / lb",
       "priceSource": "Verified - CalculatorProtein, 2026, 1 lb bag about $1.99",
       "verified": true,
-      "price": 1.99
+      "price": 1.99,
+      "banks": null
     },
     {
       "id": "eggs",
@@ -384,7 +412,8 @@
       "unitPrice": "$0.21 each",
       "priceSource": "Verified - Tasting Table, Boston-area Costco, 2026, also $7.49 for 24 in PNW",
       "verified": true,
-      "price": 4.89
+      "price": 4.89,
+      "banks": null
     },
     {
       "id": "frozen-cauliflower-florets",
@@ -397,7 +426,8 @@
       "unitPrice": "$2.78 / lb",
       "priceSource": "Estimate - priced as Frozen Broccoli Florets, same pack",
       "verified": false,
-      "price": 11.11
+      "price": 11.11,
+      "banks": null
     },
     {
       "id": "canned-pinto-beans",
@@ -410,7 +440,8 @@
       "unitPrice": "$1.06 / can",
       "priceSource": "Estimate - priced as Canned Black Beans, same can size",
       "verified": false,
-      "price": 8.49
+      "price": 8.49,
+      "banks": null
     },
     {
       "id": "frozen-salmon-fillets",
@@ -423,7 +454,8 @@
       "unitPrice": "$9.99 / lb",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 29.97
+      "price": 29.97,
+      "banks": null
     },
     {
       "id": "frozen-shrimp-raw",
@@ -436,7 +468,8 @@
       "unitPrice": "$7.49 / lb",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 14.99
+      "price": 14.99,
+      "banks": null
     },
     {
       "id": "apples",
@@ -449,7 +482,8 @@
       "unitPrice": "$1.50 / lb",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 7.5
+      "price": 7.5,
+      "banks": null
     },
     {
       "id": "pork-loin-boneless",
@@ -462,7 +496,8 @@
       "unitPrice": "$2.49 / lb",
       "priceSource": "Verified - ThePricer, Costco boneless loin $2.48-$3.10/lb, 2026",
       "verified": true,
-      "price": 23.46
+      "price": 23.46,
+      "banks": null
     },
     {
       "id": "rotisserie-chicken",
@@ -475,7 +510,8 @@
       "unitPrice": "$4.99 each",
       "priceSource": "Verified - multiple 2026 sources, $4.99 each",
       "verified": true,
-      "price": 4.99
+      "price": 4.99,
+      "banks": null
     },
     {
       "id": "bacon",
@@ -488,7 +524,8 @@
       "unitPrice": "$4.75 / lb",
       "priceSource": "Verified - SugarFreeChic, Kirkland bacon 4 lb under $20, June 2026",
       "verified": true,
-      "price": 19
+      "price": 19,
+      "banks": null
     },
     {
       "id": "canned-tuna",
@@ -501,7 +538,8 @@
       "unitPrice": "$1.87 / can",
       "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
       "verified": true,
-      "price": 14.99
+      "price": 14.99,
+      "banks": null
     },
     {
       "id": "indian-curry-sauce-mild-jarred",
@@ -514,7 +552,8 @@
       "unitPrice": "$4.00 / jar",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 8
+      "price": 8,
+      "banks": null
     },
     {
       "id": "frozen-mixed-vegetables",
@@ -527,7 +566,8 @@
       "unitPrice": "$2.04 / lb",
       "priceSource": "Verified - MoneyLion, Kirkland Organic Mixed Vegetables 5 lb $10.20, 2026",
       "verified": true,
-      "price": 10.2
+      "price": 10.2,
+      "banks": null
     },
     {
       "id": "milk-whole",
@@ -540,7 +580,8 @@
       "unitPrice": "$3.69 / gallon",
       "priceSource": "Verified - Tasting Table, Kirkland whole milk $3.69/gallon, 2026",
       "verified": true,
-      "price": 3.69
+      "price": 3.69,
+      "banks": null
     },
     {
       "id": "naan-bread",
@@ -553,7 +594,8 @@
       "unitPrice": "$0.50 each",
       "priceSource": "Estimate - planning price",
       "verified": false,
-      "price": 8
+      "price": 8,
+      "banks": null
     },
     {
       "id": "pork-tenderloin",
@@ -568,7 +610,8 @@
       "verified": true,
       "pricePerLb": 2.99,
       "priceNote": "sold by weight, no fixed pack price",
-      "soldByWeight": true
+      "soldByWeight": true,
+      "banks": true
     },
     {
       "id": "sliced-bread-whole-wheat",
@@ -581,7 +624,8 @@
       "unitPrice": "$2.90 / loaf",
       "priceSource": "Verified - Tasting Table, Pepperidge Farm 2-loaf pack $5.79, 2026",
       "verified": true,
-      "price": 5.79
+      "price": 5.79,
+      "banks": null
     },
     {
       "id": "alfredo-sauce-jarred",
@@ -594,7 +638,8 @@
       "unitPrice": "$5.50 / jar",
       "priceSource": "Verified - DiningAndCooking, Rao's Alfredo Sauce $10.99, 2026",
       "verified": true,
-      "price": 10.99
+      "price": 10.99,
+      "banks": null
     },
     {
       "id": "cheese-tortellini-refrigerated",
@@ -607,7 +652,8 @@
       "packLabel": "2-pack",
       "unitPrice": "$13.99 / pack",
       "priceSource": "Verified - Durham Deal Drop, Costco Olivieri tortellini $13.99, Nov 2026",
-      "verified": true
+      "verified": true,
+      "banks": null
     },
     {
       "id": "pork-loin-top-loin-chops-boneless",
@@ -622,7 +668,8 @@
       "verified": true,
       "pricePerLb": 2.99,
       "priceNote": "sold by weight, no fixed pack price",
-      "soldByWeight": true
+      "soldByWeight": true,
+      "banks": true
     }
   ],
   "meals": [
@@ -2787,7 +2834,8 @@
       "healthNote": "Lean ground turkey with frozen green beans, good fiber and vegetables.",
       "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
       "computedPrice": 12.25,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "chicken-thighs-with-sweet-potatoes-corn-broccoli",
@@ -2942,7 +2990,8 @@
       "healthNote": "Lean eggs with bell peppers, good fiber and vegetables.",
       "freezeNote": "Freeze the tomato-pepper base only, eggs do not reheat well frozen.",
       "computedPrice": 8.71,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "pork-loin-with-quinoa-broccoli-carrots-apples",
@@ -3829,7 +3878,8 @@
       "healthNote": "Lean boneless skinless chicken thighs with bell peppers, good fiber and vegetables.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 17.19,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "turkey-chili-with-rice-beans-corn",
@@ -3918,7 +3968,8 @@
       "healthNote": "Lean ground turkey with canned crushed tomatoes, good fiber and vegetables.",
       "freezeNote": "Saucy, cooked base reheats well from frozen.",
       "computedPrice": 18.35,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "italian-sausage-peppers-pasta",
@@ -4000,7 +4051,8 @@
       "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
       "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
       "computedPrice": 16.01,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "pork-loin-carnitas-bowls",
@@ -4507,7 +4559,8 @@
       "healthNote": "Lean ground turkey with bell peppers, good fiber and vegetables.",
       "freezeNote": "Cooked filling and peppers freeze well in sauce.",
       "computedPrice": 17.51,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "cheese-tortellini-with-peas-carrots-cheddar",
@@ -4758,7 +4811,8 @@
       "healthNote": "Lean rotisserie chicken with salsa, good fiber and vegetables.",
       "freezeNote": "Sauced, baked filling freezes and reheats well.",
       "computedPrice": 17.11,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "tuna-pasta-with-peas-tomatoes-broccoli-mozzarella",
@@ -4935,7 +4989,8 @@
       "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
       "freezeNote": "Freeze the egg and sausage filling only, not the assembled tortillas.",
       "computedPrice": 18.06,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "shrimp-lo-mein-with-stir-fry-vegetables-carrots-edamame",
@@ -5362,7 +5417,8 @@
       "healthNote": "Lean pork tenderloin with frozen edamame, good fiber and vegetables.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 15.81,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "lentil-sausage-soup-with-bread-carrots-green-beans",
@@ -5532,7 +5588,8 @@
       "healthNote": "Lean ground turkey with sweet potatoes, good fiber and vegetables.",
       "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
       "computedPrice": 15.73,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "chicken-curry-with-lentils-cauliflower-naan",
@@ -6268,7 +6325,8 @@
       "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
       "freezeNote": "Saucy, cooked base reheats well from frozen.",
       "computedPrice": 20.99,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "mac-cheese-with-chicken-bacon-broccoli",
@@ -6438,7 +6496,8 @@
       "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 23.34,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "salmon-quinoa-stir-fry-vegetable-bowls-with-edamame",
@@ -6595,7 +6654,8 @@
       "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 23.85,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "mediterranean-ground-beef-chickpea-bowls-with-quinoa-cucumber-yogurt",
@@ -6969,7 +7029,8 @@
       "healthNote": "Lean rotisserie chicken with frozen corn, good fiber and vegetables.",
       "freezeNote": "Sauced, baked filling freezes and reheats well.",
       "computedPrice": 24.7,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "chicken-lentil-chickpea-curry-with-naan-rice-cauliflower",
@@ -7360,7 +7421,8 @@
       "healthNote": "Lean pork tenderloin with frozen green beans, good fiber and vegetables.",
       "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
       "computedPrice": 21.59,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "pork-loin-chops-with-pasta-tomatoes-broccoli-mozzarella",
@@ -7552,7 +7614,8 @@
       "healthNote": "Sausage and bacon add salt and fat, vegetables and eggs lighten it a little.",
       "freezeNote": "Freeze the egg and sausage filling only, not the assembled tortillas.",
       "computedPrice": 23.64,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "cheese-tortellini-with-italian-sausage-tomatoes-green-beans",
@@ -7976,7 +8039,8 @@
       "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 21.8,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "rotisserie-chicken-alfredo-pasta-with-broccoli-peas-bacon",
@@ -8160,7 +8224,8 @@
       "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
       "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
       "computedPrice": 22.81,
-      "priceExact": true
+      "priceExact": true,
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
     },
     {
       "id": "mac-cheese-with-ground-beef-bacon-peas",

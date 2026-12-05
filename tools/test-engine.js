@@ -126,8 +126,24 @@ console.log('\nBanking (surplus as stock)');
   const b = E.banked(['chicken-black-bean-rice-bowls'], real);
   is('a 6 lb bag of thighs used once banks 2 more meals',
      b.find(r => r.id === 'boneless-skinless-chicken-thighs').spareMeals, 2);
-  is('the cucumber 3-pack is fully used, so it does not bank',
-     b.some(r => r.id === 'cucumber'), false);
+  /* 2 of a 3-count bag really does leave one, now that portions come from
+     amount over pack size rather than 1/supports */
+  is('2 cucumbers of a 3-pack leaves one', b.some(r => r.id === 'cucumber'), true);
+  is('but whether a spare cucumber keeps is unknown, not assumed',
+     b.find(r => r.id === 'cucumber').unknown, true);
+
+  /* the prices gave a second, independent check on portions */
+  const salmon = JSON.parse(require('fs').readFileSync(__dirname + '/../data/costco.json','utf8'))
+    .meals.find(m => m.id === 'salmon-with-sweet-potatoes-green-beans-corn');
+  is('2 lb of a 3 lb salmon bag is two thirds, not the whole bag',
+     salmon.uses.find(u => u.pack === 'frozen-salmon-fillets').portion, 0.6667);
+  /* the salmon line itself is exact: 2 lb at $9.99 */
+  is('the weight-priced line is exact',
+     salmon.uses.find(u => u.pack === 'frozen-salmon-fillets').cost, 19.98);
+  /* the meal total carries a few cents from frozen veg, where amounts are in
+     cups and prices per lb, so those lines fall back to portion x pack price */
+  is('and the meal total lands within 50c of the source',
+     Math.abs(salmon.computedPrice - salmon.price) < 0.5, true);
 }
 
 /* ---- leftover notes come from the source, not from arithmetic ---- */

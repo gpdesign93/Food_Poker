@@ -229,7 +229,29 @@ meals.forEach((meal) => {
   meal.priceExact = exact;
 });
 
-/* ---------- 6. emit ------------------------------------------------------- */
+/* ---------- 6. derived flags ---------------------------------------------
+
+   These were previously applied to the JSON by hand, which the regenerating
+   parser silently wiped. They belong here.                                 */
+
+/* The pepper rule is stated once in the header and applies to every meal
+   using them, not only the four that spelled it out. */
+const PEPPER = 'Bell Peppers - cook before serving for the sensitive adult.';
+meals.forEach((m) => {
+  if (m.uses.some((u) => u.pack === 'bell-peppers') && !m.note) m.note = PEPPER;
+});
+
+/* Whether a pack's SURPLUS keeps - distinct from whether the cooked MEAL
+   freezes, which the ratings give per meal. Only the source's own "freeze
+   the extra" wording is evidence; everything else stays unknown. */
+packs.forEach((p) => { p.banks = null; });
+meals.forEach((m) => m.uses.forEach((u) => {
+  if (!u.leftover) return;
+  const pack = [...packs.values()].find((p) => p.id === u.pack);
+  if (pack && /freeze/i.test(u.leftover)) pack.banks = true;
+}));
+
+/* ---------- 7. emit ------------------------------------------------------- */
 for (const p of packs.values()) {
   if (p.sizeFromMeal) p.size = p.sizeFromMeal;
   delete p.sizeFromMeal;
