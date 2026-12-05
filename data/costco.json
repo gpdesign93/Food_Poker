@@ -1,0 +1,6310 @@
+{
+  "version": 1,
+  "source": "data/costco-source.txt",
+  "servings": "2 adults + 2 toddlers, 2 nights (8 servings)",
+  "notes": [
+    "Meal prices are prorated from the Costco pack, not a full-pack checkout price.",
+    "Approximate 2026 US Costco averages; varies by warehouse.",
+    "Enhancements are optional and are NOT in the meal price.",
+    "Bell peppers: cook before serving - one adult is sensitive to them raw."
+  ],
+  "packs": [
+    {
+      "id": "jasmine-rice",
+      "name": "Jasmine Rice",
+      "store": "costco",
+      "size": "25 lb bag",
+      "usedInMeals": 33,
+      "supportsNote": "16+ meals"
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "store": "costco",
+      "size": "6 lb bag",
+      "usedInMeals": 28,
+      "supportsNote": "6 meals"
+    },
+    {
+      "id": "frozen-broccoli-florets",
+      "name": "Frozen Broccoli Florets",
+      "store": "costco",
+      "size": "4 lb bag",
+      "usedInMeals": 27,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "bell-peppers",
+      "name": "Bell Peppers",
+      "store": "costco",
+      "size": "6-count bag",
+      "usedInMeals": 22,
+      "supportsNote": "2-6 meals"
+    },
+    {
+      "id": "frozen-corn",
+      "name": "Frozen Corn",
+      "store": "costco",
+      "size": "5 lb bag",
+      "usedInMeals": 21,
+      "supportsNote": "6 meals"
+    },
+    {
+      "id": "shredded-cheddar-cheese",
+      "name": "Shredded Cheddar Cheese",
+      "store": "costco",
+      "size": "2-bag pack",
+      "usedInMeals": 18,
+      "supportsNote": "10+ meals"
+    },
+    {
+      "id": "boneless-skinless-chicken-thighs",
+      "name": "Boneless Skinless Chicken Thighs",
+      "store": "costco",
+      "size": "6 lb",
+      "usedInMeals": 16,
+      "supportsNote": "2-3 meals"
+    },
+    {
+      "id": "canned-crushed-tomatoes",
+      "name": "Canned Crushed Tomatoes",
+      "store": "costco",
+      "size": "12-pack",
+      "usedInMeals": 16,
+      "supportsNote": "6-12 meals"
+    },
+    {
+      "id": "frozen-green-beans",
+      "name": "Frozen Green Beans",
+      "store": "costco",
+      "size": "4 lb bag",
+      "usedInMeals": 16,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "flour-tortillas",
+      "name": "Flour Tortillas",
+      "store": "costco",
+      "size": "40-count",
+      "usedInMeals": 15,
+      "supportsNote": "2-3 meals"
+    },
+    {
+      "id": "frozen-edamame",
+      "name": "Frozen Edamame",
+      "store": "costco",
+      "size": "4 lb bag",
+      "usedInMeals": 13,
+      "supportsNote": "5-10 meals"
+    },
+    {
+      "id": "shredded-mozzarella-cheese",
+      "name": "Shredded Mozzarella Cheese",
+      "store": "costco",
+      "size": "2-bag pack",
+      "usedInMeals": 13,
+      "supportsNote": "10+ meals"
+    },
+    {
+      "id": "frozen-peas",
+      "name": "Frozen Peas",
+      "store": "costco",
+      "size": "5 lb bag",
+      "usedInMeals": 12,
+      "supportsNote": "6 meals"
+    },
+    {
+      "id": "frozen-stir-fry-vegetables",
+      "name": "Frozen Stir-Fry Vegetables",
+      "store": "costco",
+      "size": "5 lb bag",
+      "usedInMeals": 12,
+      "supportsNote": "3-6 meals"
+    },
+    {
+      "id": "greek-yogurt-plain-nonfat",
+      "name": "Greek Yogurt, Plain Nonfat",
+      "store": "costco",
+      "size": "48 oz tub",
+      "usedInMeals": 11,
+      "supportsNote": "6-12 meals"
+    },
+    {
+      "id": "pasta-penne",
+      "name": "Pasta, Penne",
+      "store": "costco",
+      "size": "8-pack of 1 lb boxes",
+      "usedInMeals": 11,
+      "supportsNote": "4-16 meals"
+    },
+    {
+      "id": "ground-beef-85-lean",
+      "name": "Ground Beef, 85% Lean",
+      "store": "costco",
+      "size": "4 lb",
+      "usedInMeals": 10,
+      "supportsNote": "1 meal, 1.5 lb left"
+    },
+    {
+      "id": "pasta-spaghetti",
+      "name": "Pasta, Spaghetti",
+      "store": "costco",
+      "size": "8-pack of 1 lb boxes",
+      "usedInMeals": 10,
+      "supportsNote": "5-8 meals"
+    },
+    {
+      "id": "sweet-potatoes",
+      "name": "Sweet Potatoes",
+      "store": "costco",
+      "size": "5 lb bag",
+      "usedInMeals": 10,
+      "supportsNote": "1 meal, 1 lb left"
+    },
+    {
+      "id": "canned-black-beans",
+      "name": "Canned Black Beans",
+      "store": "costco",
+      "size": "8-pack",
+      "usedInMeals": 9,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "canned-chickpeas",
+      "name": "Canned Chickpeas",
+      "store": "costco",
+      "size": "8-pack",
+      "usedInMeals": 9,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "store": "costco",
+      "size": "3-count bag",
+      "usedInMeals": 9,
+      "supportsNote": "1-3 meals"
+    },
+    {
+      "id": "ground-turkey-93-lean",
+      "name": "Ground Turkey, 93% Lean",
+      "store": "costco",
+      "size": "4 lb",
+      "usedInMeals": 9,
+      "supportsNote": "1 meal, 1.5 lb left"
+    },
+    {
+      "id": "italian-sausage-mild",
+      "name": "Italian Sausage, Mild",
+      "store": "costco",
+      "size": "bulk pack",
+      "usedInMeals": 9,
+      "supportsNote": "1 meal, freeze extra for a later meal"
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "store": "costco",
+      "size": "4 lb bag",
+      "usedInMeals": 9,
+      "supportsNote": "5 meals"
+    },
+    {
+      "id": "russet-potatoes",
+      "name": "Russet Potatoes",
+      "store": "costco",
+      "size": "10 lb bag",
+      "usedInMeals": 9,
+      "supportsNote": "2-5 meals"
+    },
+    {
+      "id": "salsa-mild",
+      "name": "Salsa, Mild",
+      "store": "costco",
+      "size": "large jar",
+      "usedInMeals": 9,
+      "supportsNote": "4 meals"
+    },
+    {
+      "id": "dry-lentils",
+      "name": "Dry Lentils",
+      "store": "costco",
+      "size": "bulk bag",
+      "usedInMeals": 8,
+      "supportsNote": "6+ meals"
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "store": "costco",
+      "size": "24-count",
+      "usedInMeals": 8,
+      "supportsNote": "2-3 meals"
+    },
+    {
+      "id": "frozen-cauliflower-florets",
+      "name": "Frozen Cauliflower Florets",
+      "store": "costco",
+      "size": "4 lb bag",
+      "usedInMeals": 8,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "canned-pinto-beans",
+      "name": "Canned Pinto Beans",
+      "store": "costco",
+      "size": "8-pack",
+      "usedInMeals": 7,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "frozen-salmon-fillets",
+      "name": "Frozen Salmon Fillets",
+      "store": "costco",
+      "size": "3 lb bag",
+      "usedInMeals": 7,
+      "supportsNote": "1 meal, 1 lb left"
+    },
+    {
+      "id": "frozen-shrimp-raw",
+      "name": "Frozen Shrimp, Raw",
+      "store": "costco",
+      "size": "2 lb bag",
+      "usedInMeals": 7,
+      "supportsNote": "1 meal, 0.5 lb left"
+    },
+    {
+      "id": "apples",
+      "name": "Apples",
+      "store": "costco",
+      "size": "bulk bag",
+      "usedInMeals": 6,
+      "supportsNote": "2 meals"
+    },
+    {
+      "id": "pork-loin-boneless",
+      "name": "Pork Loin, Boneless",
+      "store": "costco",
+      "size": "bulk pack",
+      "usedInMeals": 6,
+      "supportsNote": "3 meals"
+    },
+    {
+      "id": "rotisserie-chicken",
+      "name": "Rotisserie Chicken",
+      "store": "costco",
+      "size": "1 chicken",
+      "usedInMeals": 6,
+      "supportsNote": "1 meal"
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "store": "costco",
+      "size": "4 lb",
+      "usedInMeals": 5,
+      "supportsNote": "4-8 meals"
+    },
+    {
+      "id": "canned-tuna",
+      "name": "Canned Tuna",
+      "store": "costco",
+      "size": "8-pack",
+      "usedInMeals": 5,
+      "supportsNote": "1 meal, 2 cans left"
+    },
+    {
+      "id": "indian-curry-sauce-mild-jarred",
+      "name": "Indian Curry Sauce, Mild Jarred",
+      "store": "costco",
+      "size": "2-jar pack",
+      "usedInMeals": 5,
+      "supportsNote": "2 meals"
+    },
+    {
+      "id": "frozen-mixed-vegetables",
+      "name": "Frozen Mixed Vegetables",
+      "store": "costco",
+      "size": "5 lb bag",
+      "usedInMeals": 4,
+      "supportsNote": "4-6 meals"
+    },
+    {
+      "id": "milk-whole",
+      "name": "Milk, Whole",
+      "store": "costco",
+      "size": "1 gallon",
+      "usedInMeals": 4,
+      "supportsNote": "8 meals"
+    },
+    {
+      "id": "naan-bread",
+      "name": "Naan Bread",
+      "store": "costco",
+      "size": "supports 2 meals",
+      "usedInMeals": 4,
+      "supportsNote": null
+    },
+    {
+      "id": "pork-tenderloin",
+      "name": "Pork Tenderloin",
+      "store": "costco",
+      "size": "2-pack",
+      "usedInMeals": 4,
+      "supportsNote": "1 meal, freeze 1 tenderloin for a later meal"
+    },
+    {
+      "id": "sliced-bread-whole-wheat",
+      "name": "Sliced Bread, Whole Wheat",
+      "store": "costco",
+      "size": "2-loaf pack",
+      "usedInMeals": 4,
+      "supportsNote": "6-8 meals"
+    },
+    {
+      "id": "alfredo-sauce-jarred",
+      "name": "Alfredo Sauce, Jarred",
+      "store": "costco",
+      "size": "2-jar pack",
+      "usedInMeals": 3,
+      "supportsNote": "2 meals"
+    },
+    {
+      "id": "cheese-tortellini-refrigerated",
+      "name": "Cheese Tortellini, Refrigerated",
+      "store": "costco",
+      "size": "2-pack, $13.99",
+      "usedInMeals": 3,
+      "supportsNote": "1 meal",
+      "price": 13.99
+    },
+    {
+      "id": "pork-loin-top-loin-chops-boneless",
+      "name": "Pork Loin Top Loin Chops, Boneless",
+      "store": "costco",
+      "size": "bulk pack",
+      "usedInMeals": 3,
+      "supportsNote": "1 meal, freeze extra for a later meal"
+    }
+  ],
+  "meals": [
+    {
+      "id": "chicken-black-bean-rice-bowls",
+      "number": 1,
+      "name": "Chicken, Black Bean & Rice Bowls",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 12.63,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "2"
+        },
+        {
+          "pack": "frozen-mixed-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens the bowls"
+        },
+        {
+          "name": "Fresh Avocados",
+          "store": "Price Chopper",
+          "note": "creamy, kid-friendly"
+        },
+        {
+          "name": "Chili Lime Seasoning",
+          "store": "Trader Joe's",
+          "note": "mild citrus heat, adults can add more"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round, best in Summer",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Canned Black Beans",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Cucumber, Frozen Mixed Vegetables"
+    },
+    {
+      "id": "egg-fried-rice-with-edamame-stir-fry-vegetables",
+      "number": 2,
+      "name": "Egg Fried Rice with Edamame & Stir-Fry Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 8.82,
+      "uses": [
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Furikake",
+          "store": "Asian food store / Trader Joe's",
+          "note": "salty, seaweed crunch on rice"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Eggs, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+    },
+    {
+      "id": "rotisserie-chicken-quinoa-broccoli-bowls",
+      "number": 3,
+      "name": "Rotisserie Chicken, Quinoa & Broccoli Bowls",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 12.6,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "1 whole"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "2"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Feta Cheese",
+          "store": "Trader Joe's",
+          "note": "salty crumble"
+        },
+        {
+          "name": "Kalamata Olives",
+          "store": "Trader Joe's",
+          "note": "briny, Mediterranean"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens chicken and quinoa"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 5,
+      "season": "Summer",
+      "proteinNote": "Rotisserie Chicken, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Quinoa",
+      "vegNote": "Frozen Broccoli Florets, Cucumber"
+    },
+    {
+      "id": "ground-turkey-black-bean-tacos",
+      "number": 4,
+      "name": "Ground Turkey & Black Bean Tacos",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 13.64,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 0.3333,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy taco topping"
+        },
+        {
+          "name": "Salsa Verde",
+          "store": "Trader Joe's",
+          "note": "tangy, mild"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh tomato, onion, cilantro"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Cucumber, Frozen Corn"
+    },
+    {
+      "id": "lentil-sweet-potato-curry-with-rice",
+      "number": 5,
+      "name": "Lentil & Sweet Potato Curry with Rice",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 6.65,
+      "uses": [
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1.5 cups dry"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.0833,
+          "amount": "1 can"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.0833,
+          "amount": "0.5 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Canned Coconut Milk",
+          "store": "Asian food store",
+          "note": "richer, milder curry"
+        },
+        {
+          "name": "Garam Masala",
+          "store": "Asian food store",
+          "note": "warm spice, no heat"
+        },
+        {
+          "name": "Mango Chutney",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Dry Lentils, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Jasmine Rice, Sweet Potatoes",
+      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "tuna-rice-bowls-with-edamame-carrots",
+      "number": 6,
+      "name": "Tuna Rice Bowls with Edamame & Carrots",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 13.33,
+      "uses": [
+        {
+          "pack": "canned-tuna",
+          "portion": 0.5,
+          "amount": "4 cans"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Furikake",
+          "store": "Asian food store",
+          "note": "seaweed and sesame on rice"
+        },
+        {
+          "name": "Rice Vinegar",
+          "store": "Asian food store",
+          "note": "light tang"
+        },
+        {
+          "name": "Toasted Sesame Seeds",
+          "store": "Trader Joe's",
+          "note": "crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Japanese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 5,
+      "season": "Summer",
+      "proteinNote": "Canned Tuna, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Edamame, Carrots, Frozen Green Beans"
+    },
+    {
+      "id": "chicken-thighs-with-potatoes-carrots-green-beans",
+      "number": 7,
+      "name": "Chicken Thighs with Potatoes, Carrots & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 10.74,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.2,
+          "amount": "3 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Rosemary",
+          "store": "Aldi",
+          "note": "earthy, with potatoes"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, for adults"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Price Chopper",
+          "note": "brightens chicken"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 4,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs",
+      "carbNote": "Russet Potatoes",
+      "vegNote": "Carrots, Frozen Green Beans"
+    },
+    {
+      "id": "black-bean-cheese-quesadillas-with-corn",
+      "number": 8,
+      "name": "Black Bean & Cheese Quesadillas with Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 9.72,
+      "uses": [
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Guacamole",
+          "store": "Trader Joe's",
+          "note": "ready-made, creamy"
+        },
+        {
+          "name": "Salsa Verde",
+          "store": "Trader Joe's",
+          "note": "mild, tangy"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Canned Black Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Carrots, Frozen Corn"
+    },
+    {
+      "id": "egg-potato-broccoli-breakfast-for-dinner",
+      "number": 9,
+      "name": "Egg, Potato & Broccoli Breakfast for Dinner",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.12,
+      "uses": [
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "sliced-bread-whole-wheat",
+          "portion": 0.1667,
+          "amount": "8 slices"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Everything But The Bagel Seasoning",
+          "store": "Trader Joe's",
+          "note": "savory sprinkle on eggs"
+        },
+        {
+          "name": "Fresh Chives",
+          "store": "Aldi",
+          "note": "mild onion, kid-friendly"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Aldi",
+          "note": "adults only"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Eggs, Shredded Cheddar Cheese",
+      "carbNote": "Russet Potatoes, Sliced Bread, Whole Wheat",
+      "vegNote": "Frozen Broccoli Florets"
+    },
+    {
+      "id": "turkey-lentil-soup-with-pasta-carrots-bread",
+      "number": 10,
+      "name": "Turkey & Lentil Soup with Pasta, Carrots & Bread",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 13.77,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1111,
+          "amount": "1 cup dry"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.0625,
+          "amount": "0.5 lb"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "sliced-bread-whole-wheat",
+          "portion": 0.125,
+          "amount": "6 slices"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into soup"
+        },
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Price Chopper",
+          "note": "fresh, Italian"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian-inspired",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 7,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Turkey, 93% Lean, Dry Lentils",
+      "carbNote": "Pasta, Penne, Sliced Bread, Whole Wheat",
+      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Green Beans"
+    },
+    {
+      "id": "chickpea-sweet-potato-curry-with-rice-cauliflower",
+      "number": 11,
+      "name": "Chickpea & Sweet Potato Curry with Rice & Cauliflower",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.15,
+      "uses": [
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "indian-curry-sauce-mild-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.0833,
+          "amount": "0.5 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Mango Chutney",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        },
+        {
+          "name": "Garam Masala",
+          "store": "Asian food store",
+          "note": "warm spice, no heat"
+        },
+        {
+          "name": "Fresh Cilantro",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Canned Chickpeas, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Jasmine Rice, Sweet Potatoes",
+      "vegNote": "Sweet Potatoes, Frozen Cauliflower Florets"
+    },
+    {
+      "id": "pork-loin-stir-fry-with-rice-edamame-stir-fry-vegetables",
+      "number": 12,
+      "name": "Pork Loin Stir-Fry with Rice, Edamame & Stir-Fry Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 10.5,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        },
+        {
+          "name": "Chili Crisp",
+          "store": "Asian food store",
+          "note": "adults only, crunchy heat"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin, Boneless, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+    },
+    {
+      "id": "turkey-pinto-bean-enchiladas-with-rice-corn",
+      "number": 13,
+      "name": "Turkey & Pinto Bean Enchiladas with Rice & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 14.27,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy topping"
+        },
+        {
+          "name": "Sour Cream",
+          "store": "Aldi",
+          "note": "cools enchiladas, kid-friendly"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Ground Turkey, 93% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Frozen Corn"
+    },
+    {
+      "id": "rotisserie-chicken-pea-pasta-with-broccoli-mozzarella",
+      "number": 14,
+      "name": "Rotisserie Chicken & Pea Pasta with Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.23,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "1 whole"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Price Chopper",
+          "note": "fresh, Italian"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Rotisserie Chicken, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Peas, Frozen Broccoli Florets"
+    },
+    {
+      "id": "tuna-pasta-salad-with-peas-carrots-cucumber",
+      "number": 15,
+      "name": "Tuna Pasta Salad with Peas, Carrots & Cucumber",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.36,
+      "uses": [
+        {
+          "pack": "canned-tuna",
+          "portion": 0.5,
+          "amount": "3 cans"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "1"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Dill",
+          "store": "Aldi",
+          "note": "fresh, with tuna"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens pasta salad"
+        },
+        {
+          "name": "Capers",
+          "store": "Trader Joe's",
+          "note": "salty, briny, adults"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 6,
+      "season": "Summer",
+      "proteinNote": "Canned Tuna, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Peas, Carrots, Cucumber"
+    },
+    {
+      "id": "chicken-thigh-chickpea-tagine-with-rice-carrots-peas",
+      "number": 16,
+      "name": "Chicken Thigh & Chickpea Tagine with Rice, Carrots & Peas",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.04,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.0833,
+          "amount": "1 can"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        },
+        {
+          "name": "Ground Cumin",
+          "store": "Trader Joe's",
+          "note": "warm, mild spice"
+        },
+        {
+          "name": "Dried Apricots",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Moroccan-inspired",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Carrots, Frozen Peas, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "pork-tenderloin-tacos-with-corn-salsa",
+      "number": 17,
+      "name": "Pork Tenderloin Tacos with Corn & Salsa",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.81,
+      "uses": [
+        {
+          "pack": "pork-tenderloin",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze 1 tenderloin for a later meal"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "2"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens tacos"
+        },
+        {
+          "name": "Guacamole",
+          "store": "Trader Joe's",
+          "note": "ready-made, creamy"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Summer",
+      "proteinNote": "Pork Tenderloin",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Frozen Corn, Cucumber"
+    },
+    {
+      "id": "lentil-bolognese-with-spaghetti-carrots-peas",
+      "number": 18,
+      "name": "Lentil Bolognese with Spaghetti, Carrots & Peas",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 8.57,
+      "uses": [
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1.5 cups dry"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Basil",
+          "store": "Aldi",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Dry Lentils, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Peas"
+    },
+    {
+      "id": "chicken-thighs-with-quinoa-cauliflower-green-beans",
+      "number": 19,
+      "name": "Chicken Thighs with Quinoa, Cauliflower & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.25,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.0833,
+          "amount": "0.5 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens chicken and quinoa"
+        },
+        {
+          "name": "Feta Cheese",
+          "store": "Trader Joe's",
+          "note": "salty crumble"
+        },
+        {
+          "name": "Kalamata Olives",
+          "store": "Trader Joe's",
+          "note": "briny, Mediterranean"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Quinoa",
+      "vegNote": "Frozen Cauliflower Florets, Frozen Green Beans"
+    },
+    {
+      "id": "egg-pinto-bean-breakfast-burritos-with-potatoes",
+      "number": 20,
+      "name": "Egg & Pinto Bean Breakfast Burritos with Potatoes",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 9.87,
+      "uses": [
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.2,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Salsa, Mild",
+          "store": "Trader Joe's",
+          "note": "mild, kid-friendly"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Aldi",
+          "note": "adults only"
+        },
+        {
+          "name": "Fresh Avocados",
+          "store": "Price Chopper",
+          "note": "creamy, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Eggs, Canned Pinto Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas, Russet Potatoes",
+      "vegNote": "Frozen Green Beans"
+    },
+    {
+      "id": "ground-turkey-cauliflower-fried-rice-with-edamame-carrots",
+      "number": 21,
+      "name": "Ground Turkey & Cauliflower Fried Rice with Edamame & Carrots",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.38,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Furikake",
+          "store": "Asian food store",
+          "note": "salty, seaweed crunch on rice"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Ground Turkey, 93% Lean, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Cauliflower Florets, Frozen Edamame, Carrots"
+    },
+    {
+      "id": "pork-loin-fried-rice-with-edamame-carrots-peas",
+      "number": 22,
+      "name": "Pork Loin Fried Rice with Edamame, Carrots & Peas",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 9.99,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Toasted Sesame Seeds",
+          "store": "Trader Joe's",
+          "note": "crunch"
+        },
+        {
+          "name": "Green Onions",
+          "store": "Aldi",
+          "note": "fresh, mild onion"
+        },
+        {
+          "name": "Hoisin Sauce",
+          "store": "Asian food store",
+          "note": "sweet-savory, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin, Boneless, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Edamame, Carrots, Frozen Peas"
+    },
+    {
+      "id": "chickpea-cauliflower-pasta-with-peas-mozzarella",
+      "number": 23,
+      "name": "Chickpea & Cauliflower Pasta with Peas & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 8.36,
+      "uses": [
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Basil",
+          "store": "Price Chopper",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Canned Chickpeas, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Cauliflower Florets, Frozen Peas"
+    },
+    {
+      "id": "rotisserie-chicken-sweet-potato-broccoli-bowls-with-rice-carrots",
+      "number": 24,
+      "name": "Rotisserie Chicken, Sweet Potato & Broccoli Bowls with Rice & Carrots",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 10.25,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "1 whole"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens chicken"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, for adults"
+        },
+        {
+          "name": "Fresh Rosemary",
+          "store": "Aldi",
+          "note": "earthy, with potatoes"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Rotisserie Chicken",
+      "carbNote": "Jasmine Rice, Sweet Potatoes",
+      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Carrots"
+    },
+    {
+      "id": "tuna-corn-quesadillas-with-cheddar",
+      "number": 25,
+      "name": "Tuna & Corn Quesadillas with Cheddar",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 11.83,
+      "uses": [
+        {
+          "pack": "canned-tuna",
+          "portion": 0.5,
+          "amount": "3 cans"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Guacamole",
+          "store": "Trader Joe's",
+          "note": "ready-made, creamy"
+        },
+        {
+          "name": "Salsa Verde",
+          "store": "Trader Joe's",
+          "note": "mild, tangy"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Canned Tuna, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Frozen Corn, Frozen Broccoli Florets"
+    },
+    {
+      "id": "turkey-sweet-potato-hash-with-apples-peppers-green-beans",
+      "number": 26,
+      "name": "Turkey & Sweet Potato Hash with Apples, Peppers & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 12.12,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Sage",
+          "store": "Price Chopper",
+          "note": "earthy, with sweet potatoes"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, with turkey"
+        },
+        {
+          "name": "Maple Syrup",
+          "store": "Aldi",
+          "note": "sweet glaze note, small amount"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Turkey, 93% Lean",
+      "carbNote": "Sweet Potatoes",
+      "vegNote": "Frozen Green Beans, Bell Peppers, Apples"
+    },
+    {
+      "id": "chicken-thighs-with-sweet-potatoes-corn-broccoli",
+      "number": 27,
+      "name": "Chicken Thighs with Sweet Potatoes, Corn & Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 9.5,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Rosemary",
+          "store": "Aldi",
+          "note": "earthy, with sweet potatoes"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Price Chopper",
+          "note": "brightens chicken"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Aldi",
+          "note": "adults only"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 4,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs",
+      "carbNote": "Sweet Potatoes",
+      "vegNote": "Frozen Corn, Frozen Broccoli Florets"
+    },
+    {
+      "id": "egg-shakshuka-with-peppers-tomatoes-bread",
+      "number": 28,
+      "name": "Egg Shakshuka with Peppers, Tomatoes & Bread",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 9.66,
+      "uses": [
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "sliced-bread-whole-wheat",
+          "portion": 0.1667,
+          "amount": "8 slices"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.125,
+          "amount": "1 can"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Feta Cheese",
+          "store": "Trader Joe's",
+          "note": "salty crumble"
+        },
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        },
+        {
+          "name": "Hummus",
+          "store": "Trader Joe's",
+          "note": "creamy, mild"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Middle Eastern",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Eggs, Canned Chickpeas",
+      "carbNote": "Sliced Bread, Whole Wheat",
+      "vegNote": "Bell Peppers, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "pork-loin-with-quinoa-broccoli-carrots-apples",
+      "number": 29,
+      "name": "Pork Loin with Quinoa, Broccoli, Carrots & Apples",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 12.09,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Apple Butter",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        },
+        {
+          "name": "Fresh Sage",
+          "store": "Price Chopper",
+          "note": "earthy, with pork"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, with pork"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Pork Loin, Boneless",
+      "carbNote": "Quinoa",
+      "vegNote": "Frozen Broccoli Florets, Carrots, Apples"
+    },
+    {
+      "id": "lentil-pinto-bean-tacos-with-rice-salsa-corn",
+      "number": 30,
+      "name": "Lentil & Pinto Bean Tacos with Rice, Salsa & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 1,
+      "tierCap": 15,
+      "price": 7.39,
+      "uses": [
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1 cup dry"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy taco topping"
+        },
+        {
+          "name": "Sour Cream",
+          "store": "Aldi",
+          "note": "cools tacos, kid-friendly"
+        },
+        {
+          "name": "Fresh Cilantro",
+          "store": "Price Chopper",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Dry Lentils, Canned Pinto Beans",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Frozen Corn"
+    },
+    {
+      "id": "chicken-curry-with-naan-rice-broccoli",
+      "number": 31,
+      "name": "Chicken Curry with Naan, Rice & Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.32,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "2.5 lb"
+        },
+        {
+          "pack": "indian-curry-sauce-mild-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "naan-bread",
+          "portion": 0.5,
+          "amount": "8 pieces"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Mango Chutney",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Asian food store",
+          "note": "fresh warmth"
+        },
+        {
+          "name": "Fresh Cilantro",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs",
+      "carbNote": "Jasmine Rice, Naan Bread",
+      "vegNote": "Frozen Broccoli Florets"
+    },
+    {
+      "id": "salmon-rice-edamame-bowls",
+      "number": 32,
+      "name": "Salmon, Rice & Edamame Bowls",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 19.57,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Pickled Ginger",
+          "store": "Asian food store",
+          "note": "tangy, palate cleanser"
+        },
+        {
+          "name": "Furikake",
+          "store": "Asian food store",
+          "note": "seaweed crunch"
+        },
+        {
+          "name": "Seaweed Snacks",
+          "store": "Trader Joe's",
+          "note": "salty, kid-friendly crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Japanese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Summer",
+      "proteinNote": "Frozen Salmon Fillets, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Edamame, Frozen Broccoli Florets"
+    },
+    {
+      "id": "beef-pasta-with-tomatoes-broccoli-mozzarella",
+      "number": 33,
+      "name": "Beef Pasta with Tomatoes, Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.48,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Basil",
+          "store": "Aldi",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Fresh Mozzarella Pearls",
+          "store": "Price Chopper",
+          "note": "soft, mild cheese"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets"
+    },
+    {
+      "id": "shrimp-stir-fry-with-rice-vegetables",
+      "number": 34,
+      "name": "Shrimp Stir-Fry with Rice & Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.76,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "1.5 lb",
+          "leftover": "0.5 lb left"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Chili Crisp",
+          "store": "Asian food store",
+          "note": "adults only, crunchy heat"
+        },
+        {
+          "name": "Oyster Sauce",
+          "store": "Asian food store",
+          "note": "savory depth"
+        },
+        {
+          "name": "Green Onions",
+          "store": "Aldi",
+          "note": "fresh, mild onion"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+    },
+    {
+      "id": "chicken-shawarma-bowls-with-rice-cucumber-yogurt",
+      "number": 35,
+      "name": "Chicken Shawarma Bowls with Rice, Cucumber & Yogurt",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 14.96,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "3"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Hummus",
+          "store": "Trader Joe's",
+          "note": "creamy, mild"
+        },
+        {
+          "name": "Pickled Red Onions",
+          "store": "Trader Joe's",
+          "note": "tangy crunch"
+        },
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Middle Eastern",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Summer",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Cucumber, Carrots, Frozen Broccoli Florets"
+    },
+    {
+      "id": "pork-tenderloin-with-sweet-potatoes-green-beans",
+      "number": 36,
+      "name": "Pork Tenderloin with Sweet Potatoes & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 15.82,
+      "uses": [
+        {
+          "pack": "pork-tenderloin",
+          "portion": 1,
+          "amount": "3 lb",
+          "leftover": "freeze 1 tenderloin for a later meal"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 1,
+          "amount": "4 lb",
+          "leftover": "1 lb left"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, with pork"
+        },
+        {
+          "name": "Fresh Sage",
+          "store": "Price Chopper",
+          "note": "earthy, with sweet potatoes"
+        },
+        {
+          "name": "Apple Butter",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Pork Tenderloin",
+      "carbNote": "Sweet Potatoes, Jasmine Rice",
+      "vegNote": "Frozen Green Beans, Carrots"
+    },
+    {
+      "id": "cheese-tortellini-with-broccoli-tomatoes-mozzarella",
+      "number": 37,
+      "name": "Cheese Tortellini with Broccoli, Tomatoes & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 19.24,
+      "uses": [
+        {
+          "pack": "cheese-tortellini-refrigerated",
+          "portion": 1,
+          "amount": "1 pack"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Pesto Sauce",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Price Chopper",
+          "note": "fresh, Italian"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Cheese Tortellini, Refrigerated, Shredded Mozzarella Cheese",
+      "carbNote": "Cheese Tortellini, Refrigerated",
+      "vegNote": "Frozen Broccoli Florets, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "beef-broccoli-stir-fry-with-rice",
+      "number": 38,
+      "name": "Beef & Broccoli Stir-Fry with Rice",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.85,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Oyster Sauce",
+          "store": "Asian food store",
+          "note": "savory depth"
+        },
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Broccoli Florets, Frozen Stir-Fry Vegetables"
+    },
+    {
+      "id": "chicken-fajitas-with-rice-beans-peppers",
+      "number": 39,
+      "name": "Chicken Fajitas with Rice, Beans & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.03,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "2.5 lb"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.5,
+          "amount": "16"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Guacamole",
+          "store": "Trader Joe's",
+          "note": "ready-made, creamy"
+        },
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens fajitas"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Summer",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Canned Black Beans",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Bell Peppers, Frozen Corn"
+    },
+    {
+      "id": "turkey-chili-with-rice-beans-corn",
+      "number": 40,
+      "name": "Turkey Chili with Rice, Beans & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.19,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Cornbread Mix",
+          "store": "Trader Joe's / Aldi",
+          "note": "sweet, kid-friendly side"
+        },
+        {
+          "name": "Sour Cream",
+          "store": "Aldi",
+          "note": "cools chili, kid-friendly"
+        },
+        {
+          "name": "Fresh Cilantro",
+          "store": "Price Chopper",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American / Mexican",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Canned Crushed Tomatoes, Frozen Corn, Bell Peppers"
+    },
+    {
+      "id": "italian-sausage-peppers-pasta",
+      "number": 41,
+      "name": "Italian Sausage & Peppers Pasta",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.02,
+      "uses": [
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.2,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian seasoning",
+          "store": "Aldi",
+          "note": "pantry spice blend"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Parmesan cheese",
+          "store": "Trader Joe's",
+          "note": "salty topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Italian Sausage, Mild",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Bell Peppers, Frozen Broccoli Florets, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "pork-loin-carnitas-bowls",
+      "number": 42,
+      "name": "Pork Loin Carnitas Bowls",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 14.59,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "2.5 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "2"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Limes",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Fresh cilantro",
+          "store": "Aldi",
+          "note": "fresh herb"
+        },
+        {
+          "name": "Pickled jalapenos",
+          "store": "Trader Joe's",
+          "note": "mild tang for adults"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin, Boneless, Canned Pinto Beans",
+      "carbNote": "Jasmine Rice, Flour Tortillas",
+      "vegNote": "Frozen Corn, Cucumber, Salsa, Mild"
+    },
+    {
+      "id": "salmon-quinoa-stir-fry-vegetable-bowls",
+      "number": 43,
+      "name": "Salmon, Quinoa & Stir-Fry Vegetable Bowls",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 19.67,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy sauce",
+          "store": "Asian food store",
+          "note": "savory seasoning"
+        },
+        {
+          "name": "Sesame seeds",
+          "store": "Asian food store",
+          "note": "nutty topping"
+        },
+        {
+          "name": "Ginger",
+          "store": "Asian food store",
+          "note": "fresh aromatic"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Japanese",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets",
+      "carbNote": "Quinoa",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+    },
+    {
+      "id": "shrimp-chickpea-curry",
+      "number": 44,
+      "name": "Shrimp & Chickpea Curry",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.69,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "indian-curry-sauce-mild-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Naan bread",
+          "store": "Trader Joe's",
+          "note": "extra bread for scooping"
+        },
+        {
+          "name": "Fresh cilantro",
+          "store": "Aldi",
+          "note": "fresh herb"
+        },
+        {
+          "name": "Lime",
+          "store": "Aldi",
+          "note": "bright citrus"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw, Canned Chickpeas",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Cauliflower Florets, Indian Curry Sauce, Mild Jarred"
+    },
+    {
+      "id": "ground-beef-lentil-bolognese",
+      "number": 45,
+      "name": "Ground Beef & Lentil Bolognese",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.55,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1 cup dry"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian seasoning",
+          "store": "Aldi",
+          "note": "pantry spice blend"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Parmesan cheese",
+          "store": "Trader Joe's",
+          "note": "salty topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Beef, 85% Lean, Dry Lentils",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Canned Crushed Tomatoes, Carrots, Frozen Broccoli Florets"
+    },
+    {
+      "id": "chicken-chickpea-tagine-with-quinoa",
+      "number": 46,
+      "name": "Chicken & Chickpea Tagine with Quinoa",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 15.54,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Cumin",
+          "store": "Aldi",
+          "note": "warm spice"
+        },
+        {
+          "name": "Lemon",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Fresh parsley",
+          "store": "Aldi",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
+      "carbNote": "Quinoa, Sweet Potatoes",
+      "vegNote": "Carrots, Sweet Potatoes"
+    },
+    {
+      "id": "ground-turkey-stuffed-peppers-with-rice-corn",
+      "number": 47,
+      "name": "Ground Turkey Stuffed Peppers with Rice & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.34,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Taco seasoning",
+          "store": "Aldi",
+          "note": "mild spice blend"
+        },
+        {
+          "name": "Salsa, Mild",
+          "store": "Aldi",
+          "note": "mild topping"
+        },
+        {
+          "name": "Sour cream",
+          "store": "Aldi",
+          "note": "cool topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Summer",
+      "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Bell Peppers, Frozen Corn"
+    },
+    {
+      "id": "cheese-tortellini-with-peas-carrots-cheddar",
+      "number": 48,
+      "name": "Cheese Tortellini with Peas, Carrots & Cheddar",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.16,
+      "uses": [
+        {
+          "pack": "cheese-tortellini-refrigerated",
+          "portion": 1,
+          "amount": "1 pack"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Butter",
+          "store": "Aldi",
+          "note": "rich finish"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Fresh parsley",
+          "store": "Aldi",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 15,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Cheese Tortellini, Refrigerated, Shredded Cheddar Cheese",
+      "carbNote": "Cheese Tortellini, Refrigerated",
+      "vegNote": "Frozen Peas, Carrots"
+    },
+    {
+      "id": "pork-chops-with-quinoa-apples-broccoli",
+      "number": 49,
+      "name": "Pork Chops with Quinoa, Apples & Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.78,
+      "uses": [
+        {
+          "pack": "pork-loin-top-loin-chops-boneless",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Dijon mustard",
+          "store": "Aldi",
+          "note": "tangy spread"
+        },
+        {
+          "name": "Cinnamon",
+          "store": "Aldi",
+          "note": "warm spice for apples"
+        },
+        {
+          "name": "Lemon",
+          "store": "Aldi",
+          "note": "bright citrus"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Pork Loin Top Loin Chops, Boneless",
+      "carbNote": "Quinoa",
+      "vegNote": "Apples, Frozen Broccoli Florets, Carrots"
+    },
+    {
+      "id": "rotisserie-chicken-enchiladas-with-beans-corn",
+      "number": 50,
+      "name": "Rotisserie Chicken Enchiladas with Beans & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.65,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "1 whole"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Enchilada sauce",
+          "store": "Aldi",
+          "note": "mild sauce"
+        },
+        {
+          "name": "Sour cream",
+          "store": "Aldi",
+          "note": "cool topping"
+        },
+        {
+          "name": "Fresh cilantro",
+          "store": "Aldi",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Rotisserie Chicken, Canned Black Beans",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Salsa, Mild, Frozen Corn, Bell Peppers"
+    },
+    {
+      "id": "tuna-pasta-with-peas-tomatoes-broccoli-mozzarella",
+      "number": 51,
+      "name": "Tuna Pasta with Peas, Tomatoes, Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.05,
+      "uses": [
+        {
+          "pack": "canned-tuna",
+          "portion": 0.5,
+          "amount": "4 cans"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.0833,
+          "amount": "1 can"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Lemon",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Fresh basil",
+          "store": "Trader Joe's",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Canned Tuna, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Frozen Peas, Canned Crushed Tomatoes, Frozen Broccoli Florets"
+    },
+    {
+      "id": "egg-sausage-breakfast-burritos-with-potatoes-peppers",
+      "number": 52,
+      "name": "Egg & Sausage Breakfast Burritos with Potatoes & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.06,
+      "uses": [
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Salsa, Mild",
+          "store": "Aldi",
+          "note": "mild topping"
+        },
+        {
+          "name": "Sour cream",
+          "store": "Aldi",
+          "note": "cool topping"
+        },
+        {
+          "name": "Hot sauce",
+          "store": "Aldi",
+          "note": "heat for adults"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Italian Sausage, Mild, Eggs",
+      "carbNote": "Flour Tortillas, Russet Potatoes",
+      "vegNote": "Bell Peppers"
+    },
+    {
+      "id": "shrimp-lo-mein-with-stir-fry-vegetables-carrots-edamame",
+      "number": 53,
+      "name": "Shrimp Lo Mein with Stir-Fry Vegetables, Carrots & Edamame",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 17.78,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy sauce",
+          "store": "Asian food store",
+          "note": "savory seasoning"
+        },
+        {
+          "name": "Sesame oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Ginger",
+          "store": "Asian food store",
+          "note": "fresh aromatic"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Frozen Stir-Fry Vegetables, Carrots, Frozen Edamame"
+    },
+    {
+      "id": "chicken-thighs-with-naan-chickpeas-cucumber",
+      "number": 54,
+      "name": "Chicken Thighs with Naan, Chickpeas & Cucumber",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 15.79,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "2.5 lb"
+        },
+        {
+          "pack": "naan-bread",
+          "portion": 0.5,
+          "amount": "4"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "2"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Lemon",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Cumin",
+          "store": "Aldi",
+          "note": "warm spice"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Middle Eastern",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 7,
+      "season": "Summer",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
+      "carbNote": "Naan Bread",
+      "vegNote": "Cucumber, Frozen Stir-Fry Vegetables, Carrots"
+    },
+    {
+      "id": "ground-beef-shepherd-s-pie-with-mixed-vegetables",
+      "number": 55,
+      "name": "Ground Beef Shepherd's Pie with Mixed Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.62,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "frozen-mixed-vegetables",
+          "portion": 0.1667,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "milk-whole",
+          "portion": 0.125,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Butter",
+          "store": "Aldi",
+          "note": "rich finish"
+        },
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Fresh thyme",
+          "store": "Trader Joe's",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Beef, 85% Lean",
+      "carbNote": "Russet Potatoes",
+      "vegNote": "Frozen Mixed Vegetables, Carrots"
+    },
+    {
+      "id": "salmon-with-rice-corn-green-beans",
+      "number": 56,
+      "name": "Salmon with Rice, Corn & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 18.91,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Lemon",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Butter",
+          "store": "Aldi",
+          "note": "rich finish"
+        },
+        {
+          "name": "Fresh dill",
+          "store": "Trader Joe's",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Corn, Frozen Green Beans"
+    },
+    {
+      "id": "pork-tenderloin-stir-fry-with-noodles-edamame-peppers",
+      "number": 57,
+      "name": "Pork Tenderloin Stir-Fry with Noodles, Edamame & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 15.53,
+      "uses": [
+        {
+          "pack": "pork-tenderloin",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze 1 tenderloin for a later meal"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy sauce",
+          "store": "Asian food store",
+          "note": "savory seasoning"
+        },
+        {
+          "name": "Sesame oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Ginger",
+          "store": "Asian food store",
+          "note": "fresh aromatic"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Pork Tenderloin",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Frozen Edamame, Bell Peppers, Frozen Stir-Fry Vegetables, Carrots"
+    },
+    {
+      "id": "lentil-sausage-soup-with-bread-carrots-green-beans",
+      "number": 58,
+      "name": "Lentil & Sausage Soup with Bread, Carrots & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.46,
+      "uses": [
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1.5 cups dry"
+        },
+        {
+          "pack": "sliced-bread-whole-wheat",
+          "portion": 0.1667,
+          "amount": "8 slices"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Garlic",
+          "store": "Aldi",
+          "note": "fresh aromatic"
+        },
+        {
+          "name": "Italian seasoning",
+          "store": "Aldi",
+          "note": "pantry spice blend"
+        },
+        {
+          "name": "Parmesan cheese",
+          "store": "Trader Joe's",
+          "note": "salty topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Italian Sausage, Mild, Dry Lentils",
+      "carbNote": "Sliced Bread, Whole Wheat",
+      "vegNote": "Carrots, Frozen Green Beans, Canned Crushed Tomatoes"
+    },
+    {
+      "id": "ground-turkey-sweet-potato-hash-with-eggs-peppers",
+      "number": 59,
+      "name": "Ground Turkey & Sweet Potato Hash with Eggs & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 15.56,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "eggs",
+          "portion": 0.3333,
+          "amount": "8"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Paprika",
+          "store": "Aldi",
+          "note": "mild spice"
+        },
+        {
+          "name": "Salsa, Mild",
+          "store": "Aldi",
+          "note": "mild topping"
+        },
+        {
+          "name": "Fresh cilantro",
+          "store": "Aldi",
+          "note": "fresh herb"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Ground Turkey, 93% Lean, Eggs",
+      "carbNote": "Sweet Potatoes",
+      "vegNote": "Sweet Potatoes, Bell Peppers, Frozen Corn"
+    },
+    {
+      "id": "chicken-curry-with-lentils-cauliflower-naan",
+      "number": 60,
+      "name": "Chicken Curry with Lentils, Cauliflower & Naan",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 2,
+      "tierCap": 20,
+      "price": 16.01,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "2.5 lb"
+        },
+        {
+          "pack": "indian-curry-sauce-mild-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1 cup dry"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "naan-bread",
+          "portion": 0.5,
+          "amount": "4"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh cilantro",
+          "store": "Aldi",
+          "note": "fresh herb"
+        },
+        {
+          "name": "Lime",
+          "store": "Aldi",
+          "note": "bright citrus"
+        },
+        {
+          "name": "Greek yogurt",
+          "store": "Aldi",
+          "note": "cool topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Dry Lentils",
+      "carbNote": "Naan Bread",
+      "vegNote": "Frozen Cauliflower Florets"
+    },
+    {
+      "id": "salmon-with-potatoes-mixed-vegetables",
+      "number": 61,
+      "name": "Salmon with Potatoes & Mixed Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.82,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "1 lb left"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.2,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-mixed-vegetables",
+          "portion": 0.25,
+          "amount": "3 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Dill",
+          "store": "Aldi",
+          "note": "fresh, with salmon"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens salmon"
+        },
+        {
+          "name": "Capers",
+          "store": "Trader Joe's",
+          "note": "salty, briny, adults"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 3,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets",
+      "carbNote": "Russet Potatoes",
+      "vegNote": "Frozen Mixed Vegetables"
+    },
+    {
+      "id": "shrimp-alfredo-pasta-with-broccoli",
+      "number": 62,
+      "name": "Shrimp Alfredo Pasta with Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.27,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "1.5 lb",
+          "leftover": "0.5 lb left"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "alfredo-sauce-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh finish"
+        },
+        {
+          "name": "Grated Parmesan",
+          "store": "Trader Joe's",
+          "note": "salty finish"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Broccoli Florets"
+    },
+    {
+      "id": "chicken-alfredo-pasta-with-broccoli",
+      "number": 63,
+      "name": "Chicken Alfredo Pasta with Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 20.63,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.2,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "alfredo-sauce-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Sun-Dried Tomatoes",
+          "store": "Trader Joe's",
+          "note": "sweet-tart, Italian"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        },
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Broccoli Florets"
+    },
+    {
+      "id": "pork-chops-with-apples-potatoes-green-beans",
+      "number": 64,
+      "name": "Pork Chops with Apples, Potatoes & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 20.94,
+      "uses": [
+        {
+          "pack": "pork-loin-top-loin-chops-boneless",
+          "portion": 1,
+          "amount": "4 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.5,
+          "amount": "4 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "2 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Apple Butter",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        },
+        {
+          "name": "Fresh Sage",
+          "store": "Price Chopper",
+          "note": "earthy, with pork"
+        },
+        {
+          "name": "Maple Syrup",
+          "store": "Aldi",
+          "note": "sweet glaze note, small amount"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 4,
+      "season": "Fall - Sweater Weather",
+      "proteinNote": "Pork Loin Top Loin Chops, Boneless",
+      "carbNote": "Russet Potatoes",
+      "vegNote": "Frozen Green Beans, Apples"
+    },
+    {
+      "id": "beef-bean-burritos-with-rice-cheese-peppers",
+      "number": 65,
+      "name": "Beef & Bean Burritos with Rice, Cheese & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.69,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.5,
+          "amount": "16"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Guacamole",
+          "store": "Trader Joe's",
+          "note": "ready-made, creamy"
+        },
+        {
+          "name": "Fresh Pico de Gallo",
+          "store": "Price Chopper",
+          "note": "fresh crunch"
+        },
+        {
+          "name": "Sour Cream",
+          "store": "Aldi",
+          "note": "cools burritos, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean, Canned Black Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Bell Peppers",
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
+    },
+    {
+      "id": "shrimp-tacos-with-rice-beans-peppers",
+      "number": 66,
+      "name": "Shrimp Tacos with Rice, Beans & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.22,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.5,
+          "amount": "16"
+        },
+        {
+          "pack": "canned-black-beans",
+          "portion": 0.125,
+          "amount": "1 can"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Mango Salsa",
+          "store": "Trader Joe's",
+          "note": "sweet, mild, kid-friendly"
+        },
+        {
+          "name": "Fresh Cabbage, shredded",
+          "store": "Aldi",
+          "note": "fresh crunch"
+        },
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens shrimp tacos"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Summer",
+      "proteinNote": "Frozen Shrimp, Raw, Canned Black Beans",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Frozen Corn, Bell Peppers",
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
+    },
+    {
+      "id": "salmon-pasta-with-peas-broccoli-mozzarella",
+      "number": 67,
+      "name": "Salmon Pasta with Peas, Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 20.53,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 0.5,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Capers",
+          "store": "Trader Joe's",
+          "note": "salty, briny, adults"
+        },
+        {
+          "name": "Fresh Dill",
+          "store": "Aldi",
+          "note": "fresh, with salmon"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens pasta"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Frozen Peas, Frozen Broccoli Florets"
+    },
+    {
+      "id": "chicken-sausage-jambalaya-with-rice-peppers",
+      "number": 68,
+      "name": "Chicken & Sausage Jambalaya with Rice & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 20.75,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-mixed-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Cajun Seasoning",
+          "store": "Trader Joe's",
+          "note": "warm spice, mild for kids, adults add more"
+        },
+        {
+          "name": "Green Onions",
+          "store": "Aldi",
+          "note": "fresh, mild onion"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Trader Joe's",
+          "note": "adults only"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Cajun-inspired",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Italian Sausage, Mild",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Bell Peppers, Canned Crushed Tomatoes, Frozen Mixed Vegetables"
+    },
+    {
+      "id": "mac-cheese-with-chicken-bacon-broccoli",
+      "number": 69,
+      "name": "Mac & Cheese with Chicken, Bacon & Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.59,
+      "uses": [
+        {
+          "pack": "pasta-penne",
+          "portion": 0.25,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.5,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "milk-whole",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bacon",
+          "portion": 0.125,
+          "amount": "0.5 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Breadcrumbs",
+          "store": "Aldi",
+          "note": "crunchy topping"
+        },
+        {
+          "name": "Fresh Chives",
+          "store": "Aldi",
+          "note": "mild onion"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Trader Joe's",
+          "note": "adults only"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Shredded Cheddar Cheese, Bacon",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Broccoli Florets"
+    },
+    {
+      "id": "beef-stir-fry-with-noodles-peppers-broccoli",
+      "number": 70,
+      "name": "Beef Stir-Fry with Noodles, Peppers & Broccoli",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.04,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.2,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.5,
+          "amount": "3"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Hoisin Sauce",
+          "store": "Asian food store",
+          "note": "sweet-savory, kid-friendly"
+        },
+        {
+          "name": "Chili Crisp",
+          "store": "Asian food store",
+          "note": "adults only, crunchy heat"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Asian-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Bell Peppers, Frozen Broccoli Florets, Frozen Stir-Fry Vegetables"
+    },
+    {
+      "id": "salmon-quinoa-stir-fry-vegetable-bowls-with-edamame",
+      "number": 71,
+      "name": "Salmon, Quinoa & Stir-Fry Vegetable Bowls with Edamame",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 24.66,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "1 lb left"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy Sauce",
+          "store": "Asian food store",
+          "note": "salty, mild umami for the bowls"
+        },
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Japanese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets, Frozen Edamame",
+      "carbNote": "Quinoa",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+    },
+    {
+      "id": "shrimp-italian-sausage-skillet-with-rice-peppers-corn",
+      "number": 72,
+      "name": "Shrimp & Italian Sausage Skillet with Rice, Peppers & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.68,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "1 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Cajun Seasoning",
+          "store": "Trader Joe's",
+          "note": "mild warmth, adults can add more"
+        },
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens the shrimp"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Price Chopper",
+          "note": "adults add heat at the table"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Cajun",
+      "complexity": "Medium",
+      "prepMinutes": 25,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw, Italian Sausage, Mild",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Bell Peppers, Frozen Corn"
+    },
+    {
+      "id": "mediterranean-ground-beef-chickpea-bowls-with-quinoa-cucumber-yogurt",
+      "number": 73,
+      "name": "Mediterranean Ground Beef & Chickpea Bowls with Quinoa, Cucumber & Yogurt",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 19.84,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "cucumber",
+          "portion": 1,
+          "amount": "1"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens the yogurt sauce"
+        },
+        {
+          "name": "Kalamata Olives",
+          "store": "Trader Joe's",
+          "note": "briny, Mediterranean"
+        },
+        {
+          "name": "Dried Oregano",
+          "store": "Aldi",
+          "note": "herby, no heat"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mediterranean",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean, Canned Chickpeas, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Quinoa",
+      "vegNote": "Cucumber, Frozen Green Beans, Carrots"
+    },
+    {
+      "id": "chicken-thighs-with-bacon-sweet-potatoes-apples-green-beans",
+      "number": 74,
+      "name": "Chicken Thighs with Bacon, Sweet Potatoes, Apples & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 20.62,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "bacon",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Maple Syrup",
+          "store": "Aldi",
+          "note": "sweet glaze note, small amount"
+        },
+        {
+          "name": "Fresh Thyme",
+          "store": "Price Chopper",
+          "note": "earthy, with chicken"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, with pork and chicken"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 6,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Bacon",
+      "carbNote": "Sweet Potatoes",
+      "vegNote": "Frozen Green Beans, Carrots, Apples"
+    },
+    {
+      "id": "pork-loin-italian-sausage-pasta-with-tomatoes-broccoli-mozzarella",
+      "number": 75,
+      "name": "Pork Loin & Italian Sausage Pasta with Tomatoes, Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.3,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "1.5 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.2,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Aldi",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Garlic Bread",
+          "store": "Price Chopper",
+          "note": "kid-friendly side"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin, Boneless, Italian Sausage, Mild, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets"
+    },
+    {
+      "id": "rotisserie-chicken-pinto-bean-enchiladas-with-rice-peppers",
+      "number": 76,
+      "name": "Rotisserie Chicken & Pinto Bean Enchiladas with Rice & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 24.53,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "2 whole"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.5,
+          "amount": "16"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.04,
+          "amount": "2 cups dry"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy topping"
+        },
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens the enchiladas"
+        },
+        {
+          "name": "Sour Cream",
+          "store": "Price Chopper",
+          "note": "cool, kid-friendly topping"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 8,
+      "season": "Year-round",
+      "proteinNote": "Rotisserie Chicken, Canned Pinto Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas, Jasmine Rice",
+      "vegNote": "Frozen Corn, Bell Peppers"
+    },
+    {
+      "id": "chicken-lentil-chickpea-curry-with-naan-rice-cauliflower",
+      "number": 77,
+      "name": "Chicken, Lentil & Chickpea Curry with Naan, Rice & Cauliflower",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.95,
+      "uses": [
+        {
+          "pack": "boneless-skinless-chicken-thighs",
+          "portion": 0.3333,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "dry-lentils",
+          "portion": 0.1667,
+          "amount": "1.5 cups dry"
+        },
+        {
+          "pack": "canned-chickpeas",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "indian-curry-sauce-mild-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "naan-bread",
+          "portion": 0.5,
+          "amount": "8"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Mango Chutney",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        },
+        {
+          "name": "Garam Masala",
+          "store": "Asian food store",
+          "note": "warm spice, no heat"
+        },
+        {
+          "name": "Canned Coconut Milk",
+          "store": "Asian food store",
+          "note": "richer, milder curry"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Indian-inspired",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 8,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Boneless Skinless Chicken Thighs, Dry Lentils, Canned Chickpeas, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Naan Bread, Jasmine Rice",
+      "vegNote": "Frozen Cauliflower Florets"
+    },
+    {
+      "id": "tuna-noodle-casserole-with-peas-corn-broccoli-cheddar",
+      "number": 78,
+      "name": "Tuna Noodle Casserole with Peas, Corn, Broccoli & Cheddar",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.65,
+      "uses": [
+        {
+          "pack": "canned-tuna",
+          "portion": 1,
+          "amount": "6 cans",
+          "leftover": "2 cans left"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "milk-whole",
+          "portion": 0.125,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Ritz Crackers",
+          "store": "Aldi",
+          "note": "crunchy casserole topping"
+        },
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, mild depth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Canned Tuna, Shredded Cheddar Cheese",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Peas, Frozen Corn, Frozen Broccoli Florets"
+    },
+    {
+      "id": "ground-turkey-pinto-bean-burrito-bowls-with-quinoa-corn-peppers",
+      "number": 79,
+      "name": "Ground Turkey & Pinto Bean Burrito Bowls with Quinoa, Corn & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.53,
+      "uses": [
+        {
+          "pack": "ground-turkey-93-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "quinoa",
+          "portion": 0.2,
+          "amount": "2 cups dry"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy bowl topping"
+        },
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens the bowls"
+        },
+        {
+          "name": "Taco Seasoning",
+          "store": "Trader Joe's",
+          "note": "mild, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Ground Turkey, 93% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
+      "carbNote": "Quinoa",
+      "vegNote": "Bell Peppers, Frozen Corn",
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
+    },
+    {
+      "id": "pork-tenderloin-with-potatoes-green-beans-apples",
+      "number": 80,
+      "name": "Pork Tenderloin with Potatoes, Green Beans & Apples",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.55,
+      "uses": [
+        {
+          "pack": "pork-tenderloin",
+          "portion": 1,
+          "amount": "3 lb",
+          "leftover": "freeze 1 tenderloin for a later meal"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.5,
+          "amount": "4 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "apples",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        },
+        {
+          "pack": "greek-yogurt-plain-nonfat",
+          "portion": 0.1667,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, with pork"
+        },
+        {
+          "name": "Fresh Sage",
+          "store": "Price Chopper",
+          "note": "earthy, with apples"
+        },
+        {
+          "name": "Apple Butter",
+          "store": "Trader Joe's",
+          "note": "sweet, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Medium",
+      "prepMinutes": 30,
+      "ingredientCount": 7,
+      "season": "Fall / Winter - Sweater Weather",
+      "proteinNote": "Pork Tenderloin, Greek Yogurt, Plain Nonfat",
+      "carbNote": "Russet Potatoes",
+      "vegNote": "Frozen Green Beans, Carrots, Apples, Bell Peppers"
+    },
+    {
+      "id": "pork-loin-chops-with-pasta-tomatoes-broccoli-mozzarella",
+      "number": 81,
+      "name": "Pork Loin Chops with Pasta, Tomatoes, Broccoli & Mozzarella",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.92,
+      "uses": [
+        {
+          "pack": "pork-loin-top-loin-chops-boneless",
+          "portion": 1,
+          "amount": "4 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "pasta-spaghetti",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.1667,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Aldi",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Garlic Bread",
+          "store": "Price Chopper",
+          "note": "kid-friendly side"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin Top Loin Chops, Boneless, Shredded Mozzarella Cheese",
+      "carbNote": "Pasta, Spaghetti",
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets, Carrots"
+    },
+    {
+      "id": "egg-sausage-bacon-breakfast-burritos-with-potatoes-peppers-cheese",
+      "number": 82,
+      "name": "Egg, Sausage & Bacon Breakfast Burritos with Potatoes, Peppers & Cheese",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.47,
+      "uses": [
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "russet-potatoes",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.3333,
+          "amount": "12"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bacon",
+          "portion": 0.125,
+          "amount": "0.5 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Salsa Verde",
+          "store": "Trader Joe's",
+          "note": "tangy, mild"
+        },
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy burrito filling"
+        },
+        {
+          "name": "Hot Sauce",
+          "store": "Price Chopper",
+          "note": "adults add heat at the table"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 8,
+      "season": "Year-round",
+      "proteinNote": "Eggs, Italian Sausage, Mild, Shredded Cheddar Cheese, Bacon",
+      "carbNote": "Flour Tortillas, Russet Potatoes",
+      "vegNote": "Bell Peppers, Frozen Corn"
+    },
+    {
+      "id": "cheese-tortellini-with-italian-sausage-tomatoes-green-beans",
+      "number": 83,
+      "name": "Cheese Tortellini with Italian Sausage, Tomatoes & Green Beans",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.08,
+      "uses": [
+        {
+          "pack": "cheese-tortellini-refrigerated",
+          "portion": 1,
+          "amount": "1 pack"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "1 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "canned-crushed-tomatoes",
+          "portion": 0.0833,
+          "amount": "1 can"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.1,
+          "amount": "1 cup"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        },
+        {
+          "name": "Fresh Basil",
+          "store": "Aldi",
+          "note": "fresh, Italian"
+        },
+        {
+          "name": "Sun-Dried Tomatoes",
+          "store": "Trader Joe's",
+          "note": "sweet-tart, Italian"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Cheese Tortellini, Refrigerated, Italian Sausage, Mild, Shredded Mozzarella Cheese",
+      "carbNote": "Cheese Tortellini, Refrigerated",
+      "vegNote": "Canned Crushed Tomatoes, Frozen Green Beans"
+    },
+    {
+      "id": "salmon-with-sweet-potatoes-green-beans-corn",
+      "number": 84,
+      "name": "Salmon with Sweet Potatoes, Green Beans & Corn",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.8,
+      "uses": [
+        {
+          "pack": "frozen-salmon-fillets",
+          "portion": 1,
+          "amount": "2 lb",
+          "leftover": "1 lb left"
+        },
+        {
+          "pack": "sweet-potatoes",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-corn",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Lemons",
+          "store": "Aldi",
+          "note": "brightens the salmon"
+        },
+        {
+          "name": "Fresh Dill",
+          "store": "Price Chopper",
+          "note": "mild, with salmon"
+        },
+        {
+          "name": "Honey",
+          "store": "Aldi",
+          "note": "sweet glaze note, small amount"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 4,
+      "season": "Year-round",
+      "proteinNote": "Frozen Salmon Fillets",
+      "carbNote": "Sweet Potatoes",
+      "vegNote": "Frozen Green Beans, Frozen Corn"
+    },
+    {
+      "id": "shrimp-fried-rice-with-eggs-edamame-stir-fry-vegetables",
+      "number": 85,
+      "name": "Shrimp Fried Rice with Eggs, Edamame & Stir-Fry Vegetables",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.87,
+      "uses": [
+        {
+          "pack": "frozen-shrimp-raw",
+          "portion": 1,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "eggs",
+          "portion": 0.5,
+          "amount": "12"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy Sauce",
+          "store": "Asian food store",
+          "note": "salty, mild umami"
+        },
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 5,
+      "season": "Year-round",
+      "proteinNote": "Frozen Shrimp, Raw, Eggs, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Edamame, Frozen Stir-Fry Vegetables"
+    },
+    {
+      "id": "ground-beef-pinto-bean-tacos-with-salsa-cheese-peppers",
+      "number": 86,
+      "name": "Ground Beef & Pinto Bean Tacos with Salsa, Cheese & Peppers",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 23.5,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "flour-tortillas",
+          "portion": 0.5,
+          "amount": "16"
+        },
+        {
+          "pack": "canned-pinto-beans",
+          "portion": 0.25,
+          "amount": "2 cans"
+        },
+        {
+          "pack": "salsa-mild",
+          "portion": 0.25,
+          "amount": "1 cup"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Fresh Avocados",
+          "store": "Aldi",
+          "note": "creamy taco topping"
+        },
+        {
+          "name": "Fresh Limes",
+          "store": "Aldi",
+          "note": "brightens the tacos"
+        },
+        {
+          "name": "Taco Seasoning",
+          "store": "Trader Joe's",
+          "note": "mild, kid-friendly"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Mexican",
+      "complexity": "Easy",
+      "prepMinutes": 20,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
+      "carbNote": "Flour Tortillas",
+      "vegNote": "Bell Peppers",
+      "note": "Bell Peppers - cook before serving for the sensitive adult."
+    },
+    {
+      "id": "pork-loin-italian-sausage-stir-fry-with-rice-peppers-edamame",
+      "number": 87,
+      "name": "Pork Loin & Italian Sausage Stir-Fry with Rice, Peppers & Edamame",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 21.28,
+      "uses": [
+        {
+          "pack": "pork-loin-boneless",
+          "portion": 0.3333,
+          "amount": "3 lb"
+        },
+        {
+          "pack": "italian-sausage-mild",
+          "portion": 1,
+          "amount": "1 lb",
+          "leftover": "freeze extra for a later meal"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-stir-fry-vegetables",
+          "portion": 0.3333,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "frozen-edamame",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.3333,
+          "amount": "2"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy Sauce",
+          "store": "Asian food store",
+          "note": "salty, mild umami"
+        },
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Pork Loin, Boneless, Italian Sausage, Mild, Frozen Edamame",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame, Carrots, Bell Peppers"
+    },
+    {
+      "id": "rotisserie-chicken-alfredo-pasta-with-broccoli-peas-bacon",
+      "number": 88,
+      "name": "Rotisserie Chicken Alfredo Pasta with Broccoli, Peas & Bacon",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 24.3,
+      "uses": [
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 1,
+          "amount": "1 whole"
+        },
+        {
+          "pack": "pasta-penne",
+          "portion": 0.2,
+          "amount": "1.5 lb"
+        },
+        {
+          "pack": "alfredo-sauce-jarred",
+          "portion": 0.5,
+          "amount": "1 jar"
+        },
+        {
+          "pack": "frozen-broccoli-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "shredded-mozzarella-cheese",
+          "portion": 0.2,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "bacon",
+          "portion": 0.25,
+          "amount": "1 lb"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Italian Seasoning",
+          "store": "Trader Joe's",
+          "note": "herby, no heat"
+        },
+        {
+          "name": "Fresh Spinach",
+          "store": "Aldi",
+          "note": "wilts into pasta"
+        },
+        {
+          "name": "Garlic Bread",
+          "store": "Price Chopper",
+          "note": "kid-friendly side"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Italian",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 7,
+      "season": "Year-round",
+      "proteinNote": "Rotisserie Chicken, Shredded Mozzarella Cheese, Bacon",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Broccoli Florets, Frozen Peas"
+    },
+    {
+      "id": "ground-beef-cauliflower-green-bean-stir-fry-with-rice-carrots",
+      "number": 89,
+      "name": "Ground Beef, Cauliflower & Green Bean Stir-Fry with Rice & Carrots",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.62,
+      "uses": [
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 1,
+          "amount": "2.5 lb",
+          "leftover": "1.5 lb left"
+        },
+        {
+          "pack": "jasmine-rice",
+          "portion": 0.0625,
+          "amount": "3 cups dry"
+        },
+        {
+          "pack": "frozen-cauliflower-florets",
+          "portion": 0.25,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "frozen-green-beans",
+          "portion": 0.2,
+          "amount": "3 cups"
+        },
+        {
+          "pack": "carrots",
+          "portion": 0.1667,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "bell-peppers",
+          "portion": 0.1667,
+          "amount": "1"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Soy Sauce",
+          "store": "Asian food store",
+          "note": "salty, mild umami"
+        },
+        {
+          "name": "Toasted Sesame Oil",
+          "store": "Asian food store",
+          "note": "nutty finish"
+        },
+        {
+          "name": "Fresh Ginger",
+          "store": "Aldi",
+          "note": "fresh, mild warmth"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "Chinese-inspired",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean",
+      "carbNote": "Jasmine Rice",
+      "vegNote": "Frozen Cauliflower Florets, Frozen Green Beans, Carrots, Bell Peppers"
+    },
+    {
+      "id": "mac-cheese-with-ground-beef-bacon-peas",
+      "number": 90,
+      "name": "Mac & Cheese with Ground Beef, Bacon & Peas",
+      "costco": true,
+      "nights": 2,
+      "priceTier": 3,
+      "tierCap": 25,
+      "price": 22.47,
+      "uses": [
+        {
+          "pack": "pasta-penne",
+          "portion": 0.125,
+          "amount": "1 lb"
+        },
+        {
+          "pack": "shredded-cheddar-cheese",
+          "portion": 0.5,
+          "amount": "4 cups"
+        },
+        {
+          "pack": "milk-whole",
+          "portion": 0.125,
+          "amount": "2 cups"
+        },
+        {
+          "pack": "ground-beef-85-lean",
+          "portion": 0.5,
+          "amount": "2 lb"
+        },
+        {
+          "pack": "bacon",
+          "portion": 0.125,
+          "amount": "0.5 lb"
+        },
+        {
+          "pack": "frozen-peas",
+          "portion": 0.1667,
+          "amount": "2 cups"
+        }
+      ],
+      "mixins": [
+        {
+          "name": "Ritz Crackers",
+          "store": "Aldi",
+          "note": "crunchy topping"
+        },
+        {
+          "name": "Dijon Mustard",
+          "store": "Trader Joe's",
+          "note": "tangy, mild depth"
+        },
+        {
+          "name": "Fresh Parsley",
+          "store": "Aldi",
+          "note": "fresh, bright"
+        }
+      ],
+      "alsoNeeds": [],
+      "cuisine": "American",
+      "complexity": "Easy",
+      "prepMinutes": 25,
+      "ingredientCount": 6,
+      "season": "Year-round",
+      "proteinNote": "Ground Beef, 85% Lean, Shredded Cheddar Cheese, Bacon",
+      "carbNote": "Pasta, Penne",
+      "vegNote": "Frozen Peas"
+    }
+  ]
+}
