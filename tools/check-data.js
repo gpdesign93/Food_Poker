@@ -40,6 +40,7 @@ packs.forEach((p, i) => {
 /* ---------- meals ---------- */
 const RANGES = { effort: [1, 5], indulgence: [1, 5], health: [0, 100], rating: [1, 5] };
 let withUses = 0, costable = 0, totalNights = 0, nightsKnown = 0;
+let mixinCount = 0, mixinPriced = 0, withMixins = 0;
 const packUse = new Map();
 
 meals.forEach((m, i) => {
@@ -79,7 +80,28 @@ meals.forEach((m, i) => {
   });
   if (priced) costable++;
 
-  if (!Array.isArray(m.uses) && !Array.isArray(m.alsoNeeds) && !Array.isArray(m.notable))
+  const mixins = Array.isArray(m.mixins) ? m.mixins : [];
+  if (mixins.length) withMixins++;
+  mixins.forEach((x, j) => {
+    const xat = `${at}.mixins[${j}]`;
+    mixinCount++;
+    if (!x || typeof x !== 'object') return errors.push(`${xat}: not an object`);
+    if (!x.pack && !x.name) return errors.push(`${xat}: needs either pack or name`);
+    if (x.pack && x.name) warn.push(`${xat}: has both pack and name — pack wins`);
+    if (x.pack) {
+      const p = byId.get(x.pack);
+      if (!p) return errors.push(`${xat}: no pack with id "${x.pack}"`);
+      if (p.price != null) mixinPriced++;
+      packUse.set(x.pack, (packUse.get(x.pack) || 0) + 1);
+    } else {
+      if (x.price == null) warn.push(`${xat} "${x.name}": no price — it lands on the list uncosted`);
+      else if (typeof x.price !== 'number' || x.price < 0) errors.push(`${xat}: price must be a positive number`);
+      else mixinPriced++;
+    }
+  });
+
+  if (!Array.isArray(m.uses) && !Array.isArray(m.mixins) &&
+      !Array.isArray(m.alsoNeeds) && !Array.isArray(m.notable))
     warn.push(`${at}: nothing to buy — it contributes no shopping list`);
 });
 
@@ -105,6 +127,8 @@ out.push(`  costing        ${costable}/${meals.length} meals can be priced from 
 out.push(`  bulk overlap   ${shared.length} packs are used by more than one meal` +
          (shared.length ? ` (best: ${shared.sort((a,b)=>b[1]-a[1]).slice(0,3)
            .map(([id,n]) => `${id} x${n}`).join(', ')})` : ''));
+out.push(`  enhancements   ${mixinCount} optional mixins across ${withMixins} meals, ` +
+         `${mixinPriced}/${mixinCount} priced`);
 out.push(`  fortnight      ${nightsKnown}/${meals.length} meals state their nights; ` +
          `average stretch ${(totalNights / (meals.length || 1)).toFixed(1)} nights`);
 out.push(`  a 5-card hand  would cover about ${(5 * totalNights / (meals.length || 1)).toFixed(0)} nights of 14`);

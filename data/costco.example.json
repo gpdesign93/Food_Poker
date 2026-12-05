@@ -1,49 +1,212 @@
 {
   "version": 1,
   "packs": [
-    { "id": "rotisserie-chicken", "name": "Rotisserie chicken", "store": "costco", "aisle": "Deli",
-      "price": 4.99, "size": "1 bird, ~3 lb", "covers": 2, "perishable": true, "freezes": true },
-    { "id": "chicken-thighs", "name": "Boneless chicken thighs", "store": "costco", "aisle": "Meat",
-      "price": 17.99, "size": "6 lb", "covers": 3, "perishable": true, "freezes": true },
-    { "id": "ground-beef", "name": "Ground beef 88/12", "store": "costco", "aisle": "Meat",
-      "price": 24.99, "size": "4 x 1.33 lb", "covers": 3, "perishable": true, "freezes": true },
-    { "id": "tortillas", "name": "Corn tortillas", "store": "costco", "aisle": "Bakery",
-      "price": 6.49, "size": "100 ct", "covers": 4, "freezes": true },
-    { "id": "shredded-cheese", "name": "Shredded Mexican blend", "store": "costco", "aisle": "Dairy",
-      "price": 11.99, "size": "5 lb", "covers": 4, "perishable": true, "freezes": true },
-    { "id": "salsa", "name": "Kirkland salsa", "store": "costco", "aisle": "Pantry",
-      "price": 7.79, "size": "38 oz", "covers": 3 },
-    { "id": "limes", "name": "Limes", "store": "grocery", "aisle": "Produce",
-      "price": 3.49, "size": "2 lb bag", "covers": 3, "perishable": true }
+    {
+      "id": "rotisserie-chicken",
+      "name": "Rotisserie chicken",
+      "store": "costco",
+      "aisle": "Deli",
+      "price": 4.99,
+      "size": "1 bird, ~3 lb",
+      "covers": 2,
+      "perishable": true,
+      "freezes": true
+    },
+    {
+      "id": "chicken-thighs",
+      "name": "Boneless chicken thighs",
+      "store": "costco",
+      "aisle": "Meat",
+      "price": 17.99,
+      "size": "6 lb",
+      "covers": 3,
+      "perishable": true,
+      "freezes": true
+    },
+    {
+      "id": "ground-beef",
+      "name": "Ground beef 88/12",
+      "store": "costco",
+      "aisle": "Meat",
+      "price": 24.99,
+      "size": "4 x 1.33 lb",
+      "covers": 3,
+      "perishable": true,
+      "freezes": true
+    },
+    {
+      "id": "tortillas",
+      "name": "Corn tortillas",
+      "store": "costco",
+      "aisle": "Bakery",
+      "price": 6.49,
+      "size": "100 ct",
+      "covers": 4,
+      "freezes": true
+    },
+    {
+      "id": "shredded-cheese",
+      "name": "Shredded Mexican blend",
+      "store": "costco",
+      "aisle": "Dairy",
+      "price": 11.99,
+      "size": "5 lb",
+      "covers": 4,
+      "perishable": true,
+      "freezes": true
+    },
+    {
+      "id": "salsa",
+      "name": "Kirkland salsa",
+      "store": "costco",
+      "aisle": "Pantry",
+      "price": 7.79,
+      "size": "38 oz",
+      "covers": 3
+    },
+    {
+      "id": "limes",
+      "name": "Limes",
+      "store": "grocery",
+      "aisle": "Produce",
+      "price": 3.49,
+      "size": "2 lb bag",
+      "covers": 3,
+      "perishable": true
+    }
   ],
   "meals": [
-    { "id": "chicken-tacos", "name": "Chicken Tacos", "costco": true, "nights": 2,
-      "effort": 2, "indulgence": 3, "health": 65, "rating": 5,
-      "chips": ["High protein", "Veg-forward"],
-      "uses": [
-        { "pack": "rotisserie-chicken", "portion": 0.5 },
-        { "pack": "tortillas", "portion": 0.25 },
-        { "pack": "shredded-cheese", "portion": 0.2 },
-        { "pack": "salsa", "portion": 0.33 },
-        { "pack": "limes", "portion": 0.33 }
+    {
+      "id": "chicken-tacos",
+      "name": "Chicken Tacos",
+      "costco": true,
+      "nights": 2,
+      "effort": 2,
+      "indulgence": 3,
+      "health": 65,
+      "rating": 5,
+      "chips": [
+        "High protein",
+        "Veg-forward"
       ],
-      "alsoNeeds": ["Cilantro", "Cabbage"] },
-
-    { "id": "beef-enchiladas", "name": "Beef Enchiladas", "costco": true, "nights": 2,
-      "effort": 3, "indulgence": 4, "health": 50, "rating": 4,
-      "chips": ["High protein", "Cheesy"],
       "uses": [
-        { "pack": "ground-beef", "portion": 0.33 },
-        { "pack": "tortillas", "portion": 0.25 },
-        { "pack": "shredded-cheese", "portion": 0.3 },
-        { "pack": "salsa", "portion": 0.33 }
+        {
+          "pack": "rotisserie-chicken",
+          "portion": 0.5
+        },
+        {
+          "pack": "tortillas",
+          "portion": 0.25
+        },
+        {
+          "pack": "shredded-cheese",
+          "portion": 0.2
+        },
+        {
+          "pack": "salsa",
+          "portion": 0.33
+        }
       ],
-      "alsoNeeds": ["Enchilada sauce"] },
-
-    { "id": "thigh-traybake", "name": "Chicken Thigh Tray Bake", "costco": true, "nights": 2,
-      "effort": 2, "indulgence": 2, "health": 78, "rating": 4,
-      "chips": ["High protein", "One pan"],
-      "uses": [{ "pack": "chicken-thighs", "portion": 0.33 }],
-      "alsoNeeds": ["Baby potatoes", "Lemons", "Fresh thyme"] }
+      "alsoNeeds": [
+        "Cilantro",
+        "Cabbage"
+      ],
+      "mixins": [
+        {
+          "pack": "limes",
+          "portion": 0.33,
+          "note": "squeezed over"
+        },
+        {
+          "name": "Avocado",
+          "price": 2.5,
+          "note": "sliced on top",
+          "default": true
+        },
+        {
+          "name": "Cotija",
+          "price": 4.99,
+          "note": "crumbled"
+        }
+      ]
+    },
+    {
+      "id": "beef-enchiladas",
+      "name": "Beef Enchiladas",
+      "costco": true,
+      "nights": 2,
+      "effort": 3,
+      "indulgence": 4,
+      "health": 50,
+      "rating": 4,
+      "chips": [
+        "High protein",
+        "Cheesy"
+      ],
+      "uses": [
+        {
+          "pack": "ground-beef",
+          "portion": 0.33
+        },
+        {
+          "pack": "tortillas",
+          "portion": 0.25
+        },
+        {
+          "pack": "shredded-cheese",
+          "portion": 0.3
+        },
+        {
+          "pack": "salsa",
+          "portion": 0.33
+        }
+      ],
+      "alsoNeeds": [
+        "Enchilada sauce"
+      ],
+      "mixins": [
+        {
+          "name": "Sour cream",
+          "price": 3.29
+        },
+        {
+          "pack": "limes",
+          "portion": 0.33,
+          "note": "with the rice"
+        }
+      ]
+    },
+    {
+      "id": "thigh-traybake",
+      "name": "Chicken Thigh Tray Bake",
+      "costco": true,
+      "nights": 2,
+      "effort": 2,
+      "indulgence": 2,
+      "health": 78,
+      "rating": 4,
+      "chips": [
+        "High protein",
+        "One pan"
+      ],
+      "uses": [
+        {
+          "pack": "chicken-thighs",
+          "portion": 0.33
+        }
+      ],
+      "alsoNeeds": [
+        "Baby potatoes",
+        "Lemons",
+        "Fresh thyme"
+      ],
+      "mixins": [
+        {
+          "name": "Castelvetrano olives",
+          "price": 6.99,
+          "note": "in the last 10 minutes"
+        }
+      ]
+    }
   ]
 }

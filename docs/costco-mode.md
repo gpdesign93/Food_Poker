@@ -26,8 +26,14 @@ Two tables, in `data/costco.schema.json`, with a worked example in
 
 - **packs** — things that go in the cart. `price`, `size`, and `covers` (roughly
   how many meals one pack serves).
-- **meals** — the cards. `uses: [{pack, portion}]` says what fraction of a pack
-  each meal consumes, plus `nights` for how far it stretches.
+- **meals** — the cards. `uses: [{pack, portion}]` is the required Costco
+  shopping, plus `nights` for how far it stretches.
+- **mixins** — optional grocery-store enhancements on a meal. The meal works
+  without them. Each is either a pack reference (for something shared across
+  meals, like limes) or a standalone `{name, price}`.
+
+Every meal is Costco-based; mixins are the only thing that sends you to a second
+store. That is a per-meal opt-in, not a second kind of card.
 
 `uses` is the load-bearing addition. Today a meal carries `notable: ['Sharp
 cheddar']` — a flat string, which cannot express that one 5 lb bag covers four
@@ -52,10 +58,23 @@ hand instead of the fridge, so it slots into the existing engine rather than
 replacing it:
 
 ```
-w *= 1 + overlapShare(meal, handSoFar) * k     // chase the half-used pack
-w *= budgetPressure(meal, spentSoFar, target)  // soft, never a hard filter
-w *= meal.costco ? 1 : offStoreFactor          // prefer, don't require
+w *= 1 + overlapShare(meal, handSoFar) * k(efficiency)  // chase the half-used pack
+w *= pricePreference(meal, splurge)                     // cheap <-> splurge
+w *= budgetPressure(meal, spentSoFar, target)           // soft, never a filter
 ```
+
+`k(efficiency)` comes from a **variety ↔ efficiency** dial, so a lazy fortnight
+can lean hard on one 6 lb bag of thighs and a more interesting one can ignore
+overlap entirely.
+
+The **cheap ↔ splurge** dial does double duty: it biases which meals get dealt
+*and* sets how many mixins arrive pre-ticked. At the cheap end you get the
+Costco baseline; at the splurge end the avocado and the cotija come with it.
+That keeps the dial doing real work rather than only filtering.
+
+A **trip total target** sits alongside it — a dollar figure for the fortnight
+that the trip bar counts against, and that `budgetPressure` leans on. Both, as
+asked: the dial shapes the hand, the target tells you where you landed.
 
 Every one of these is a weight, not a filter — the same rule the healthy/indulgent
 dial follows. A hand should always be dealable, even with a tight budget and a
@@ -73,9 +92,34 @@ Their words: generate first, refine second. So nothing below blocks the deal.
   packs in cart.
 - **On each card**: nights it stretches, its marginal cost, and a quiet marker
   when it shares a pack with another card in the hand.
+- **Mixins per card**: the optional grocery extras, tickable. Ticking one adds
+  it to the list and to the total. The splurge dial sets the starting state;
+  this is where you overrule it.
 - **Per-card nights**, so a card can be pushed to 1 or 3 nights when you know
   better than the default.
 - Lock / Swap / Drop keep working. Swapping re-runs the overlap maths.
+
+## The crowding problem
+
+Costco mode adds a price dial, an overlap dial and a budget target to controls
+that already hold a count stepper, two dials, a date-night toggle and the pantry.
+That is nine things above the Deal button — on a phone you would scroll past all
+of it to reach the one control that matters. It would be exactly the failure the
+brief warns about: the metadata getting in the way of meal poker.
+
+So in Costco mode the controls collapse to the pattern the pantry tile already
+uses — a one-line summary that opens a sheet:
+
+```
+  Costco fortnight                        [ on ]
+  5 cards · 10 of 14 nights · ~$180 · balanced · efficient   >
+  Already in the kitchen — 3 on hand                         >
+  [            Deal the fortnight            ]
+```
+
+Four things, Deal always in reach. Every dial still exists, one tap away, and
+the strip states where they are set so nothing is hidden. Week mode keeps
+today's layout.
 
 ## Shopping list
 
@@ -83,6 +127,7 @@ Today it is a flat deduped list of strings. It becomes:
 
 - grouped by store (Costco first, then grocery), then aisle
 - a line per pack: name, size, how many to buy, price, and which meals want it
+- ticked mixins land in the grocery group, tagged with the meal that wants them
 - `alsoNeeds` free text pooled underneath, as now
 - the existing pantry ticks still suppress what you already have
 - a running total, against the budget target
@@ -91,6 +136,7 @@ Today it is a flat deduped list of strings. It becomes:
 
 1. **Cost engine** — `packsNeeded`, `tripCost`, `marginalCost`, `overlapShare`
    as pure functions. Testable with no UI, which is where the subtle bugs live.
+   Mixins fold in as a second, optional cost layer on top of the pack total.
 2. Loader and normaliser; non-Costco deck meals get sensible shims.
 3. Mode toggle and the fortnight maths.
 4. Sequential dealing with overlap and budget.
