@@ -1,7 +1,11 @@
 # Costco mode — design notes
 
-Status: **planned, not built.** Schema and validator are in; the feature waits on
-the real dataset.
+Status: **cost engine built and tested; UI not started.** The maths, schema and
+validator are in and need no dataset to verify. The rest waits on the real data.
+
+Nothing here needs a model at runtime. Every number is arithmetic over the
+dataset's own metadata; the judgement lives in authoring that metadata, not in
+running the app.
 
 ## What it is
 
@@ -147,9 +151,10 @@ rather than hiding it. Ticking an enhancement should never silently do nothing.
 
 ## Build order
 
-1. **Cost engine** — `packsNeeded`, `tripCost`, `marginalCost`, `overlapShare`
-   as pure functions. Testable with no UI, which is where the subtle bugs live.
-   Mixins fold in as a second, optional cost layer on top of the pack total.
+1. ~~**Cost engine**~~ — **done**, `costco-engine.js`, 22 tests in
+   `tools/test-engine.js`. Pure functions, no DOM and no stored state. The
+   already-in-the-cart rule falls out of the arithmetic rather than needing a
+   special case: cost the hand with and without the ticked mixins and subtract.
 2. Loader and normaliser; non-Costco deck meals get sensible shims.
 3. Mode toggle and the fortnight maths.
 4. Sequential dealing with overlap and budget.

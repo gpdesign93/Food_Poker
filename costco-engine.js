@@ -1,0 +1,228 @@
+/* Costco mode — the cost, overlap and list maths.
+
+   Pure functions over a {packs, meals} dataset and a hand of meal ids. No DOM,
+   no stored state, no network: given the same inputs it returns the same
+   numbers, so it can be tested on its own and is cheap to call on every deal.
+
+   The one rule that shapes everything: you buy whole packs. Three meals each
+   wanting a third of a 6 lb bag of thighs cost one bag between them, not three
+   thirds of one, which is why a second meal sharing a pack can be nearly free. */
+(function (root) {
+'use strict';
+
+function index(data) {
+  var byPack = {}, byMeal = {};
+  (data.packs || []).forEach(function (p) { byPack[p.id] = p; });
+  (data.meals || []).forEach(function (m) { byMeal[m.id || m.name] = m; });
+  return { packs: byPack, meals: byMeal, data: data };
+}
+
+/* A meal's claim on a pack. An explicit portion wins; otherwise one share of
+   whatever the pack says it covers; otherwise assume the meal wants it all. */
+function portionOf(use, pack) {
+  if (use.portion != null) return use.portion;
+  if (pack && pack.covers > 0) return 1 / pack.covers;
+  return 1;
+}
+
+function mealOf(idx, ref) {
+  return typeof ref === 'string' ? idx.meals[ref] : ref;
+}
+
+/* Sum every claim on each pack across a hand.
+   `includeMixins` decides whether ticked enhancements are counted too. */
+function demand(hand, idx, ticked, includeMixins) {
+  var out = {};
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    var mealKey = meal.id || meal.name;
+
+    (meal.uses || []).forEach(function (u) {
+      var p = idx.packs[u.pack];
+      if (!p) return;
+      out[u.pack] = (out[u.pack] || 0) + portionOf(u, p);
+    });
+
+    if (!includeMixins) return;
+    (meal.mixins || []).forEach(function (x, i) {
+      if (!x.pack) return;
+      if (!isTicked(ticked, mealKey, i, x)) return;
+      var p = idx.packs[x.pack];
+      if (!p) return;
+      out[x.pack] = (out[x.pack] || 0) + portionOf(x, p);
+    });
+  });
+  return out;
+}
+
+function isTicked(ticked, mealKey, i, mixin) {
+  if (!ticked) return !!mixin.default;
+  var k = mealKey + '#' + i;
+  return Object.prototype.hasOwnProperty.call(ticked, k) ? !!ticked[k] : !!mixin.default;
+}
+
+/* Whole packs you must actually buy. */
+function packsNeeded(demandMap) {
+  var out = {};
+  Object.keys(demandMap).forEach(function (id) {
+    out[id] = Math.ceil(demandMap[id] - 1e-9);
+  });
+  return out;
+}
+
+function priceOf(idx, id, count) {
+  var p = idx.packs[id];
+  return p && typeof p.price === 'number' ? p.price * count : 0;
+}
+
+function sumPacks(idx, needed) {
+  return Object.keys(needed).reduce(function (t, id) {
+    return t + priceOf(idx, id, needed[id]);
+  }, 0);
+}
+
+/* What the Costco run costs, before any enhancement is ticked. */
+function costcoCost(hand, idx) {
+  return sumPacks(idx, packsNeeded(demand(hand, idx, null, false)));
+}
+
+/* What the ticked enhancements add ON TOP of the run. A mixin pointing at a
+   pack the run already buys adds nothing — that is the bulk payoff, and it
+   falls out of the arithmetic rather than needing a special case. */
+function enhancementCost(hand, idx, ticked) {
+  var base = packsNeeded(demand(hand, idx, ticked, false));
+  var all  = packsNeeded(demand(hand, idx, ticked, true));
+  var extra = sumPacks(idx, all) - sumPacks(idx, base);
+
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    var mealKey = meal.id || meal.name;
+    (meal.mixins || []).forEach(function (x, i) {
+      if (x.pack) return;                        /* pack mixins counted above */
+      if (!isTicked(ticked, mealKey, i, x)) return;
+      extra += typeof x.price === 'number' ? x.price : 0;
+    });
+  });
+  return extra;
+}
+
+function tripCost(hand, idx, ticked) {
+  var run = costcoCost(hand, idx);
+  var ext = enhancementCost(hand, idx, ticked);
+  return { costco: round(run), enhancements: round(ext), total: round(run + ext) };
+}
+
+/* What this card actually adds, given the rest of the hand. */
+function marginalCost(hand, ref, idx, ticked) {
+  var key = (mealOf(idx, ref) || {}).id;
+  var without = hand.filter(function (r) {
+    return (typeof r === 'string' ? r : (r.id || r.name)) !== (typeof ref === 'string' ? ref : key);
+  });
+  return round(tripCost(hand, idx, ticked).total - tripCost(without, idx, ticked).total);
+}
+
+/* How much of a meal's shopping the hand is already buying, 0..1.
+   This is what the variety <-> efficiency dial scales. */
+function overlapShare(meal, hand, idx) {
+  var uses = (meal.uses || []).filter(function (u) { return idx.packs[u.pack]; });
+  if (!uses.length) return 0;
+
+  var have = demand(hand, idx, null, false);
+  var covered = 0, total = 0;
+  uses.forEach(function (u) {
+    var p = idx.packs[u.pack];
+    var want = portionOf(u, p);
+    total += want;
+    var slack = Math.max(0, Math.ceil(have[u.pack] || 0) - (have[u.pack] || 0));
+    covered += Math.min(want, slack);           /* room left in packs already bought */
+  });
+  return total ? covered / total : 0;
+}
+
+function nightsCovered(hand, idx) {
+  return hand.reduce(function (n, ref) {
+    var m = mealOf(idx, ref);
+    return n + (m && m.nights != null ? m.nights : 2);
+  }, 0);
+}
+
+/* Three sections, in the order you shop them. */
+function groceryList(hand, idx, ticked) {
+  var required = packsNeeded(demand(hand, idx, ticked, false));
+  var wantedBy = {};
+
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    (meal.uses || []).forEach(function (u) {
+      (wantedBy[u.pack] = wantedBy[u.pack] || []).push(meal.name);
+    });
+  });
+
+  var run = Object.keys(required).map(function (id) {
+    var p = idx.packs[id] || { name: id };
+    return { id: id, name: p.name, size: p.size, aisle: p.aisle || 'Other',
+             qty: required[id], price: round(priceOf(idx, id, required[id])),
+             forMeals: wantedBy[id] || [] };
+  }).sort(byAisleThenName);
+
+  var enhancements = [];
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    var mealKey = meal.id || meal.name;
+    (meal.mixins || []).forEach(function (x, i) {
+      if (!isTicked(ticked, mealKey, i, x)) return;
+      if (x.pack) {
+        var p = idx.packs[x.pack];
+        if (!p) return;
+        /* Required somewhere in the hand? Then it is already in the cart, and
+           saying so beats dropping the line — ticking must never do nothing. */
+        var alreadyBought = !!required[x.pack];
+        enhancements.push({ id: x.pack, name: p.name, size: p.size,
+                            forMeal: meal.name, note: x.note,
+                            price: alreadyBought ? 0 : round(p.price || 0),
+                            alreadyInCart: alreadyBought });
+      } else {
+        enhancements.push({ name: x.name, forMeal: meal.name, note: x.note,
+                            price: round(x.price || 0), alreadyInCart: false });
+      }
+    });
+  });
+
+  var staples = {};
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    (meal.alsoNeeds || meal.notable || []).forEach(function (s) {
+      var k = String(s).trim().toLowerCase();
+      if (k) (staples[k] = staples[k] || { name: String(s).trim(), forMeals: [] })
+               .forMeals.push(meal.name);
+    });
+  });
+
+  return {
+    costco: run,
+    enhancements: enhancements,
+    staples: Object.keys(staples).sort().map(function (k) { return staples[k]; }),
+    totals: tripCost(hand, idx, ticked)
+  };
+}
+
+function byAisleThenName(a, b) {
+  return a.aisle.localeCompare(b.aisle) || a.name.localeCompare(b.name);
+}
+
+function round(n) { return Math.round(n * 100) / 100; }
+
+var api = { index: index, demand: demand, packsNeeded: packsNeeded,
+            tripCost: tripCost, marginalCost: marginalCost,
+            overlapShare: overlapShare, nightsCovered: nightsCovered,
+            groceryList: groceryList, portionOf: portionOf };
+
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+else root.CostcoEngine = api;
+
+})(typeof self !== 'undefined' ? self : this);
