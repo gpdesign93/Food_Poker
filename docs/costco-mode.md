@@ -123,14 +123,27 @@ today's layout.
 
 ## Shopping list
 
-Today it is a flat deduped list of strings. It becomes:
+Today it is a flat deduped list of strings. It becomes three sections, in the
+order you shop them:
 
-- grouped by store (Costco first, then grocery), then aisle
-- a line per pack: name, size, how many to buy, price, and which meals want it
-- ticked mixins land in the grocery group, tagged with the meal that wants them
-- `alsoNeeds` free text pooled underneath, as now
-- the existing pantry ticks still suppress what you already have
-- a running total, against the budget target
+**1 · Costco run** — the required packs, by aisle. A line each: name, size, how
+many to buy, price, and which meals want it. This is the trip.
+
+**2 · Enhancements** — the ticked mixins, kept deliberately apart so the Costco
+run reads as one errand and the optional extras never pad it. Each line carries
+the meal it is for, since that is the only reason it is on the list.
+
+**3 · Staples** — `alsoNeeds` free text pooled underneath, as now, uncosted.
+
+Across all three: the existing pantry ticks suppress what you already have, and
+a running total counts against the budget target — split per section, so you can
+see what the extras are adding.
+
+One case needs stating, because it is the bulk payoff showing up in the list. A
+pack can be required by one meal and a mixin on another — limes in the tacos,
+limes optional with the enchiladas. It is bought either way, so it belongs in
+section 1, and section 2 shows it as **already in the cart, no extra cost**
+rather than hiding it. Ticking an enhancement should never silently do nothing.
 
 ## Build order
 
