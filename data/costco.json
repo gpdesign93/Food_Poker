@@ -6,8 +6,7 @@
     "Meal prices are prorated from the Costco pack, not a full-pack checkout price.",
     "Approximate 2026 US Costco averages; varies by warehouse.",
     "Enhancements are optional and are NOT in the meal price.",
-    "Bell peppers: cook before serving - one adult is sensitive to them raw.",
-    "Surplus from a pack is stock, not waste: a pack covers N meals whether or not one plan uses them all. banks=true where the source says to freeze the extra; null means Meta has not said yet."
+    "Bell peppers: cook before serving - one adult is sensitive to them raw."
   ],
   "packs": [
     {
@@ -17,7 +16,11 @@
       "size": "25 lb bag",
       "usedInMeals": 33,
       "supportsNote": "16+ meals",
-      "banks": null
+      "packLabel": "25 lb bag",
+      "unitPrice": "$1.00 / lb dry",
+      "priceSource": "Verified - Tasting Table, 2026, also $20.99 in The Kitchn",
+      "verified": true,
+      "price": 24.99
     },
     {
       "id": "carrots",
@@ -26,7 +29,11 @@
       "size": "6 lb bag",
       "usedInMeals": 28,
       "supportsNote": "6 meals",
-      "banks": null
+      "packLabel": "6 lb bag",
+      "unitPrice": "$1.27 / lb",
+      "priceSource": "Verified - Costco online snapshot, Nov 2026",
+      "verified": true,
+      "price": 7.59
     },
     {
       "id": "frozen-broccoli-florets",
@@ -35,7 +42,11 @@
       "size": "4 lb bag",
       "usedInMeals": 27,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "4 lb bag",
+      "unitPrice": "$2.78 / lb",
+      "priceSource": "Verified - Mashed / Costco Columbus, 2026",
+      "verified": true,
+      "price": 11.11
     },
     {
       "id": "bell-peppers",
@@ -44,7 +55,11 @@
       "size": "6-count bag",
       "usedInMeals": 22,
       "supportsNote": "2-6 meals",
-      "banks": null
+      "packLabel": "6-count bag",
+      "unitPrice": "$1.25 each",
+      "priceSource": "Verified - AislePrompt 2026 haul",
+      "verified": true,
+      "price": 7.5
     },
     {
       "id": "frozen-corn",
@@ -53,7 +68,11 @@
       "size": "5 lb bag",
       "usedInMeals": 21,
       "supportsNote": "6 meals",
-      "banks": null
+      "packLabel": "5 lb bag",
+      "unitPrice": "$2.04 / lb",
+      "priceSource": "Estimate - priced as Frozen Mixed Vegetables, 5 lb $10.20, verified",
+      "verified": false,
+      "price": 10.2
     },
     {
       "id": "shredded-cheddar-cheese",
@@ -62,7 +81,11 @@
       "size": "2-bag pack",
       "usedInMeals": 18,
       "supportsNote": "10+ meals",
-      "banks": null
+      "packLabel": "2-bag pack",
+      "unitPrice": "$1.50 / cup",
+      "priceSource": "Estimate - planning price, pack price not verified",
+      "verified": false,
+      "priceNote": "planning estimate, no pack price given"
     },
     {
       "id": "boneless-skinless-chicken-thighs",
@@ -71,7 +94,11 @@
       "size": "6 lb",
       "usedInMeals": 16,
       "supportsNote": "2-3 meals",
-      "banks": null
+      "packLabel": "6 lb pack",
+      "unitPrice": "$2.49 / lb",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 14.94
     },
     {
       "id": "canned-crushed-tomatoes",
@@ -80,7 +107,11 @@
       "size": "12-pack",
       "usedInMeals": 16,
       "supportsNote": "6-12 meals",
-      "banks": null
+      "packLabel": "12-pack",
+      "unitPrice": "$0.83 / can",
+      "priceSource": "Verified - BeefSteakVeg pantry staples, 2026",
+      "verified": true,
+      "price": 9.99
     },
     {
       "id": "frozen-green-beans",
@@ -89,7 +120,11 @@
       "size": "4 lb bag",
       "usedInMeals": 16,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "4 lb bag",
+      "unitPrice": "$2.78 / lb",
+      "priceSource": "Verified - Mashed / Costco Columbus, 2026, same as broccoli",
+      "verified": true,
+      "price": 11.11
     },
     {
       "id": "flour-tortillas",
@@ -98,7 +133,11 @@
       "size": "40-count",
       "usedInMeals": 15,
       "supportsNote": "2-3 meals",
-      "banks": null
+      "packLabel": "40-count",
+      "unitPrice": "$0.15 each",
+      "priceSource": "Verified - AislePrompt 2026 haul",
+      "verified": true,
+      "price": 6
     },
     {
       "id": "frozen-edamame",
@@ -107,7 +146,11 @@
       "size": "4 lb bag",
       "usedInMeals": 13,
       "supportsNote": "5-10 meals",
-      "banks": null
+      "packLabel": "4 lb bag",
+      "unitPrice": "$2.25 / lb",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 8.99
     },
     {
       "id": "shredded-mozzarella-cheese",
@@ -116,7 +159,11 @@
       "size": "2-bag pack",
       "usedInMeals": 13,
       "supportsNote": "10+ meals",
-      "banks": null
+      "packLabel": "2-bag pack",
+      "unitPrice": "$1.50 / cup",
+      "priceSource": "Estimate - planning price, pack price not verified",
+      "verified": false,
+      "priceNote": "planning estimate, no pack price given"
     },
     {
       "id": "frozen-peas",
@@ -125,7 +172,11 @@
       "size": "5 lb bag",
       "usedInMeals": 12,
       "supportsNote": "6 meals",
-      "banks": null
+      "packLabel": "5 lb bag",
+      "unitPrice": "$1.40 / lb",
+      "priceSource": "Estimate - range $5.97-$9.29 for 5 lb, 2026",
+      "verified": false,
+      "price": 7
     },
     {
       "id": "frozen-stir-fry-vegetables",
@@ -134,7 +185,11 @@
       "size": "5 lb bag",
       "usedInMeals": 12,
       "supportsNote": "3-6 meals",
-      "banks": null
+      "packLabel": "5 lb bag",
+      "unitPrice": "$2.12 / lb",
+      "priceSource": "Verified - Tasting Table, 2026",
+      "verified": true,
+      "price": 10.59
     },
     {
       "id": "greek-yogurt-plain-nonfat",
@@ -143,7 +198,11 @@
       "size": "48 oz tub",
       "usedInMeals": 11,
       "supportsNote": "6-12 meals",
-      "banks": null
+      "packLabel": "48 oz tub",
+      "unitPrice": "$0.14 / oz",
+      "priceSource": "Verified - GrabGuides 2026 list, also $8.99 for 3 lb in PNW",
+      "verified": true,
+      "price": 6.5
     },
     {
       "id": "pasta-penne",
@@ -152,7 +211,11 @@
       "size": "8-pack of 1 lb boxes",
       "usedInMeals": 11,
       "supportsNote": "4-16 meals",
-      "banks": null
+      "packLabel": "8-pack of 1 lb boxes",
+      "unitPrice": "$1.25 / lb",
+      "priceSource": "Verified - Tasting Table, Barilla penne 8-pack, 2026",
+      "verified": true,
+      "price": 9.99
     },
     {
       "id": "ground-beef-85-lean",
@@ -161,7 +224,11 @@
       "size": "4 lb",
       "usedInMeals": 10,
       "supportsNote": "1 meal, 1.5 lb left",
-      "banks": null
+      "packLabel": "4 lb pack",
+      "unitPrice": "$5.49 / lb",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 21.96
     },
     {
       "id": "pasta-spaghetti",
@@ -170,7 +237,11 @@
       "size": "8-pack of 1 lb boxes",
       "usedInMeals": 10,
       "supportsNote": "5-8 meals",
-      "banks": null
+      "packLabel": "8-pack of 1 lb boxes",
+      "unitPrice": "$1.25 / lb",
+      "priceSource": "Verified - Tasting Table, Barilla pasta 8-pack, 2026",
+      "verified": true,
+      "price": 9.99
     },
     {
       "id": "sweet-potatoes",
@@ -179,7 +250,11 @@
       "size": "5 lb bag",
       "usedInMeals": 10,
       "supportsNote": "1 meal, 1 lb left",
-      "banks": null
+      "packLabel": "5 lb bag",
+      "unitPrice": "$0.45 / lb",
+      "priceSource": "Verified - RetailShout, Nov 2026",
+      "verified": true,
+      "price": 2.26
     },
     {
       "id": "canned-black-beans",
@@ -188,7 +263,11 @@
       "size": "8-pack",
       "usedInMeals": 9,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "8-pack",
+      "unitPrice": "$1.06 / can",
+      "priceSource": "Verified - Tasting Table, Goya 8-pack, 2026",
+      "verified": true,
+      "price": 8.49
     },
     {
       "id": "canned-chickpeas",
@@ -197,7 +276,11 @@
       "size": "8-pack",
       "usedInMeals": 9,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "8-pack",
+      "unitPrice": "$1.06 / can",
+      "priceSource": "Estimate - priced as Canned Black Beans, same can size",
+      "verified": false,
+      "price": 8.49
     },
     {
       "id": "cucumber",
@@ -206,7 +289,11 @@
       "size": "3-count bag",
       "usedInMeals": 9,
       "supportsNote": "1-3 meals",
-      "banks": null
+      "packLabel": "3-count bag",
+      "unitPrice": "$0.75 each",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 2.25
     },
     {
       "id": "ground-turkey-93-lean",
@@ -215,7 +302,11 @@
       "size": "4 lb",
       "usedInMeals": 9,
       "supportsNote": "1 meal, 1.5 lb left",
-      "banks": null
+      "packLabel": "4 lb pack",
+      "unitPrice": "$4.25 / lb",
+      "priceSource": "Verified - AislePrompt 2026 haul",
+      "verified": true,
+      "price": 17
     },
     {
       "id": "italian-sausage-mild",
@@ -224,7 +315,11 @@
       "size": "bulk pack",
       "usedInMeals": 9,
       "supportsNote": "1 meal, freeze extra for a later meal",
-      "banks": true
+      "packLabel": "Bulk pack, about 3 lb",
+      "unitPrice": "$3.67 / lb",
+      "priceSource": "Verified - DiningAndCooking, Kirkland Mild Italian Sausage $10.99, 2026",
+      "verified": true,
+      "price": 10.99
     },
     {
       "id": "quinoa",
@@ -233,7 +328,11 @@
       "size": "4 lb bag",
       "usedInMeals": 9,
       "supportsNote": "5 meals",
-      "banks": null
+      "packLabel": "4 lb bag",
+      "unitPrice": "$3.00 / lb",
+      "priceSource": "Verified - AislePrompt 2026 haul, also $9.99 in BeefSteakVeg",
+      "verified": true,
+      "price": 12
     },
     {
       "id": "russet-potatoes",
@@ -242,7 +341,11 @@
       "size": "10 lb bag",
       "usedInMeals": 9,
       "supportsNote": "2-5 meals",
-      "banks": null
+      "packLabel": "10 lb bag",
+      "unitPrice": "$0.80 / lb",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 8
     },
     {
       "id": "salsa-mild",
@@ -251,7 +354,11 @@
       "size": "large jar",
       "usedInMeals": 9,
       "supportsNote": "4 meals",
-      "banks": null
+      "packLabel": "Large jar",
+      "unitPrice": "$1.00 / cup",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 4
     },
     {
       "id": "dry-lentils",
@@ -260,7 +367,11 @@
       "size": "bulk bag",
       "usedInMeals": 8,
       "supportsNote": "6+ meals",
-      "banks": null
+      "packLabel": "Bulk bag, 1 lb",
+      "unitPrice": "$1.99 / lb",
+      "priceSource": "Verified - CalculatorProtein, 2026, 1 lb bag about $1.99",
+      "verified": true,
+      "price": 1.99
     },
     {
       "id": "eggs",
@@ -269,7 +380,11 @@
       "size": "24-count",
       "usedInMeals": 8,
       "supportsNote": "2-3 meals",
-      "banks": null
+      "packLabel": "24-count",
+      "unitPrice": "$0.21 each",
+      "priceSource": "Verified - Tasting Table, Boston-area Costco, 2026, also $7.49 for 24 in PNW",
+      "verified": true,
+      "price": 4.89
     },
     {
       "id": "frozen-cauliflower-florets",
@@ -278,7 +393,11 @@
       "size": "4 lb bag",
       "usedInMeals": 8,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "4 lb bag",
+      "unitPrice": "$2.78 / lb",
+      "priceSource": "Estimate - priced as Frozen Broccoli Florets, same pack",
+      "verified": false,
+      "price": 11.11
     },
     {
       "id": "canned-pinto-beans",
@@ -287,7 +406,11 @@
       "size": "8-pack",
       "usedInMeals": 7,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "8-pack",
+      "unitPrice": "$1.06 / can",
+      "priceSource": "Estimate - priced as Canned Black Beans, same can size",
+      "verified": false,
+      "price": 8.49
     },
     {
       "id": "frozen-salmon-fillets",
@@ -296,7 +419,11 @@
       "size": "3 lb bag",
       "usedInMeals": 7,
       "supportsNote": "1 meal, 1 lb left",
-      "banks": null
+      "packLabel": "3 lb bag",
+      "unitPrice": "$9.99 / lb",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 29.97
     },
     {
       "id": "frozen-shrimp-raw",
@@ -305,7 +432,11 @@
       "size": "2 lb bag",
       "usedInMeals": 7,
       "supportsNote": "1 meal, 0.5 lb left",
-      "banks": null
+      "packLabel": "2 lb bag",
+      "unitPrice": "$7.49 / lb",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 14.99
     },
     {
       "id": "apples",
@@ -314,7 +445,11 @@
       "size": "bulk bag",
       "usedInMeals": 6,
       "supportsNote": "2 meals",
-      "banks": null
+      "packLabel": "Bulk bag, 5 lb",
+      "unitPrice": "$1.50 / lb",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 7.5
     },
     {
       "id": "pork-loin-boneless",
@@ -323,7 +458,11 @@
       "size": "bulk pack",
       "usedInMeals": 6,
       "supportsNote": "3 meals",
-      "banks": null
+      "packLabel": "Bulk pack, about 9 lb",
+      "unitPrice": "$2.49 / lb",
+      "priceSource": "Verified - ThePricer, Costco boneless loin $2.48-$3.10/lb, 2026",
+      "verified": true,
+      "price": 23.46
     },
     {
       "id": "rotisserie-chicken",
@@ -332,7 +471,11 @@
       "size": "1 chicken",
       "usedInMeals": 6,
       "supportsNote": "1 meal",
-      "banks": null
+      "packLabel": "1 chicken, about 3 lb",
+      "unitPrice": "$4.99 each",
+      "priceSource": "Verified - multiple 2026 sources, $4.99 each",
+      "verified": true,
+      "price": 4.99
     },
     {
       "id": "bacon",
@@ -341,7 +484,11 @@
       "size": "4 lb",
       "usedInMeals": 5,
       "supportsNote": "4-8 meals",
-      "banks": null
+      "packLabel": "4 lb pack",
+      "unitPrice": "$4.75 / lb",
+      "priceSource": "Verified - SugarFreeChic, Kirkland bacon 4 lb under $20, June 2026",
+      "verified": true,
+      "price": 19
     },
     {
       "id": "canned-tuna",
@@ -350,7 +497,11 @@
       "size": "8-pack",
       "usedInMeals": 5,
       "supportsNote": "1 meal, 2 cans left",
-      "banks": null
+      "packLabel": "8-pack",
+      "unitPrice": "$1.87 / can",
+      "priceSource": "Verified - BeefSteakVeg, PNW Costco, 2026",
+      "verified": true,
+      "price": 14.99
     },
     {
       "id": "indian-curry-sauce-mild-jarred",
@@ -359,7 +510,11 @@
       "size": "2-jar pack",
       "usedInMeals": 5,
       "supportsNote": "2 meals",
-      "banks": null
+      "packLabel": "2-jar pack",
+      "unitPrice": "$4.00 / jar",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 8
     },
     {
       "id": "frozen-mixed-vegetables",
@@ -368,7 +523,11 @@
       "size": "5 lb bag",
       "usedInMeals": 4,
       "supportsNote": "4-6 meals",
-      "banks": null
+      "packLabel": "5 lb bag",
+      "unitPrice": "$2.04 / lb",
+      "priceSource": "Verified - MoneyLion, Kirkland Organic Mixed Vegetables 5 lb $10.20, 2026",
+      "verified": true,
+      "price": 10.2
     },
     {
       "id": "milk-whole",
@@ -377,7 +536,11 @@
       "size": "1 gallon",
       "usedInMeals": 4,
       "supportsNote": "8 meals",
-      "banks": null
+      "packLabel": "1 gallon",
+      "unitPrice": "$3.69 / gallon",
+      "priceSource": "Verified - Tasting Table, Kirkland whole milk $3.69/gallon, 2026",
+      "verified": true,
+      "price": 3.69
     },
     {
       "id": "naan-bread",
@@ -386,7 +549,11 @@
       "size": "supports 2 meals",
       "usedInMeals": 4,
       "supportsNote": null,
-      "banks": null
+      "packLabel": "Pack, about 16 pieces",
+      "unitPrice": "$0.50 each",
+      "priceSource": "Estimate - planning price",
+      "verified": false,
+      "price": 8
     },
     {
       "id": "pork-tenderloin",
@@ -395,7 +562,13 @@
       "size": "2-pack",
       "usedInMeals": 4,
       "supportsNote": "1 meal, freeze 1 tenderloin for a later meal",
-      "banks": true
+      "packLabel": "2-pack",
+      "unitPrice": "$2.99 / lb",
+      "priceSource": "Verified - EatLikeNoOne / WarehouseRunner, $2.99/lb, 2026",
+      "verified": true,
+      "pricePerLb": 2.99,
+      "priceNote": "sold by weight, no fixed pack price",
+      "soldByWeight": true
     },
     {
       "id": "sliced-bread-whole-wheat",
@@ -404,7 +577,11 @@
       "size": "2-loaf pack",
       "usedInMeals": 4,
       "supportsNote": "6-8 meals",
-      "banks": null
+      "packLabel": "2-loaf pack",
+      "unitPrice": "$2.90 / loaf",
+      "priceSource": "Verified - Tasting Table, Pepperidge Farm 2-loaf pack $5.79, 2026",
+      "verified": true,
+      "price": 5.79
     },
     {
       "id": "alfredo-sauce-jarred",
@@ -413,7 +590,11 @@
       "size": "2-jar pack",
       "usedInMeals": 3,
       "supportsNote": "2 meals",
-      "banks": null
+      "packLabel": "2-jar pack",
+      "unitPrice": "$5.50 / jar",
+      "priceSource": "Verified - DiningAndCooking, Rao's Alfredo Sauce $10.99, 2026",
+      "verified": true,
+      "price": 10.99
     },
     {
       "id": "cheese-tortellini-refrigerated",
@@ -423,7 +604,10 @@
       "usedInMeals": 3,
       "supportsNote": "1 meal",
       "price": 13.99,
-      "banks": null
+      "packLabel": "2-pack",
+      "unitPrice": "$13.99 / pack",
+      "priceSource": "Verified - Durham Deal Drop, Costco Olivieri tortellini $13.99, Nov 2026",
+      "verified": true
     },
     {
       "id": "pork-loin-top-loin-chops-boneless",
@@ -432,7 +616,13 @@
       "size": "bulk pack",
       "usedInMeals": 3,
       "supportsNote": "1 meal, freeze extra for a later meal",
-      "banks": true
+      "packLabel": "Bulk pack",
+      "unitPrice": "$2.99 / lb",
+      "priceSource": "Verified - EatLikeNoOne, Top Loin Boneless Chops $2.99/lb, 2026",
+      "verified": true,
+      "pricePerLb": 2.99,
+      "priceNote": "sold by weight, no fixed pack price",
+      "soldByWeight": true
     }
   ],
   "meals": [
@@ -450,37 +640,43 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.5
         },
         {
           "pack": "frozen-mixed-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         }
       ],
       "mixins": [
@@ -508,7 +704,15 @@
       "season": "Year-round, best in Summer",
       "proteinNote": "Boneless Skinless Chicken Thighs, Canned Black Beans",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Cucumber, Frozen Mixed Vegetables"
+      "vegNote": "Cucumber, Frozen Mixed Vegetables",
+      "health": 86,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean boneless skinless chicken thighs with cucumber, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 12.86,
+      "priceExact": true
     },
     {
       "id": "egg-fried-rice-with-edamame-stir-fry-vegetables",
@@ -524,25 +728,29 @@
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         }
       ],
       "mixins": [
@@ -570,7 +778,15 @@
       "season": "Year-round",
       "proteinNote": "Eggs, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame",
+      "health": 84,
+      "effort": 1,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean eggs with frozen stir-fry vegetables, good fiber and vegetables.",
+      "freezeNote": "Freezes well, but rice and vegetables soften on reheating.",
+      "computedPrice": 9.41,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-quinoa-broccoli-bowls",
@@ -586,31 +802,36 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "1 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 4.99
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -638,7 +859,15 @@
       "season": "Summer",
       "proteinNote": "Rotisserie Chicken, Greek Yogurt, Plain Nonfat",
       "carbNote": "Quinoa",
-      "vegNote": "Frozen Broccoli Florets, Cucumber"
+      "vegNote": "Frozen Broccoli Florets, Cucumber",
+      "health": 87,
+      "effort": 1,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean rotisserie chicken with frozen broccoli florets, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 12.79,
+      "priceExact": true
     },
     {
       "id": "ground-turkey-black-bean-tacos",
@@ -654,31 +883,36 @@
           "pack": "ground-turkey-93-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 8.5
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "cucumber",
           "portion": 0.3333,
           "amount": "1",
-          "covers": 3
+          "covers": 3,
+          "cost": 0.75
         }
       ],
       "mixins": [
@@ -706,7 +940,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
       "carbNote": "Flour Tortillas",
-      "vegNote": "Cucumber, Frozen Corn"
+      "vegNote": "Cucumber, Frozen Corn",
+      "health": 85,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean ground turkey with cucumber, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked filling only, add fresh toppings and tortillas after reheating.",
+      "computedPrice": 13.81,
+      "priceExact": true
     },
     {
       "id": "lentil-sweet-potato-curry-with-rice",
@@ -722,37 +964,43 @@
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1.5 cups dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.0833,
           "amount": "1 can",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.83
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.0833,
           "amount": "0.5 cup",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.56
         }
       ],
       "mixins": [
@@ -780,7 +1028,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Dry Lentils, Greek Yogurt, Plain Nonfat",
       "carbNote": "Jasmine Rice, Sweet Potatoes",
-      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Canned Crushed Tomatoes"
+      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Canned Crushed Tomatoes",
+      "health": 92,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 5.57,
+      "priceExact": true
     },
     {
       "id": "tuna-rice-bowls-with-edamame-carrots",
@@ -796,31 +1052,36 @@
           "pack": "canned-tuna",
           "portion": 0.5,
           "amount": "4 cans",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.48
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -848,7 +1109,15 @@
       "season": "Summer",
       "proteinNote": "Canned Tuna, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Edamame, Carrots, Frozen Green Beans"
+      "vegNote": "Frozen Edamame, Carrots, Frozen Green Beans",
+      "health": 85,
+      "effort": 1,
+      "indulgence": 1,
+      "freezes": "partial",
+      "healthNote": "Lean tuna and vegetables, light on added fat.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 13.5,
+      "priceExact": true
     },
     {
       "id": "chicken-thighs-with-potatoes-carrots-green-beans",
@@ -864,25 +1133,29 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         }
       ],
       "mixins": [
@@ -910,7 +1183,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs",
       "carbNote": "Russet Potatoes",
-      "vegNote": "Carrots, Frozen Green Beans"
+      "vegNote": "Carrots, Frozen Green Beans",
+      "health": 84,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with carrots, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 10.87,
+      "priceExact": true
     },
     {
       "id": "black-bean-cheese-quesadillas-with-corn",
@@ -926,31 +1207,36 @@
           "pack": "canned-black-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "2 cups",
-          "covers": 10
+          "covers": 10,
+          "cost": 3
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -978,7 +1264,15 @@
       "season": "Year-round",
       "proteinNote": "Canned Black Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas",
-      "vegNote": "Carrots, Frozen Corn"
+      "vegNote": "Carrots, Frozen Corn",
+      "health": 82,
+      "effort": 1,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Lean canned black beans with carrots, good fiber and vegetables.",
+      "freezeNote": "Freeze the filling only, not the assembled tortillas with cheese.",
+      "computedPrice": 9.89,
+      "priceExact": true
     },
     {
       "id": "egg-potato-broccoli-breakfast-for-dinner",
@@ -994,31 +1288,36 @@
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "sliced-bread-whole-wheat",
           "portion": 0.1667,
           "amount": "8 slices",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.97
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -1046,7 +1345,15 @@
       "season": "Year-round",
       "proteinNote": "Eggs, Shredded Cheddar Cheese",
       "carbNote": "Russet Potatoes, Sliced Bread, Whole Wheat",
-      "vegNote": "Frozen Broccoli Florets"
+      "vegNote": "Frozen Broccoli Florets",
+      "health": 82,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "no",
+      "healthNote": "Eggs and vegetables are lean, cheese and potatoes add richness.",
+      "freezeNote": "Eggs and potatoes go rubbery and watery after freezing.",
+      "computedPrice": 10.16,
+      "priceExact": true
     },
     {
       "id": "turkey-lentil-soup-with-pasta-carrots-bread",
@@ -1060,45 +1367,52 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 6.38
         },
         {
           "pack": "dry-lentils",
           "portion": 0.1111,
           "amount": "1 cup dry",
-          "covers": 9
+          "covers": 9,
+          "cost": 0.22
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.0625,
+          "portion": 0.5,
           "amount": "0.5 lb",
-          "covers": 16
+          "covers": 2,
+          "cost": 0.63
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "sliced-bread-whole-wheat",
           "portion": 0.125,
           "amount": "6 slices",
-          "covers": 8
+          "covers": 8,
+          "cost": 0.72
         }
       ],
       "mixins": [
@@ -1126,7 +1440,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Ground Turkey, 93% Lean, Dry Lentils",
       "carbNote": "Pasta, Penne, Sliced Bread, Whole Wheat",
-      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Green Beans"
+      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Green Beans",
+      "health": 88,
+      "effort": 5,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 12.26,
+      "priceExact": true
     },
     {
       "id": "chickpea-sweet-potato-curry-with-rice-cauliflower",
@@ -1142,37 +1464,43 @@
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "indian-curry-sauce-mild-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.0833,
           "amount": "0.5 cup",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.56
         }
       ],
       "mixins": [
@@ -1200,7 +1528,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Canned Chickpeas, Greek Yogurt, Plain Nonfat",
       "carbNote": "Jasmine Rice, Sweet Potatoes",
-      "vegNote": "Sweet Potatoes, Frozen Cauliflower Florets"
+      "vegNote": "Sweet Potatoes, Frozen Cauliflower Florets",
+      "health": 90,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lean canned chickpeas with sweet potatoes, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 11.36,
+      "priceExact": true
     },
     {
       "id": "pork-loin-stir-fry-with-rice-edamame-stir-fry-vegetables",
@@ -1214,27 +1550,31 @@
       "uses": [
         {
           "pack": "pork-loin-boneless",
-          "portion": 0.3333,
+          "portion": 0.2222,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 5,
+          "cost": 4.98
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         }
       ],
       "mixins": [
@@ -1262,7 +1602,15 @@
       "season": "Year-round",
       "proteinNote": "Pork Loin, Boneless, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame",
+      "health": 79,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork loin with frozen stir-fry vegetables, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 10.97,
+      "priceExact": true
     },
     {
       "id": "turkey-pinto-bean-enchiladas-with-rice-corn",
@@ -1276,45 +1624,52 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 6.38
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         }
       ],
       "mixins": [
@@ -1342,7 +1697,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Turkey, 93% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas, Jasmine Rice",
-      "vegNote": "Frozen Corn"
+      "vegNote": "Frozen Corn",
+      "health": 83,
+      "effort": 3,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean ground turkey with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Sauced, baked filling freezes and reheats well.",
+      "computedPrice": 14.43,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-pea-pasta-with-broccoli-mozzarella",
@@ -1358,31 +1721,36 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "1 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 4.99
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -1410,7 +1778,15 @@
       "season": "Year-round",
       "proteinNote": "Rotisserie Chicken, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Peas, Frozen Broccoli Florets"
+      "vegNote": "Frozen Peas, Frozen Broccoli Florets",
+      "health": 86,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean rotisserie chicken with frozen peas, good fiber and vegetables.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 11.13,
+      "priceExact": true
     },
     {
       "id": "tuna-pasta-salad-with-peas-carrots-cucumber",
@@ -1424,39 +1800,45 @@
       "uses": [
         {
           "pack": "canned-tuna",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "3 cans",
-          "covers": 2
+          "covers": 3,
+          "cost": 5.61
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.3333,
           "amount": "1",
-          "covers": 1
+          "covers": 3,
+          "cost": 0.75
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         }
       ],
       "mixins": [
@@ -1484,7 +1866,15 @@
       "season": "Summer",
       "proteinNote": "Canned Tuna, Greek Yogurt, Plain Nonfat",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Peas, Carrots, Cucumber"
+      "vegNote": "Frozen Peas, Carrots, Cucumber",
+      "health": 83,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "no",
+      "healthNote": "Lean tuna and vegetables, light on added fat.",
+      "freezeNote": "Mostly fresh pasta salad - cucumber and yogurt dressing go watery frozen.",
+      "computedPrice": 11.17,
+      "priceExact": true
     },
     {
       "id": "chicken-thigh-chickpea-tagine-with-rice-carrots-peas",
@@ -1500,37 +1890,43 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.0833,
           "amount": "1 can",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.83
         }
       ],
       "mixins": [
@@ -1558,7 +1954,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Carrots, Frozen Peas, Canned Crushed Tomatoes"
+      "vegNote": "Carrots, Frozen Peas, Canned Crushed Tomatoes",
+      "health": 86,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with carrots, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 10.87,
+      "priceExact": true
     },
     {
       "id": "pork-tenderloin-tacos-with-corn-salsa",
@@ -1572,34 +1976,39 @@
       "uses": [
         {
           "pack": "pork-tenderloin",
-          "portion": 1,
+          "portion": 0.5,
           "amount": "2 lb",
           "leftover": "freeze 1 tenderloin for a later meal",
-          "covers": 1
+          "covers": 2,
+          "cost": 5.98
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.5
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         }
       ],
       "mixins": [
@@ -1627,7 +2036,15 @@
       "season": "Summer",
       "proteinNote": "Pork Tenderloin",
       "carbNote": "Flour Tortillas",
-      "vegNote": "Frozen Corn, Cucumber"
+      "vegNote": "Frozen Corn, Cucumber",
+      "health": 80,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean pork tenderloin with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked filling only, add fresh toppings and tortillas after reheating.",
+      "computedPrice": 11.98,
+      "priceExact": true
     },
     {
       "id": "lentil-bolognese-with-spaghetti-carrots-peas",
@@ -1643,37 +2060,43 @@
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1.5 cups dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -1701,7 +2124,15 @@
       "season": "Year-round",
       "proteinNote": "Dry Lentils, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Peas"
+      "vegNote": "Carrots, Canned Crushed Tomatoes, Frozen Peas",
+      "health": 85,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 7.18,
+      "priceExact": true
     },
     {
       "id": "chicken-thighs-with-quinoa-cauliflower-green-beans",
@@ -1717,31 +2148,36 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.0833,
           "amount": "0.5 cup",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.56
         }
       ],
       "mixins": [
@@ -1769,7 +2205,15 @@
       "season": "Year-round",
       "proteinNote": "Boneless Skinless Chicken Thighs, Greek Yogurt, Plain Nonfat",
       "carbNote": "Quinoa",
-      "vegNote": "Frozen Cauliflower Florets, Frozen Green Beans"
+      "vegNote": "Frozen Cauliflower Florets, Frozen Green Beans",
+      "health": 91,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with frozen cauliflower florets, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 11.55,
+      "priceExact": true
     },
     {
       "id": "egg-pinto-bean-breakfast-burritos-with-potatoes",
@@ -1785,37 +2229,43 @@
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "russet-potatoes",
           "portion": 0.2,
           "amount": "2 lb",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.6
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -1843,7 +2293,15 @@
       "season": "Year-round",
       "proteinNote": "Eggs, Canned Pinto Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas, Russet Potatoes",
-      "vegNote": "Frozen Green Beans"
+      "vegNote": "Frozen Green Beans",
+      "health": 87,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Eggs and vegetables are lean, cheese and potatoes add richness.",
+      "freezeNote": "Freeze the egg and sausage filling only, not the assembled tortillas.",
+      "computedPrice": 9.87,
+      "priceExact": true
     },
     {
       "id": "ground-turkey-cauliflower-fried-rice-with-edamame-carrots",
@@ -1857,33 +2315,38 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 6.38
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -1911,7 +2374,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Turkey, 93% Lean, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Cauliflower Florets, Frozen Edamame, Carrots"
+      "vegNote": "Frozen Cauliflower Florets, Frozen Edamame, Carrots",
+      "health": 83,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "partial",
+      "healthNote": "Lean ground turkey with frozen cauliflower florets, good fiber and vegetables.",
+      "freezeNote": "Freezes well, but rice and vegetables soften on reheating.",
+      "computedPrice": 11.49,
+      "priceExact": true
     },
     {
       "id": "pork-loin-fried-rice-with-edamame-carrots-peas",
@@ -1925,33 +2396,38 @@
       "uses": [
         {
           "pack": "pork-loin-boneless",
-          "portion": 0.3333,
+          "portion": 0.2222,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 5,
+          "cost": 4.98
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         }
       ],
       "mixins": [
@@ -1979,7 +2455,15 @@
       "season": "Year-round",
       "proteinNote": "Pork Loin, Boneless, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Edamame, Carrots, Frozen Peas"
+      "vegNote": "Frozen Edamame, Carrots, Frozen Peas",
+      "health": 80,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean pork loin with frozen edamame, good fiber and vegetables.",
+      "freezeNote": "Freezes well, but rice and vegetables soften on reheating.",
+      "computedPrice": 9.88,
+      "priceExact": true
     },
     {
       "id": "chickpea-cauliflower-pasta-with-peas-mozzarella",
@@ -1995,31 +2479,36 @@
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -2047,7 +2536,15 @@
       "season": "Year-round",
       "proteinNote": "Canned Chickpeas, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Cauliflower Florets, Frozen Peas"
+      "vegNote": "Frozen Cauliflower Florets, Frozen Peas",
+      "health": 89,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "partial",
+      "healthNote": "Lean canned chickpeas with frozen cauliflower florets, good fiber and vegetables.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 8.26,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-sweet-potato-broccoli-bowls-with-rice-carrots",
@@ -2063,31 +2560,36 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "1 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 4.99
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -2115,7 +2617,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Rotisserie Chicken",
       "carbNote": "Jasmine Rice, Sweet Potatoes",
-      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Carrots"
+      "vegNote": "Sweet Potatoes, Frozen Broccoli Florets, Carrots",
+      "health": 87,
+      "effort": 1,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean rotisserie chicken with sweet potatoes, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 10.38,
+      "priceExact": true
     },
     {
       "id": "tuna-corn-quesadillas-with-cheddar",
@@ -2129,33 +2639,38 @@
       "uses": [
         {
           "pack": "canned-tuna",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "3 cans",
-          "covers": 2
+          "covers": 3,
+          "cost": 5.61
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -2183,7 +2698,15 @@
       "season": "Year-round",
       "proteinNote": "Canned Tuna, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas",
-      "vegNote": "Frozen Corn, Frozen Broccoli Florets"
+      "vegNote": "Frozen Corn, Frozen Broccoli Florets",
+      "health": 83,
+      "effort": 1,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean tuna and vegetables, light on added fat.",
+      "freezeNote": "Freeze the filling only, not the assembled tortillas with cheese.",
+      "computedPrice": 12,
+      "priceExact": true
     },
     {
       "id": "turkey-sweet-potato-hash-with-apples-peppers-green-beans",
@@ -2197,33 +2720,38 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 0.5,
+          "portion": 0.375,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 6.38
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.2,
           "amount": "1 lb",
-          "covers": 2
+          "covers": 5,
+          "cost": 1.5
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         }
       ],
       "mixins": [
@@ -2252,7 +2780,14 @@
       "proteinNote": "Ground Turkey, 93% Lean",
       "carbNote": "Sweet Potatoes",
       "vegNote": "Frozen Green Beans, Bell Peppers, Apples",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 88,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean ground turkey with frozen green beans, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 12.25,
+      "priceExact": true
     },
     {
       "id": "chicken-thighs-with-sweet-potatoes-corn-broccoli",
@@ -2268,25 +2803,29 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         }
       ],
       "mixins": [
@@ -2314,7 +2853,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs",
       "carbNote": "Sweet Potatoes",
-      "vegNote": "Frozen Corn, Frozen Broccoli Florets"
+      "vegNote": "Frozen Corn, Frozen Broccoli Florets",
+      "health": 86,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 9.8,
+      "priceExact": true
     },
     {
       "id": "egg-shakshuka-with-peppers-tomatoes-bread",
@@ -2330,31 +2877,36 @@
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "sliced-bread-whole-wheat",
           "portion": 0.1667,
           "amount": "8 slices",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.97
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         }
       ],
       "mixins": [
@@ -2383,7 +2935,14 @@
       "proteinNote": "Eggs, Canned Chickpeas",
       "carbNote": "Sliced Bread, Whole Wheat",
       "vegNote": "Bell Peppers, Canned Crushed Tomatoes",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 87,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean eggs with bell peppers, good fiber and vegetables.",
+      "freezeNote": "Freeze the tomato-pepper base only, eggs do not reheat well frozen.",
+      "computedPrice": 8.71,
+      "priceExact": true
     },
     {
       "id": "pork-loin-with-quinoa-broccoli-carrots-apples",
@@ -2397,33 +2956,38 @@
       "uses": [
         {
           "pack": "pork-loin-boneless",
-          "portion": 0.3333,
+          "portion": 0.2222,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 5,
+          "cost": 4.98
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.2,
           "amount": "1 lb",
-          "covers": 2
+          "covers": 5,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -2451,7 +3015,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Pork Loin, Boneless",
       "carbNote": "Quinoa",
-      "vegNote": "Frozen Broccoli Florets, Carrots, Apples"
+      "vegNote": "Frozen Broccoli Florets, Carrots, Apples",
+      "health": 86,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork loin with frozen broccoli florets, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 12.37,
+      "priceExact": true
     },
     {
       "id": "lentil-pinto-bean-tacos-with-rice-salsa-corn",
@@ -2467,37 +3039,43 @@
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1 cup dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -2525,7 +3103,15 @@
       "season": "Year-round",
       "proteinNote": "Dry Lentils, Canned Pinto Beans",
       "carbNote": "Flour Tortillas, Jasmine Rice",
-      "vegNote": "Frozen Corn"
+      "vegNote": "Frozen Corn",
+      "health": 91,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "partial",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Freeze the cooked filling only, add fresh toppings and tortillas after reheating.",
+      "computedPrice": 6.89,
+      "priceExact": true
     },
     {
       "id": "chicken-curry-with-naan-rice-broccoli",
@@ -2539,33 +3125,38 @@
       "uses": [
         {
           "pack": "boneless-skinless-chicken-thighs",
-          "portion": 0.5,
+          "portion": 0.4167,
           "amount": "2.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 6.23
         },
         {
           "pack": "indian-curry-sauce-mild-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "naan-bread",
           "portion": 0.5,
           "amount": "8 pieces",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         }
       ],
       "mixins": [
@@ -2593,7 +3184,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs",
       "carbNote": "Jasmine Rice, Naan Bread",
-      "vegNote": "Frozen Broccoli Florets"
+      "vegNote": "Frozen Broccoli Florets",
+      "health": 84,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with frozen broccoli florets, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 17.45,
+      "priceExact": true
     },
     {
       "id": "salmon-rice-edamame-bowls",
@@ -2609,25 +3208,29 @@
           "pack": "frozen-salmon-fillets",
           "portion": 0.5,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 14.99
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -2655,7 +3258,15 @@
       "season": "Summer",
       "proteinNote": "Frozen Salmon Fillets, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Edamame, Frozen Broccoli Florets"
+      "vegNote": "Frozen Edamame, Frozen Broccoli Florets",
+      "health": 90,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 19.73,
+      "priceExact": true
     },
     {
       "id": "beef-pasta-with-tomatoes-broccoli-mozzarella",
@@ -2671,31 +3282,36 @@
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -2723,7 +3339,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Beef, 85% Lean, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets"
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets",
+      "health": 78,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 17.61,
+      "priceExact": true
     },
     {
       "id": "shrimp-stir-fry-with-rice-vegetables",
@@ -2737,28 +3361,32 @@
       "uses": [
         {
           "pack": "frozen-shrimp-raw",
-          "portion": 1,
+          "portion": 0.75,
           "amount": "1.5 lb",
           "leftover": "0.5 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.24
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         }
       ],
       "mixins": [
@@ -2786,7 +3414,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Shrimp, Raw, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame",
+      "health": 82,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean frozen shrimp with frozen stir-fry vegetables, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 17.23,
+      "priceExact": true
     },
     {
       "id": "chicken-shawarma-bowls-with-rice-cucumber-yogurt",
@@ -2802,37 +3438,43 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.5,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.47
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "cucumber",
           "portion": 1,
           "amount": "3",
-          "covers": 1
+          "covers": 1,
+          "cost": 2.25
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -2860,7 +3502,15 @@
       "season": "Summer",
       "proteinNote": "Boneless Skinless Chicken Thighs, Greek Yogurt, Plain Nonfat",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Cucumber, Carrots, Frozen Broccoli Florets"
+      "vegNote": "Cucumber, Carrots, Frozen Broccoli Florets",
+      "health": 85,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean boneless skinless chicken thighs with cucumber, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 15.06,
+      "priceExact": true
     },
     {
       "id": "pork-tenderloin-with-sweet-potatoes-green-beans",
@@ -2874,35 +3524,40 @@
       "uses": [
         {
           "pack": "pork-tenderloin",
-          "portion": 1,
+          "portion": 0.5,
           "amount": "3 lb",
           "leftover": "freeze 1 tenderloin for a later meal",
-          "covers": 1
+          "covers": 2,
+          "cost": 8.97
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 1,
+          "portion": 0.8,
           "amount": "4 lb",
           "leftover": "1 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.8
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -2930,7 +3585,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Pork Tenderloin",
       "carbNote": "Sweet Potatoes, Jasmine Rice",
-      "vegNote": "Frozen Green Beans, Carrots"
+      "vegNote": "Frozen Green Beans, Carrots",
+      "health": 84,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork tenderloin with frozen green beans, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 15.82,
+      "priceExact": true
     },
     {
       "id": "cheese-tortellini-with-broccoli-tomatoes-mozzarella",
@@ -2946,25 +3609,29 @@
           "pack": "cheese-tortellini-refrigerated",
           "portion": 1,
           "amount": "1 pack",
-          "covers": 1
+          "covers": 1,
+          "cost": 13.99
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -2992,7 +3659,15 @@
       "season": "Year-round",
       "proteinNote": "Cheese Tortellini, Refrigerated, Shredded Mozzarella Cheese",
       "carbNote": "Cheese Tortellini, Refrigerated",
-      "vegNote": "Frozen Broccoli Florets, Canned Crushed Tomatoes"
+      "vegNote": "Frozen Broccoli Florets, Canned Crushed Tomatoes",
+      "health": 78,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Cheese pasta is filling, vegetables add fiber and balance.",
+      "freezeNote": "Pasta freezes, but cheese topping is best added fresh.",
+      "computedPrice": 19.37,
+      "priceExact": true
     },
     {
       "id": "beef-broccoli-stir-fry-with-rice",
@@ -3008,25 +3683,29 @@
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         }
       ],
       "mixins": [
@@ -3054,7 +3733,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Beef, 85% Lean",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Broccoli Florets, Frozen Stir-Fry Vegetables"
+      "vegNote": "Frozen Broccoli Florets, Frozen Stir-Fry Vegetables",
+      "health": 80,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 17.08,
+      "priceExact": true
     },
     {
       "id": "chicken-fajitas-with-rice-beans-peppers",
@@ -3068,39 +3755,45 @@
       "uses": [
         {
           "pack": "boneless-skinless-chicken-thighs",
-          "portion": 0.5,
+          "portion": 0.4167,
           "amount": "2.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 6.23
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "16",
-          "covers": 2
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -3129,7 +3822,14 @@
       "proteinNote": "Boneless Skinless Chicken Thighs, Canned Black Beans",
       "carbNote": "Flour Tortillas, Jasmine Rice",
       "vegNote": "Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 84,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with bell peppers, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 17.19,
+      "priceExact": true
     },
     {
       "id": "turkey-chili-with-rice-beans-corn",
@@ -3143,40 +3843,46 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 10.63
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         }
       ],
       "mixins": [
@@ -3205,7 +3911,14 @@
       "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
       "carbNote": "Jasmine Rice",
       "vegNote": "Canned Crushed Tomatoes, Frozen Corn, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 86,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean ground turkey with canned crushed tomatoes, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 18.35,
+      "priceExact": true
     },
     {
       "id": "italian-sausage-peppers-pasta",
@@ -3219,34 +3932,39 @@
       "uses": [
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.34
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.2,
+          "portion": 1.5,
           "amount": "1.5 lb",
-          "covers": 5
+          "covers": 1,
+          "cost": 1.88
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -3275,7 +3993,14 @@
       "proteinNote": "Italian Sausage, Mild",
       "carbNote": "Pasta, Spaghetti",
       "vegNote": "Bell Peppers, Frozen Broccoli Florets, Canned Crushed Tomatoes",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 67,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 16.01,
+      "priceExact": true
     },
     {
       "id": "pork-loin-carnitas-bowls",
@@ -3289,39 +4014,45 @@
       "uses": [
         {
           "pack": "pork-loin-boneless",
-          "portion": 0.3333,
+          "portion": 0.2778,
           "amount": "2.5 lb",
-          "covers": 3
+          "covers": 4,
+          "cost": 6.23
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "3 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -3349,7 +4080,15 @@
       "season": "Year-round",
       "proteinNote": "Pork Loin, Boneless, Canned Pinto Beans",
       "carbNote": "Jasmine Rice, Flour Tortillas",
-      "vegNote": "Frozen Corn, Cucumber, Salsa, Mild"
+      "vegNote": "Frozen Corn, Cucumber, Salsa, Mild",
+      "health": 82,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean pork loin with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 14.11,
+      "priceExact": true
     },
     {
       "id": "salmon-quinoa-stir-fry-vegetable-bowls",
@@ -3365,25 +4104,29 @@
           "pack": "frozen-salmon-fillets",
           "portion": 0.5,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 14.99
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         }
       ],
       "mixins": [
@@ -3411,7 +4154,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets",
       "carbNote": "Quinoa",
-      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame",
+      "health": 92,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 20.05,
+      "priceExact": true
     },
     {
       "id": "shrimp-chickpea-curry",
@@ -3425,33 +4176,38 @@
       "uses": [
         {
           "pack": "frozen-shrimp-raw",
-          "portion": 1,
+          "portion": 0.75,
           "amount": "1.5 lb",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.24
         },
         {
           "pack": "indian-curry-sauce-mild-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -3479,7 +4235,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Shrimp, Raw, Canned Chickpeas",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Cauliflower Florets, Indian Curry Sauce, Mild Jarred"
+      "vegNote": "Frozen Cauliflower Florets, Indian Curry Sauce, Mild Jarred",
+      "health": 89,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean frozen shrimp with frozen cauliflower florets, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 18.68,
+      "priceExact": true
     },
     {
       "id": "ground-beef-lentil-bolognese",
@@ -3495,37 +4259,43 @@
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1 cup dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -3553,7 +4323,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Ground Beef, 85% Lean, Dry Lentils",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Canned Crushed Tomatoes, Carrots, Frozen Broccoli Florets"
+      "vegNote": "Canned Crushed Tomatoes, Carrots, Frozen Broccoli Florets",
+      "health": 82,
+      "effort": 4,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 16.88,
+      "priceExact": true
     },
     {
       "id": "chicken-chickpea-tagine-with-quinoa",
@@ -3569,37 +4347,43 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.5,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.47
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.6,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 1.35
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         }
       ],
       "mixins": [
@@ -3627,7 +4411,15 @@
       "season": "Year-round",
       "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
       "carbNote": "Quinoa, Sweet Potatoes",
-      "vegNote": "Carrots, Sweet Potatoes"
+      "vegNote": "Carrots, Sweet Potatoes",
+      "health": 89,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean boneless skinless chicken thighs with carrots, good fiber and vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 15.73,
+      "priceExact": true
     },
     {
       "id": "ground-turkey-stuffed-peppers-with-rice-corn",
@@ -3643,37 +4435,43 @@
           "pack": "ground-turkey-93-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 8.5
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         }
       ],
       "mixins": [
@@ -3702,7 +4500,14 @@
       "proteinNote": "Ground Turkey, 93% Lean, Canned Black Beans",
       "carbNote": "Jasmine Rice",
       "vegNote": "Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 85,
+      "effort": 5,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean ground turkey with bell peppers, good fiber and vegetables.",
+      "freezeNote": "Cooked filling and peppers freeze well in sauce.",
+      "computedPrice": 17.51,
+      "priceExact": true
     },
     {
       "id": "cheese-tortellini-with-peas-carrots-cheddar",
@@ -3718,25 +4523,29 @@
           "pack": "cheese-tortellini-refrigerated",
           "portion": 1,
           "amount": "1 pack",
-          "covers": 1
+          "covers": 1,
+          "cost": 13.99
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -3764,7 +4573,15 @@
       "season": "Year-round",
       "proteinNote": "Cheese Tortellini, Refrigerated, Shredded Cheddar Cheese",
       "carbNote": "Cheese Tortellini, Refrigerated",
-      "vegNote": "Frozen Peas, Carrots"
+      "vegNote": "Frozen Peas, Carrots",
+      "health": 73,
+      "effort": 1,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Cheese pasta is filling, vegetables add fiber and balance.",
+      "freezeNote": "Pasta freezes, but cheese topping is best added fresh.",
+      "computedPrice": 17.93,
+      "priceExact": true
     },
     {
       "id": "pork-chops-with-quinoa-apples-broccoli",
@@ -3778,34 +4595,39 @@
       "uses": [
         {
           "pack": "pork-loin-top-loin-chops-boneless",
-          "portion": 1,
+          "portion": null,
           "amount": "2.5 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.48
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -3833,7 +4655,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Pork Loin Top Loin Chops, Boneless",
       "carbNote": "Quinoa",
-      "vegNote": "Apples, Frozen Broccoli Florets, Carrots"
+      "vegNote": "Apples, Frozen Broccoli Florets, Carrots",
+      "health": 85,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork loin top loin chops with apples, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 16.92,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-enchiladas-with-beans-corn",
@@ -3849,43 +4679,50 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "1 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 4.99
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "3 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         }
       ],
       "mixins": [
@@ -3914,7 +4751,14 @@
       "proteinNote": "Rotisserie Chicken, Canned Black Beans",
       "carbNote": "Flour Tortillas",
       "vegNote": "Salsa, Mild, Frozen Corn, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 83,
+      "effort": 3,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Lean rotisserie chicken with salsa, good fiber and vegetables.",
+      "freezeNote": "Sauced, baked filling freezes and reheats well.",
+      "computedPrice": 17.11,
+      "priceExact": true
     },
     {
       "id": "tuna-pasta-with-peas-tomatoes-broccoli-mozzarella",
@@ -3930,37 +4774,43 @@
           "pack": "canned-tuna",
           "portion": 0.5,
           "amount": "4 cans",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.48
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "3 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.0833,
           "amount": "1 can",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.83
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -3988,7 +4838,15 @@
       "season": "Year-round",
       "proteinNote": "Canned Tuna, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Frozen Peas, Canned Crushed Tomatoes, Frozen Broccoli Florets"
+      "vegNote": "Frozen Peas, Canned Crushed Tomatoes, Frozen Broccoli Florets",
+      "health": 83,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Lean tuna and vegetables, light on added fat.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 15.12,
+      "priceExact": true
     },
     {
       "id": "egg-sausage-breakfast-burritos-with-potatoes-peppers",
@@ -4002,40 +4860,46 @@
       "uses": [
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.34
         },
         {
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         }
       ],
       "mixins": [
@@ -4064,7 +4928,14 @@
       "proteinNote": "Italian Sausage, Mild, Eggs",
       "carbNote": "Flour Tortillas, Russet Potatoes",
       "vegNote": "Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 66,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Freeze the egg and sausage filling only, not the assembled tortillas.",
+      "computedPrice": 18.06,
+      "priceExact": true
     },
     {
       "id": "shrimp-lo-mein-with-stir-fry-vegetables-carrots-edamame",
@@ -4078,33 +4949,38 @@
       "uses": [
         {
           "pack": "frozen-shrimp-raw",
-          "portion": 1,
+          "portion": 0.75,
           "amount": "1.5 lb",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.24
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         }
       ],
       "mixins": [
@@ -4132,7 +5008,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Shrimp, Raw",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Frozen Stir-Fry Vegetables, Carrots, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Carrots, Frozen Edamame",
+      "health": 83,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean frozen shrimp with frozen stir-fry vegetables, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 18.18,
+      "priceExact": true
     },
     {
       "id": "chicken-thighs-with-naan-chickpeas-cucumber",
@@ -4146,45 +5030,52 @@
       "uses": [
         {
           "pack": "boneless-skinless-chicken-thighs",
-          "portion": 0.5,
+          "portion": 0.4167,
           "amount": "2.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 6.23
         },
         {
           "pack": "naan-bread",
           "portion": 0.5,
           "amount": "4",
-          "covers": 2
+          "covers": 2,
+          "cost": 2
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2",
-          "covers": 1
+          "covers": 1,
+          "cost": 1.5
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -4212,7 +5103,15 @@
       "season": "Summer",
       "proteinNote": "Boneless Skinless Chicken Thighs, Canned Chickpeas",
       "carbNote": "Naan Bread",
-      "vegNote": "Cucumber, Frozen Stir-Fry Vegetables, Carrots"
+      "vegNote": "Cucumber, Frozen Stir-Fry Vegetables, Carrots",
+      "health": 85,
+      "effort": 3,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean boneless skinless chicken thighs with cucumber, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber and yogurt fresh after reheating.",
+      "computedPrice": 16,
+      "priceExact": true
     },
     {
       "id": "ground-beef-shepherd-s-pie-with-mixed-vegetables",
@@ -4228,37 +5127,43 @@
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "frozen-mixed-vegetables",
           "portion": 0.1667,
           "amount": "3 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         },
         {
           "pack": "milk-whole",
           "portion": 0.125,
           "amount": "1 cup",
-          "covers": 8
+          "covers": 8,
+          "cost": 0.23
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -4286,7 +5191,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Ground Beef, 85% Lean",
       "carbNote": "Russet Potatoes",
-      "vegNote": "Frozen Mixed Vegetables, Carrots"
+      "vegNote": "Frozen Mixed Vegetables, Carrots",
+      "health": 75,
+      "effort": 4,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 18.08,
+      "priceExact": true
     },
     {
       "id": "salmon-with-rice-corn-green-beans",
@@ -4302,25 +5215,29 @@
           "pack": "frozen-salmon-fillets",
           "portion": 0.5,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 14.99
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         }
       ],
       "mixins": [
@@ -4348,7 +5265,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Corn, Frozen Green Beans"
+      "vegNote": "Frozen Corn, Frozen Green Beans",
+      "health": 90,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 19.07,
+      "priceExact": true
     },
     {
       "id": "pork-tenderloin-stir-fry-with-noodles-edamame-peppers",
@@ -4362,40 +5287,46 @@
       "uses": [
         {
           "pack": "pork-tenderloin",
-          "portion": 1,
+          "portion": 0.5,
           "amount": "2 lb",
           "leftover": "freeze 1 tenderloin for a later meal",
-          "covers": 1
+          "covers": 2,
+          "cost": 5.98
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -4424,7 +5355,14 @@
       "proteinNote": "Pork Tenderloin",
       "carbNote": "Pasta, Spaghetti",
       "vegNote": "Frozen Edamame, Bell Peppers, Frozen Stir-Fry Vegetables, Carrots",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 79,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork tenderloin with frozen edamame, good fiber and vegetables.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 15.81,
+      "priceExact": true
     },
     {
       "id": "lentil-sausage-soup-with-bread-carrots-green-beans",
@@ -4438,40 +5376,46 @@
       "uses": [
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.34
         },
         {
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1.5 cups dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "sliced-bread-whole-wheat",
           "portion": 0.1667,
           "amount": "8 slices",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.97
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         }
       ],
       "mixins": [
@@ -4499,7 +5443,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Italian Sausage, Mild, Dry Lentils",
       "carbNote": "Sliced Bread, Whole Wheat",
-      "vegNote": "Carrots, Frozen Green Beans, Canned Crushed Tomatoes"
+      "vegNote": "Carrots, Frozen Green Beans, Canned Crushed Tomatoes",
+      "health": 68,
+      "effort": 5,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 14.34,
+      "priceExact": true
     },
     {
       "id": "ground-turkey-sweet-potato-hash-with-eggs-peppers",
@@ -4515,31 +5467,36 @@
           "pack": "ground-turkey-93-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 8.5
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.6,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 1.35
         },
         {
           "pack": "eggs",
           "portion": 0.3333,
           "amount": "8",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.68
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -4568,7 +5525,14 @@
       "proteinNote": "Ground Turkey, 93% Lean, Eggs",
       "carbNote": "Sweet Potatoes",
       "vegNote": "Sweet Potatoes, Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 87,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean ground turkey with sweet potatoes, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 15.73,
+      "priceExact": true
     },
     {
       "id": "chicken-curry-with-lentils-cauliflower-naan",
@@ -4582,33 +5546,38 @@
       "uses": [
         {
           "pack": "boneless-skinless-chicken-thighs",
-          "portion": 0.5,
+          "portion": 0.4167,
           "amount": "2.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 6.23
         },
         {
           "pack": "indian-curry-sauce-mild-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1 cup dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "naan-bread",
           "portion": 0.5,
           "amount": "4",
-          "covers": 2
+          "covers": 2,
+          "cost": 2
         }
       ],
       "mixins": [
@@ -4636,7 +5605,15 @@
       "season": "Year-round",
       "proteinNote": "Boneless Skinless Chicken Thighs, Dry Lentils",
       "carbNote": "Naan Bread",
-      "vegNote": "Frozen Cauliflower Florets"
+      "vegNote": "Frozen Cauliflower Florets",
+      "health": 87,
+      "effort": 2,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 15.33,
+      "priceExact": true
     },
     {
       "id": "salmon-with-potatoes-mixed-vegetables",
@@ -4650,22 +5627,25 @@
       "uses": [
         {
           "pack": "frozen-salmon-fillets",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "1 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 19.98
         },
         {
           "pack": "russet-potatoes",
           "portion": 0.2,
           "amount": "2 lb",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.6
         },
         {
           "pack": "frozen-mixed-vegetables",
           "portion": 0.25,
           "amount": "3 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.55
         }
       ],
       "mixins": [
@@ -4693,7 +5673,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets",
       "carbNote": "Russet Potatoes",
-      "vegNote": "Frozen Mixed Vegetables"
+      "vegNote": "Frozen Mixed Vegetables",
+      "health": 88,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 24.13,
+      "priceExact": true
     },
     {
       "id": "shrimp-alfredo-pasta-with-broccoli",
@@ -4707,34 +5695,39 @@
       "uses": [
         {
           "pack": "frozen-shrimp-raw",
-          "portion": 1,
+          "portion": 0.75,
           "amount": "1.5 lb",
           "leftover": "0.5 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.24
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "alfredo-sauce-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 5.5
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -4762,7 +5755,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Shrimp, Raw, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Broccoli Florets"
+      "vegNote": "Frozen Broccoli Florets",
+      "health": 66,
+      "effort": 2,
+      "indulgence": 5,
+      "freezes": "partial",
+      "healthNote": "Vegetables and protein add balance, but Alfredo and cheese keep it rich.",
+      "freezeNote": "Pasta freezes, but creamy sauce can separate on reheating.",
+      "computedPrice": 22.26,
+      "priceExact": true
     },
     {
       "id": "chicken-alfredo-pasta-with-broccoli",
@@ -4778,31 +5779,36 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.5,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.47
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.2,
+          "portion": 1.5,
           "amount": "1.5 lb",
-          "covers": 5
+          "covers": 1,
+          "cost": 1.88
         },
         {
           "pack": "alfredo-sauce-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 5.5
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         }
       ],
       "mixins": [
@@ -4830,7 +5836,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Broccoli Florets"
+      "vegNote": "Frozen Broccoli Florets",
+      "health": 67,
+      "effort": 2,
+      "indulgence": 5,
+      "freezes": "partial",
+      "healthNote": "Vegetables and protein add balance, but Alfredo and cheese keep it rich.",
+      "freezeNote": "Pasta freezes, but creamy sauce can separate on reheating.",
+      "computedPrice": 20.62,
+      "priceExact": true
     },
     {
       "id": "pork-chops-with-apples-potatoes-green-beans",
@@ -4844,28 +5858,32 @@
       "uses": [
         {
           "pack": "pork-loin-top-loin-chops-boneless",
-          "portion": 1,
+          "portion": null,
           "amount": "4 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.96
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "4 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3.2
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3
         }
       ],
       "mixins": [
@@ -4893,7 +5911,15 @@
       "season": "Fall - Sweater Weather",
       "proteinNote": "Pork Loin Top Loin Chops, Boneless",
       "carbNote": "Russet Potatoes",
-      "vegNote": "Frozen Green Beans, Apples"
+      "vegNote": "Frozen Green Beans, Apples",
+      "health": 82,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork loin top loin chops with frozen green beans, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 20.94,
+      "priceExact": true
     },
     {
       "id": "beef-bean-burritos-with-rice-cheese-peppers",
@@ -4907,40 +5933,46 @@
       "uses": [
         {
           "pack": "ground-beef-85-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 13.73
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "16",
-          "covers": 2
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "2 cups",
-          "covers": 10
+          "covers": 10,
+          "cost": 3
         }
       ],
       "mixins": [
@@ -4969,7 +6001,15 @@
       "proteinNote": "Ground Beef, 85% Lean, Canned Black Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas, Jasmine Rice",
       "vegNote": "Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "note": "Bell Peppers - cook before serving for the sensitive adult.",
+      "health": 77,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Freeze the filling only, not the assembled tortillas.",
+      "computedPrice": 23.68,
+      "priceExact": true
     },
     {
       "id": "shrimp-tacos-with-rice-beans-peppers",
@@ -4985,37 +6025,43 @@
           "pack": "frozen-shrimp-raw",
           "portion": 1,
           "amount": "2 lb",
-          "covers": 1
+          "covers": 1,
+          "cost": 14.98
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "16",
-          "covers": 2
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "canned-black-beans",
           "portion": 0.125,
           "amount": "1 can",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.06
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         }
       ],
       "mixins": [
@@ -5044,7 +6090,15 @@
       "proteinNote": "Frozen Shrimp, Raw, Canned Black Beans",
       "carbNote": "Flour Tortillas, Jasmine Rice",
       "vegNote": "Frozen Corn, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "note": "Bell Peppers - cook before serving for the sensitive adult.",
+      "health": 84,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean frozen shrimp with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked filling only, add fresh toppings and tortillas after reheating.",
+      "computedPrice": 22.39,
+      "priceExact": true
     },
     {
       "id": "salmon-pasta-with-peas-broccoli-mozzarella",
@@ -5060,31 +6114,36 @@
           "pack": "frozen-salmon-fillets",
           "portion": 0.5,
           "amount": "1.5 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 14.99
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -5112,7 +6171,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Frozen Peas, Frozen Broccoli Florets"
+      "vegNote": "Frozen Peas, Frozen Broccoli Florets",
+      "health": 90,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 20.29,
+      "priceExact": true
     },
     {
       "id": "chicken-sausage-jambalaya-with-rice-peppers",
@@ -5128,38 +6195,44 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.34
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-mixed-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -5188,7 +6261,14 @@
       "proteinNote": "Boneless Skinless Chicken Thighs, Italian Sausage, Mild",
       "carbNote": "Jasmine Rice",
       "vegNote": "Bell Peppers, Canned Crushed Tomatoes, Frozen Mixed Vegetables",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 67,
+      "effort": 5,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 20.99,
+      "priceExact": true
     },
     {
       "id": "mac-cheese-with-chicken-bacon-broccoli",
@@ -5202,39 +6282,45 @@
       "uses": [
         {
           "pack": "pasta-penne",
-          "portion": 0.25,
+          "portion": 2,
           "amount": "2 lb",
-          "covers": 4
+          "covers": 1,
+          "cost": 2.5
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.5,
           "amount": "4 cups",
-          "covers": 2
+          "covers": 2,
+          "cost": 6
         },
         {
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.5,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.47
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "milk-whole",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 0.46
         },
         {
           "pack": "bacon",
           "portion": 0.125,
           "amount": "0.5 lb",
-          "covers": 8
+          "covers": 8,
+          "cost": 2.38
         }
       ],
       "mixins": [
@@ -5262,7 +6348,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs, Shredded Cheddar Cheese, Bacon",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Broccoli Florets"
+      "vegNote": "Frozen Broccoli Florets",
+      "health": 63,
+      "effort": 2,
+      "indulgence": 5,
+      "freezes": "partial",
+      "healthNote": "Protein and broccoli help, but cheese, bacon and pasta make it rich.",
+      "freezeNote": "Pasta freezes, but creamy sauce can separate on reheating.",
+      "computedPrice": 21.58,
+      "priceExact": true
     },
     {
       "id": "beef-stir-fry-with-noodles-peppers-broccoli",
@@ -5276,34 +6370,39 @@
       "uses": [
         {
           "pack": "ground-beef-85-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 13.73
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.2,
+          "portion": 1.5,
           "amount": "1.5 lb",
-          "covers": 5
+          "covers": 1,
+          "cost": 1.88
         },
         {
           "pack": "bell-peppers",
           "portion": 0.5,
           "amount": "3",
-          "covers": 2
+          "covers": 2,
+          "cost": 3.75
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         }
       ],
       "mixins": [
@@ -5332,7 +6431,14 @@
       "proteinNote": "Ground Beef, 85% Lean",
       "carbNote": "Pasta, Spaghetti",
       "vegNote": "Bell Peppers, Frozen Broccoli Florets, Frozen Stir-Fry Vegetables",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 79,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 23.34,
+      "priceExact": true
     },
     {
       "id": "salmon-quinoa-stir-fry-vegetable-bowls-with-edamame",
@@ -5346,28 +6452,32 @@
       "uses": [
         {
           "pack": "frozen-salmon-fillets",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "1 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 19.98
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.77
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 0.9
         }
       ],
       "mixins": [
@@ -5395,7 +6505,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets, Frozen Edamame",
       "carbNote": "Quinoa",
-      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame"
+      "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame",
+      "health": 92,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 25.04,
+      "priceExact": true
     },
     {
       "id": "shrimp-italian-sausage-skillet-with-rice-peppers-corn",
@@ -5411,32 +6529,37 @@
           "pack": "frozen-shrimp-raw",
           "portion": 1,
           "amount": "2 lb",
-          "covers": 1
+          "covers": 1,
+          "cost": 14.98
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.3333,
           "amount": "1 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 3,
+          "cost": 3.67
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -5465,7 +6588,14 @@
       "proteinNote": "Frozen Shrimp, Raw, Italian Sausage, Mild",
       "carbNote": "Jasmine Rice",
       "vegNote": "Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 67,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 23.85,
+      "priceExact": true
     },
     {
       "id": "mediterranean-ground-beef-chickpea-bowls-with-quinoa-cucumber-yogurt",
@@ -5481,43 +6611,50 @@
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "cucumber",
-          "portion": 1,
+          "portion": 0.3333,
           "amount": "1",
-          "covers": 1
+          "covers": 3,
+          "cost": 0.75
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -5545,7 +6682,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Beef, 85% Lean, Canned Chickpeas, Greek Yogurt, Plain Nonfat",
       "carbNote": "Quinoa",
-      "vegNote": "Cucumber, Frozen Green Beans, Carrots"
+      "vegNote": "Cucumber, Frozen Green Beans, Carrots",
+      "health": 86,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 20.03,
+      "priceExact": true
     },
     {
       "id": "chicken-thighs-with-bacon-sweet-potatoes-apples-green-beans",
@@ -5561,37 +6706,43 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.5,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 7.47
         },
         {
           "pack": "bacon",
-          "portion": 0.125,
+          "portion": 0.25,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 4,
+          "cost": 4.75
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.6,
           "amount": "3 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 1.35
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -5619,7 +6770,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs, Bacon",
       "carbNote": "Sweet Potatoes",
-      "vegNote": "Frozen Green Beans, Carrots, Apples"
+      "vegNote": "Frozen Green Beans, Carrots, Apples",
+      "health": 71,
+      "effort": 4,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Bacon adds salt and fat, but the meal still has lean protein and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 20.62,
+      "priceExact": true
     },
     {
       "id": "pork-loin-italian-sausage-pasta-with-tomatoes-broccoli-mozzarella",
@@ -5635,38 +6794,44 @@
           "pack": "pork-loin-boneless",
           "portion": 0.3333,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 7.47
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.5,
           "amount": "1.5 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 2,
+          "cost": 5.51
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.2,
+          "portion": 1.5,
           "amount": "1.5 lb",
-          "covers": 5
+          "covers": 1,
+          "cost": 1.88
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         }
       ],
       "mixins": [
@@ -5694,7 +6859,15 @@
       "season": "Year-round",
       "proteinNote": "Pork Loin, Boneless, Italian Sausage, Mild, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets"
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets",
+      "health": 66,
+      "effort": 2,
+      "indulgence": 4,
+      "freezes": "partial",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 22.29,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-pinto-bean-enchiladas-with-rice-peppers",
@@ -5710,49 +6883,57 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "2 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 9.98
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "16",
-          "covers": 2
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "2 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.04,
           "amount": "2 cups dry",
-          "covers": 25
+          "covers": 25,
+          "cost": 1
         }
       ],
       "mixins": [
@@ -5781,7 +6962,14 @@
       "proteinNote": "Rotisserie Chicken, Canned Pinto Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas, Jasmine Rice",
       "vegNote": "Frozen Corn, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 82,
+      "effort": 3,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Lean rotisserie chicken with frozen corn, good fiber and vegetables.",
+      "freezeNote": "Sauced, baked filling freezes and reheats well.",
+      "computedPrice": 24.7,
+      "priceExact": true
     },
     {
       "id": "chicken-lentil-chickpea-curry-with-naan-rice-cauliflower",
@@ -5797,49 +6985,57 @@
           "pack": "boneless-skinless-chicken-thighs",
           "portion": 0.3333,
           "amount": "2 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 4.98
         },
         {
           "pack": "dry-lentils",
           "portion": 0.1667,
           "amount": "1.5 cups dry",
-          "covers": 6
+          "covers": 6,
+          "cost": 0.33
         },
         {
           "pack": "canned-chickpeas",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "indian-curry-sauce-mild-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "naan-bread",
           "portion": 0.5,
           "amount": "8",
-          "covers": 2
+          "covers": 2,
+          "cost": 4
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         }
       ],
       "mixins": [
@@ -5867,7 +7063,15 @@
       "season": "Fall / Winter - Sweater Weather",
       "proteinNote": "Boneless Skinless Chicken Thighs, Dry Lentils, Canned Chickpeas, Greek Yogurt, Plain Nonfat",
       "carbNote": "Naan Bread, Jasmine Rice",
-      "vegNote": "Frozen Cauliflower Florets"
+      "vegNote": "Frozen Cauliflower Florets",
+      "health": 89,
+      "effort": 4,
+      "indulgence": 1,
+      "freezes": "yes",
+      "healthNote": "Lentils and beans give high fiber and lean protein with plenty of vegetables.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 20.89,
+      "priceExact": true
     },
     {
       "id": "tuna-noodle-casserole-with-peas-corn-broccoli-cheddar",
@@ -5881,46 +7085,53 @@
       "uses": [
         {
           "pack": "canned-tuna",
-          "portion": 1,
+          "portion": 0.75,
           "amount": "6 cans",
           "leftover": "2 cans left",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.22
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "3 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "milk-whole",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 0.46
         }
       ],
       "mixins": [
@@ -5948,7 +7159,15 @@
       "season": "Year-round",
       "proteinNote": "Canned Tuna, Shredded Cheddar Cheese",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Peas, Frozen Corn, Frozen Broccoli Florets"
+      "vegNote": "Frozen Peas, Frozen Corn, Frozen Broccoli Florets",
+      "health": 81,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Lean tuna and vegetables, light on added fat.",
+      "freezeNote": "Saucy, cooked base reheats well from frozen.",
+      "computedPrice": 21.02,
+      "priceExact": true
     },
     {
       "id": "ground-turkey-pinto-bean-burrito-bowls-with-quinoa-corn-peppers",
@@ -5962,46 +7181,53 @@
       "uses": [
         {
           "pack": "ground-turkey-93-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 10.63
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "quinoa",
           "portion": 0.2,
           "amount": "2 cups dry",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.4
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -6030,7 +7256,15 @@
       "proteinNote": "Ground Turkey, 93% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
       "carbNote": "Quinoa",
       "vegNote": "Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "note": "Bell Peppers - cook before serving for the sensitive adult.",
+      "health": 87,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean ground turkey with bell peppers, good fiber and vegetables.",
+      "freezeNote": "Freeze the cooked base only, add cucumber, yogurt or salsa fresh after reheating.",
+      "computedPrice": 21.85,
+      "priceExact": true
     },
     {
       "id": "pork-tenderloin-with-potatoes-green-beans-apples",
@@ -6044,46 +7278,53 @@
       "uses": [
         {
           "pack": "pork-tenderloin",
-          "portion": 1,
+          "portion": 0.5,
           "amount": "3 lb",
           "leftover": "freeze 1 tenderloin for a later meal",
-          "covers": 1
+          "covers": 2,
+          "cost": 8.97
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "4 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3.2
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "apples",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 3
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         },
         {
           "pack": "greek-yogurt-plain-nonfat",
           "portion": 0.1667,
           "amount": "1 cup",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.12
         }
       ],
       "mixins": [
@@ -6112,7 +7353,14 @@
       "proteinNote": "Pork Tenderloin, Greek Yogurt, Plain Nonfat",
       "carbNote": "Russet Potatoes",
       "vegNote": "Frozen Green Beans, Carrots, Apples, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 83,
+      "effort": 4,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Lean pork tenderloin with frozen green beans, good fiber and vegetables.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 21.59,
+      "priceExact": true
     },
     {
       "id": "pork-loin-chops-with-pasta-tomatoes-broccoli-mozzarella",
@@ -6126,40 +7374,46 @@
       "uses": [
         {
           "pack": "pork-loin-top-loin-chops-boneless",
-          "portion": 1,
+          "portion": null,
           "amount": "4 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 11.96
         },
         {
           "pack": "pasta-spaghetti",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.1667,
           "amount": "2 cans",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.66
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         }
       ],
       "mixins": [
@@ -6187,7 +7441,15 @@
       "season": "Year-round",
       "proteinNote": "Pork Loin Top Loin Chops, Boneless, Shredded Mozzarella Cheese",
       "carbNote": "Pasta, Spaghetti",
-      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets, Carrots"
+      "vegNote": "Canned Crushed Tomatoes, Frozen Broccoli Florets, Carrots",
+      "health": 79,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Lean pork loin top loin chops with canned crushed tomatoes, good fiber and vegetables.",
+      "freezeNote": "Pasta in sauce freezes, but cheese topping is best added fresh.",
+      "computedPrice": 21.92,
+      "priceExact": true
     },
     {
       "id": "egg-sausage-bacon-breakfast-burritos-with-potatoes-peppers-cheese",
@@ -6203,50 +7465,58 @@
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 1,
+          "cost": 7.34
         },
         {
           "pack": "russet-potatoes",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.3333,
+          "portion": 0.3,
           "amount": "12",
-          "covers": 3
+          "covers": 3,
+          "cost": 1.8
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         },
         {
           "pack": "bacon",
           "portion": 0.125,
           "amount": "0.5 lb",
-          "covers": 8
+          "covers": 8,
+          "cost": 2.38
         }
       ],
       "mixins": [
@@ -6275,7 +7545,14 @@
       "proteinNote": "Eggs, Italian Sausage, Mild, Shredded Cheddar Cheese, Bacon",
       "carbNote": "Flour Tortillas, Russet Potatoes",
       "vegNote": "Bell Peppers, Frozen Corn",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 65,
+      "effort": 2,
+      "indulgence": 4,
+      "freezes": "partial",
+      "healthNote": "Sausage and bacon add salt and fat, vegetables and eggs lighten it a little.",
+      "freezeNote": "Freeze the egg and sausage filling only, not the assembled tortillas.",
+      "computedPrice": 23.64,
+      "priceExact": true
     },
     {
       "id": "cheese-tortellini-with-italian-sausage-tomatoes-green-beans",
@@ -6291,32 +7568,37 @@
           "pack": "cheese-tortellini-refrigerated",
           "portion": 1,
           "amount": "1 pack",
-          "covers": 1
+          "covers": 1,
+          "cost": 13.99
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.3333,
           "amount": "1 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 3,
+          "cost": 3.67
         },
         {
           "pack": "canned-crushed-tomatoes",
           "portion": 0.0833,
           "amount": "1 can",
-          "covers": 12
+          "covers": 12,
+          "cost": 0.83
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.1,
           "amount": "1 cup",
-          "covers": 10
+          "covers": 10,
+          "cost": 1.5
         }
       ],
       "mixins": [
@@ -6344,7 +7626,15 @@
       "season": "Year-round",
       "proteinNote": "Cheese Tortellini, Refrigerated, Italian Sausage, Mild, Shredded Mozzarella Cheese",
       "carbNote": "Cheese Tortellini, Refrigerated",
-      "vegNote": "Canned Crushed Tomatoes, Frozen Green Beans"
+      "vegNote": "Canned Crushed Tomatoes, Frozen Green Beans",
+      "health": 66,
+      "effort": 2,
+      "indulgence": 4,
+      "freezes": "partial",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Pasta freezes, but cheese topping is best added fresh.",
+      "computedPrice": 22.21,
+      "priceExact": true
     },
     {
       "id": "salmon-with-sweet-potatoes-green-beans-corn",
@@ -6358,28 +7648,32 @@
       "uses": [
         {
           "pack": "frozen-salmon-fillets",
-          "portion": 1,
+          "portion": 0.6667,
           "amount": "2 lb",
           "leftover": "1 lb left",
-          "covers": 1
+          "covers": 1,
+          "cost": 19.98
         },
         {
           "pack": "sweet-potatoes",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 3,
+          "cost": 0.9
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 1.39
         },
         {
           "pack": "frozen-corn",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.7
         }
       ],
       "mixins": [
@@ -6407,7 +7701,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Salmon Fillets",
       "carbNote": "Sweet Potatoes",
-      "vegNote": "Frozen Green Beans, Frozen Corn"
+      "vegNote": "Frozen Green Beans, Frozen Corn",
+      "health": 90,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Omega-3 salmon with vegetables and a whole-grain or rice base, little added fat.",
+      "freezeNote": "Cooked protein, beans or lentils, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 23.97,
+      "priceExact": true
     },
     {
       "id": "shrimp-fried-rice-with-eggs-edamame-stir-fry-vegetables",
@@ -6423,31 +7725,36 @@
           "pack": "frozen-shrimp-raw",
           "portion": 1,
           "amount": "2 lb",
-          "covers": 1
+          "covers": 1,
+          "cost": 14.98
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "eggs",
           "portion": 0.5,
           "amount": "12",
-          "covers": 2
+          "covers": 2,
+          "cost": 2.52
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         }
       ],
       "mixins": [
@@ -6475,7 +7782,15 @@
       "season": "Year-round",
       "proteinNote": "Frozen Shrimp, Raw, Eggs, Frozen Edamame",
       "carbNote": "Jasmine Rice",
-      "vegNote": "Frozen Edamame, Frozen Stir-Fry Vegetables"
+      "vegNote": "Frozen Edamame, Frozen Stir-Fry Vegetables",
+      "health": 83,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "partial",
+      "healthNote": "Lean frozen shrimp with frozen edamame, good fiber and vegetables.",
+      "freezeNote": "Freezes well, but rice and vegetables soften on reheating.",
+      "computedPrice": 24.39,
+      "priceExact": true
     },
     {
       "id": "ground-beef-pinto-bean-tacos-with-salsa-cheese-peppers",
@@ -6489,40 +7804,46 @@
       "uses": [
         {
           "pack": "ground-beef-85-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 13.73
         },
         {
           "pack": "flour-tortillas",
-          "portion": 0.5,
+          "portion": 0.4,
           "amount": "16",
-          "covers": 2
+          "covers": 3,
+          "cost": 2.4
         },
         {
           "pack": "canned-pinto-beans",
           "portion": 0.25,
           "amount": "2 cans",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.12
         },
         {
           "pack": "salsa-mild",
           "portion": 0.25,
           "amount": "1 cup",
-          "covers": 4
+          "covers": 4,
+          "cost": 1
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         }
       ],
       "mixins": [
@@ -6551,7 +7872,15 @@
       "proteinNote": "Ground Beef, 85% Lean, Canned Pinto Beans, Shredded Cheddar Cheese",
       "carbNote": "Flour Tortillas",
       "vegNote": "Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "note": "Bell Peppers - cook before serving for the sensitive adult.",
+      "health": 77,
+      "effort": 2,
+      "indulgence": 3,
+      "freezes": "partial",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Freeze the cooked filling only, add fresh toppings and tortillas after reheating.",
+      "computedPrice": 23.5,
+      "priceExact": true
     },
     {
       "id": "pork-loin-italian-sausage-stir-fry-with-rice-peppers-edamame",
@@ -6567,44 +7896,51 @@
           "pack": "pork-loin-boneless",
           "portion": 0.3333,
           "amount": "3 lb",
-          "covers": 3
+          "covers": 3,
+          "cost": 7.47
         },
         {
           "pack": "italian-sausage-mild",
-          "portion": 1,
+          "portion": 0.3333,
           "amount": "1 lb",
           "leftover": "freeze extra for a later meal",
-          "covers": 1
+          "covers": 3,
+          "cost": 3.67
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-stir-fry-vegetables",
           "portion": 0.3333,
           "amount": "4 cups",
-          "covers": 3
+          "covers": 3,
+          "cost": 3.53
         },
         {
           "pack": "frozen-edamame",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 1.8
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "bell-peppers",
           "portion": 0.3333,
           "amount": "2",
-          "covers": 3
+          "covers": 3,
+          "cost": 2.5
         }
       ],
       "mixins": [
@@ -6633,7 +7969,14 @@
       "proteinNote": "Pork Loin, Boneless, Italian Sausage, Mild, Frozen Edamame",
       "carbNote": "Jasmine Rice",
       "vegNote": "Frozen Stir-Fry Vegetables, Frozen Edamame, Carrots, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 67,
+      "effort": 3,
+      "indulgence": 3,
+      "freezes": "yes",
+      "healthNote": "Sausage adds salt and saturated fat, balanced by vegetables and tomato.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 21.8,
+      "priceExact": true
     },
     {
       "id": "rotisserie-chicken-alfredo-pasta-with-broccoli-peas-bacon",
@@ -6649,43 +7992,50 @@
           "pack": "rotisserie-chicken",
           "portion": 1,
           "amount": "1 whole",
-          "covers": 1
+          "covers": 1,
+          "cost": 4.99
         },
         {
           "pack": "pasta-penne",
-          "portion": 0.2,
+          "portion": 1.5,
           "amount": "1.5 lb",
-          "covers": 5
+          "covers": 1,
+          "cost": 1.88
         },
         {
           "pack": "alfredo-sauce-jarred",
           "portion": 0.5,
           "amount": "1 jar",
-          "covers": 2
+          "covers": 2,
+          "cost": 5.5
         },
         {
           "pack": "frozen-broccoli-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "shredded-mozzarella-cheese",
           "portion": 0.2,
           "amount": "2 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 3
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         },
         {
           "pack": "bacon",
           "portion": 0.25,
           "amount": "1 lb",
-          "covers": 4
+          "covers": 4,
+          "cost": 4.75
         }
       ],
       "mixins": [
@@ -6713,7 +8063,15 @@
       "season": "Year-round",
       "proteinNote": "Rotisserie Chicken, Shredded Mozzarella Cheese, Bacon",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Broccoli Florets, Frozen Peas"
+      "vegNote": "Frozen Broccoli Florets, Frozen Peas",
+      "health": 65,
+      "effort": 3,
+      "indulgence": 5,
+      "freezes": "partial",
+      "healthNote": "Vegetables and protein add balance, but Alfredo and cheese keep it rich.",
+      "freezeNote": "Pasta freezes, but creamy sauce can separate on reheating.",
+      "computedPrice": 24.06,
+      "priceExact": true
     },
     {
       "id": "ground-beef-cauliflower-green-bean-stir-fry-with-rice-carrots",
@@ -6727,40 +8085,46 @@
       "uses": [
         {
           "pack": "ground-beef-85-lean",
-          "portion": 1,
+          "portion": 0.625,
           "amount": "2.5 lb",
           "leftover": "1.5 lb left",
-          "covers": 1
+          "covers": 2,
+          "cost": 13.73
         },
         {
           "pack": "jasmine-rice",
           "portion": 0.0625,
           "amount": "3 cups dry",
-          "covers": 16
+          "covers": 16,
+          "cost": 1.56
         },
         {
           "pack": "frozen-cauliflower-florets",
           "portion": 0.25,
           "amount": "4 cups",
-          "covers": 4
+          "covers": 4,
+          "cost": 2.78
         },
         {
           "pack": "frozen-green-beans",
           "portion": 0.2,
           "amount": "3 cups",
-          "covers": 5
+          "covers": 5,
+          "cost": 2.22
         },
         {
           "pack": "carrots",
           "portion": 0.1667,
           "amount": "1 lb",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.27
         },
         {
           "pack": "bell-peppers",
           "portion": 0.1667,
           "amount": "1",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.25
         }
       ],
       "mixins": [
@@ -6789,7 +8153,14 @@
       "proteinNote": "Ground Beef, 85% Lean",
       "carbNote": "Jasmine Rice",
       "vegNote": "Frozen Cauliflower Florets, Frozen Green Beans, Carrots, Bell Peppers",
-      "note": "Bell Peppers - cook before serving for the sensitive adult."
+      "health": 80,
+      "effort": 2,
+      "indulgence": 2,
+      "freezes": "yes",
+      "healthNote": "Beef and cheese add richness, vegetables and beans add fiber.",
+      "freezeNote": "Cooked meat, rice or pasta in sauce, and cooked vegetables reheat well from frozen.",
+      "computedPrice": 22.81,
+      "priceExact": true
     },
     {
       "id": "mac-cheese-with-ground-beef-bacon-peas",
@@ -6803,39 +8174,45 @@
       "uses": [
         {
           "pack": "pasta-penne",
-          "portion": 0.125,
+          "portion": 1,
           "amount": "1 lb",
-          "covers": 8
+          "covers": 1,
+          "cost": 1.25
         },
         {
           "pack": "shredded-cheddar-cheese",
           "portion": 0.5,
           "amount": "4 cups",
-          "covers": 2
+          "covers": 2,
+          "cost": 6
         },
         {
           "pack": "milk-whole",
           "portion": 0.125,
           "amount": "2 cups",
-          "covers": 8
+          "covers": 8,
+          "cost": 0.46
         },
         {
           "pack": "ground-beef-85-lean",
           "portion": 0.5,
           "amount": "2 lb",
-          "covers": 2
+          "covers": 2,
+          "cost": 10.98
         },
         {
           "pack": "bacon",
           "portion": 0.125,
           "amount": "0.5 lb",
-          "covers": 8
+          "covers": 8,
+          "cost": 2.38
         },
         {
           "pack": "frozen-peas",
           "portion": 0.1667,
           "amount": "2 cups",
-          "covers": 6
+          "covers": 6,
+          "cost": 1.17
         }
       ],
       "mixins": [
@@ -6863,7 +8240,15 @@
       "season": "Year-round",
       "proteinNote": "Ground Beef, 85% Lean, Shredded Cheddar Cheese, Bacon",
       "carbNote": "Pasta, Penne",
-      "vegNote": "Frozen Peas"
+      "vegNote": "Frozen Peas",
+      "health": 57,
+      "effort": 2,
+      "indulgence": 5,
+      "freezes": "partial",
+      "healthNote": "Vegetables and protein add balance, but Alfredo and cheese keep it rich.",
+      "freezeNote": "Pasta freezes, but creamy sauce can separate on reheating.",
+      "computedPrice": 22.23,
+      "priceExact": true
     }
   ]
 }

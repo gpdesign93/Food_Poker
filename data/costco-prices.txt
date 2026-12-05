@@ -1,0 +1,62 @@
+COSTCO WEEKNIGHT FAMILY DINNERS - SOURCE PRICES PER INGREDIENT
+Prices are the planning prices used to calculate the meal totals in costco-source.txt.
+Prices are prorated from the Costco pack, not the full pack checkout price.
+Approximate 2026 US Costco averages; vary by warehouse, region, and season.
+Verified = found in a 2026 Costco price source. Estimate = planning price based on a
+similar Costco item or typical warehouse price - not a verified quote for that pack.
+
+Format: Ingredient | Costco pack | Pack price used | Unit price used | Source / status
+
+Jasmine Rice | 25 lb bag | $24.99 | $1.00 / lb dry | Verified - Tasting Table, 2026, also $20.99 in The Kitchn
+Carrots | 6 lb bag | $7.59 | $1.27 / lb | Verified - Costco online snapshot, Nov 2026
+Frozen Broccoli Florets | 4 lb bag | $11.11 | $2.78 / lb | Verified - Mashed / Costco Columbus, 2026
+Bell Peppers | 6-count bag | $7.50 | $1.25 each | Verified - AislePrompt 2026 haul
+Frozen Corn | 5 lb bag | $10.20 | $2.04 / lb | Estimate - priced as Frozen Mixed Vegetables, 5 lb $10.20, verified
+Shredded Cheddar Cheese | 2-bag pack | Estimate | $1.50 / cup | Estimate - planning price, pack price not verified
+Boneless Skinless Chicken Thighs | 6 lb pack | $14.94 | $2.49 / lb | Verified - BeefSteakVeg, PNW Costco, 2026
+Canned Crushed Tomatoes | 12-pack | $9.99 | $0.83 / can | Verified - BeefSteakVeg pantry staples, 2026
+Frozen Green Beans | 4 lb bag | $11.11 | $2.78 / lb | Verified - Mashed / Costco Columbus, 2026, same as broccoli
+Flour Tortillas | 40-count | $6.00 | $0.15 each | Verified - AislePrompt 2026 haul
+Frozen Edamame | 4 lb bag | $8.99 | $2.25 / lb | Verified - BeefSteakVeg, PNW Costco, 2026
+Shredded Mozzarella Cheese | 2-bag pack | Estimate | $1.50 / cup | Estimate - planning price, pack price not verified
+Frozen Peas | 5 lb bag | $7.00 | $1.40 / lb | Estimate - range $5.97-$9.29 for 5 lb, 2026
+Frozen Stir-Fry Vegetables | 5 lb bag | $10.59 | $2.12 / lb | Verified - Tasting Table, 2026
+Greek Yogurt, Plain Nonfat | 48 oz tub | $6.50 | $0.14 / oz | Verified - GrabGuides 2026 list, also $8.99 for 3 lb in PNW
+Pasta, Penne | 8-pack of 1 lb boxes | $9.99 | $1.25 / lb | Verified - Tasting Table, Barilla penne 8-pack, 2026
+Ground Beef, 85% Lean | 4 lb pack | $21.96 | $5.49 / lb | Verified - BeefSteakVeg, PNW Costco, 2026
+Pasta, Spaghetti | 8-pack of 1 lb boxes | $9.99 | $1.25 / lb | Verified - Tasting Table, Barilla pasta 8-pack, 2026
+Sweet Potatoes | 5 lb bag | $2.26 | $0.45 / lb | Verified - RetailShout, Nov 2026
+Canned Black Beans | 8-pack | $8.49 | $1.06 / can | Verified - Tasting Table, Goya 8-pack, 2026
+Canned Chickpeas | 8-pack | $8.49 | $1.06 / can | Estimate - priced as Canned Black Beans, same can size
+Cucumber | 3-count bag | $2.25 | $0.75 each | Estimate - planning price
+Ground Turkey, 93% Lean | 4 lb pack | $17.00 | $4.25 / lb | Verified - AislePrompt 2026 haul
+Italian Sausage, Mild | Bulk pack, about 3 lb | $10.99 | $3.67 / lb | Verified - DiningAndCooking, Kirkland Mild Italian Sausage $10.99, 2026
+Quinoa | 4 lb bag | $12.00 | $3.00 / lb | Verified - AislePrompt 2026 haul, also $9.99 in BeefSteakVeg
+Russet Potatoes | 10 lb bag | $8.00 | $0.80 / lb | Estimate - planning price
+Salsa, Mild | Large jar | $4.00 | $1.00 / cup | Estimate - planning price
+Dry Lentils | Bulk bag, 1 lb | $1.99 | $1.99 / lb | Verified - CalculatorProtein, 2026, 1 lb bag about $1.99
+Eggs | 24-count | $4.89 | $0.21 each | Verified - Tasting Table, Boston-area Costco, 2026, also $7.49 for 24 in PNW
+Frozen Cauliflower Florets | 4 lb bag | $11.11 | $2.78 / lb | Estimate - priced as Frozen Broccoli Florets, same pack
+Canned Pinto Beans | 8-pack | $8.49 | $1.06 / can | Estimate - priced as Canned Black Beans, same can size
+Frozen Salmon Fillets | 3 lb bag | $29.97 | $9.99 / lb | Verified - BeefSteakVeg, PNW Costco, 2026
+Frozen Shrimp, Raw | 2 lb bag | $14.99 | $7.49 / lb | Verified - BeefSteakVeg, PNW Costco, 2026
+Apples | Bulk bag, 5 lb | $7.50 | $1.50 / lb | Estimate - planning price
+Pork Loin, Boneless | Bulk pack, about 9 lb | $23.46 | $2.49 / lb | Verified - ThePricer, Costco boneless loin $2.48-$3.10/lb, 2026
+Rotisserie Chicken | 1 chicken, about 3 lb | $4.99 | $4.99 each | Verified - multiple 2026 sources, $4.99 each
+Bacon | 4 lb pack | $19.00 | $4.75 / lb | Verified - SugarFreeChic, Kirkland bacon 4 lb under $20, June 2026
+Canned Tuna | 8-pack | $14.99 | $1.87 / can | Verified - BeefSteakVeg, PNW Costco, 2026
+Indian Curry Sauce, Mild Jarred | 2-jar pack | $8.00 | $4.00 / jar | Estimate - planning price
+Frozen Mixed Vegetables | 5 lb bag | $10.20 | $2.04 / lb | Verified - MoneyLion, Kirkland Organic Mixed Vegetables 5 lb $10.20, 2026
+Milk, Whole | 1 gallon | $3.69 | $3.69 / gallon | Verified - Tasting Table, Kirkland whole milk $3.69/gallon, 2026
+Naan Bread | Pack, about 16 pieces | $8.00 | $0.50 each | Estimate - planning price
+Pork Tenderloin | 2-pack | $2.99 / lb | $2.99 / lb | Verified - EatLikeNoOne / WarehouseRunner, $2.99/lb, 2026
+Sliced Bread, Whole Wheat | 2-loaf pack | $5.79 | $2.90 / loaf | Verified - Tasting Table, Pepperidge Farm 2-loaf pack $5.79, 2026
+Alfredo Sauce, Jarred | 2-jar pack | $10.99 | $5.50 / jar | Verified - DiningAndCooking, Rao's Alfredo Sauce $10.99, 2026
+Cheese Tortellini, Refrigerated | 2-pack | $13.99 | $13.99 / pack | Verified - Durham Deal Drop, Costco Olivieri tortellini $13.99, Nov 2026
+Pork Loin Top Loin Chops, Boneless | Bulk pack | $2.99 / lb | $2.99 / lb | Verified - EatLikeNoOne, Top Loin Boneless Chops $2.99/lb, 2026
+
+Notes:
+- The most price-sensitive ingredients are the proteins: salmon, shrimp, ground beef, and chicken thighs. A $1/lb change in salmon or shrimp moves a meal by $1.50-$2.00.
+- Rice, pasta, beans, tomatoes, and frozen vegetables are the cheapest per meal, usually $1.00-$2.00 for a full 2-night meal, which is why they appear in so many meals.
+- Estimates were used at a conservative planning price so a meal total is more likely to come in under, not over, its cap.
+- If a pack price at your Costco is higher, the meal total rises by the difference in the amount used, not by the full pack price difference.

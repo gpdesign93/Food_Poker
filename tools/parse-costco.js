@@ -116,7 +116,120 @@ for (const raw of lines) {
 }
 flush();
 
-/* ---------- 3. emit ------------------------------------------------------- */
+/* ---------- 3. ratings (health, effort, indulgence, freezing) ------------- */
+const rate = fs.readFileSync(path.join(__dirname, '../data/costco-ratings.txt'), 'utf8');
+rate.split('\n').forEach((l) => {
+  const m = l.match(/^(\d+)\. Health: (\d+) \| Effort: (\d) \| Indulgence: (\d) \| Freezes: (\w+) \| (.+?) \| (.+)$/);
+  if (!m) return;
+  const meal = meals.find((x) => x.number === +m[1]);
+  if (!meal) return;
+  meal.health = +m[2];
+  meal.effort = +m[3];
+  meal.indulgence = +m[4];
+  meal.freezes = m[5].toLowerCase();        /* yes | partial | no */
+  meal.healthNote = m[6].trim();
+  meal.freezeNote = m[7].trim();
+});
+
+/* ---------- 4. pack prices ------------------------------------------------ */
+const priceDoc = fs.readFileSync(path.join(__dirname, '../data/costco-prices.txt'), 'utf8');
+priceDoc.split('\n').forEach((l) => {
+  const m = l.match(/^(.+?) \| (.+?) \| (.+?) \| (.+?) \| (.+)$/);
+  if (!m || m[1] === 'Format: Ingredient') return;
+  const p = packs.get(m[1].trim());
+  if (!p) return;
+  p.packLabel = m[2].trim();
+  p.unitPrice = m[4].trim();
+  p.priceSource = m[5].trim();
+  p.verified = /^Verified/.test(m[5]);
+
+  const whole = m[3].trim().match(/^\$([\d.]+)$/);          /* a pack price */
+  const perLb = m[3].trim().match(/^\$([\d.]+) \/ lb$/);     /* priced by weight */
+  if (whole) p.price = +whole[1];
+  else if (perLb) { p.pricePerLb = +perLb[1]; p.priceNote = 'sold by weight, no fixed pack price'; }
+  else p.priceNote = 'planning estimate, no pack price given';
+});
+
+/* ---------- 5. real portions and real costs ------------------------------
+
+   "supports N meals" is a rounded-down yield, not 1/portion: a 3 lb salmon
+   bag that "supports 1 meal, 1 lb left" is two thirds consumed, not all of
+   it. Deriving portion from amount over pack size fixes that, and the unit
+   prices cost each line the way the source's own totals were built.        */
+
+const AMOUNT = /^([\d.]+)\s*(.*)$/;
+const UNIT   = /^\$([\d.]+)\s*(?:\/\s*)?(.+)$/;
+
+function parseAmount(s) {
+  const m = (s || '').match(AMOUNT);
+  if (!m) return null;
+  let unit = m[2].replace(/\s+dry$/, '').replace(/s$/, '').trim().toLowerCase();
+  if (unit === '' || unit === 'whole' || unit === 'piece' || unit === 'slice') unit = 'each';
+  return { n: +m[1], unit };
+}
+
+function parseUnitPrice(s) {
+  const m = (s || '').match(UNIT);
+  if (!m) return null;
+  let unit = m[2].replace(/\s+dry$/, '').replace(/s$/, '').trim().toLowerCase();
+  return { price: +m[1], unit };
+}
+
+/* pack size in the amount's own unit, where the label states one */
+function packSizeIn(label, unit) {
+  if (!label) return null;
+  const lb  = label.match(/([\d.]+)\s*lb/);
+  const ct  = label.match(/([\d.]+)[- ](?:pack|count)/);
+  const oz  = label.match(/([\d.]+)\s*oz/);
+  if (unit === 'lb'   && lb) return +lb[1];
+  if (unit === 'each' && ct) return +ct[1];
+  if (unit === 'can'  && ct) return +ct[1];
+  if (unit === 'oz'   && oz) return +oz[1];
+  return null;
+}
+
+const CUPS = { oz: 8, gallon: 1 / 16 };      /* only exact, standard conversions */
+
+meals.forEach((meal) => {
+  let total = 0, exact = true;
+  meal.uses.forEach((u) => {
+    const pack = packs.get([...packs.keys()].find((k) => slug(k) === u.pack));
+    if (!pack) { exact = false; return; }
+
+    const amt = parseAmount(u.amount);
+    const up  = parseUnitPrice(pack.unitPrice);
+
+    /* a truer portion where both sides are stated in the same unit */
+    if (amt) {
+      const size = packSizeIn(pack.packLabel, amt.unit);
+      if (size) u.portion = +(amt.n / size).toFixed(4);
+      if (amt.unit === 'pack') u.portion = 1;      /* "1 pack" means a whole Costco pack */
+      /* Sold by weight with no stated pack size (tenderloin, chops): you buy
+         roughly what you need, so pack fractions are not meaningful. The
+         source's own note governs instead. */
+      if (!size && amt.unit === 'lb' && pack.pricePerLb) {
+        pack.soldByWeight = true;
+        if (/freeze 1 tenderloin/.test(u.leftover || '')) u.portion = 0.5;
+        else u.portion = null;
+      }
+      u.covers = u.portion ? Math.round(1 / u.portion) : 1;
+    }
+
+    /* cost the line the way the source did: unit price times amount */
+    let cost = null;
+    if (amt && up) {
+      if (amt.unit === up.unit) cost = amt.n * up.price;
+      else if (amt.unit === 'cup' && CUPS[up.unit]) cost = amt.n * CUPS[up.unit] * up.price;
+    }
+    if (cost == null && pack.price != null && u.portion) cost = u.portion * pack.price;
+    if (cost == null) exact = false;
+    if (cost != null) { u.cost = Math.round(cost * 100) / 100; total += cost; }
+  });
+  meal.computedPrice = Math.round(total * 100) / 100;
+  meal.priceExact = exact;
+});
+
+/* ---------- 6. emit ------------------------------------------------------- */
 for (const p of packs.values()) {
   if (p.sizeFromMeal) p.size = p.sizeFromMeal;
   delete p.sizeFromMeal;
