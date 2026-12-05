@@ -26,7 +26,40 @@
 <!-- ============================ DEAL ============================ -->
 <main id="view-deal" class="view is-active">
 
-  <section class="table" aria-label="Deal settings">
+  <div class="seg mode-seg" role="group" aria-label="Planning mode">
+    <button type="button" class="seg-btn is-on" data-mode="week">Week</button>
+    <button type="button" class="seg-btn" data-mode="costco">Costco haul</button>
+  </div>
+
+  <section class="table costco-only" id="costcoTable" hidden aria-label="Haul settings">
+    <div class="rule rule--pantry">
+      <div class="rule-head">
+        <label id="cRulesLabel">The haul</label>
+        <span class="rule-val" id="cRulesVal">10 of 14 nights</span>
+      </div>
+      <button type="button" class="pantry-open" id="cRulesOpen" aria-labelledby="cRulesLabel">
+        <span class="pantry-summary" id="cRulesSummary">5 cards &middot; middle price &middot; $90 trip</span>
+        <span class="pantry-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+    </div>
+    <div class="deal-bar">
+      <button id="cDealBtn" class="deal-btn">Deal the meals</button>
+      <p class="deal-hint" id="cDealHint">Five cards, two nights each</p>
+    </div>
+  </section>
+
+  <section class="trip" id="tripBar" hidden>
+    <div class="trip-top">
+      <span id="tripNights">10 of 14 nights</span>
+      <span class="trip-money">
+        <span id="tripCost">$0</span>
+        <span class="trip-split" id="tripSplit"></span>
+      </span>
+    </div>
+    <p class="trip-left" id="tripLeft"></p>
+  </section>
+
+  <section class="table week-only" aria-label="Deal settings">
     <div class="rules">
 
       <div class="rule rule--pantry">
@@ -113,7 +146,7 @@
 <!-- ============================ LIST ============================ -->
 <main id="view-list" class="view">
   <div class="list-head">
-    <h2>Shopping list</h2>
+    <h2 id="listTitle">Shopping list</h2>
     <p class="sub" id="listSub">Notable ingredients from this week's hand.</p>
   </div>
   <div id="shopList" class="shop-list"></div>
@@ -147,6 +180,69 @@
     <button type="button" class="pill-btn danger" id="pantryClear">Clear all</button>
     <div class="grow"></div>
     <button type="button" class="pill-btn primary" id="pantryDone">Done</button>
+  </div>
+</section>
+
+<!-- ========================= HAUL SHEET ========================= -->
+<section class="sheet tall" id="costcoSheet" hidden aria-modal="true" role="dialog" aria-label="Haul settings">
+  <div class="sheet-grip"></div>
+  <div class="sheet-top">
+    <h3 class="sheet-title">The haul</h3>
+    <p class="sheet-note">Five cards at two nights each covers ten of fourteen. The rest is weekends and whatever turns up.</p>
+  </div>
+  <div class="sheet-body">
+    <div class="rule">
+      <div class="rule-head"><label for="cCount">Cards</label><span class="rule-val" id="cCountVal">5</span></div>
+      <div class="stepper">
+        <button type="button" class="step" data-cstep="-1" aria-label="One fewer card">&minus;</button>
+        <output id="cCount" class="step-val">5</output>
+        <button type="button" class="step" data-cstep="1" aria-label="One more card">+</button>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><label for="cEffort">Effort</label><span class="rule-val" id="cEffortVal">Balanced</span></div>
+      <input type="range" id="cEffort" min="0" max="100" value="35" step="1">
+      <div class="ends"><span>Quick</span><span>Worth the work</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><label for="cIndulgence">Dial</label><span class="rule-val" id="cIndulgenceVal">Mostly good</span></div>
+      <input type="range" id="cIndulgence" min="0" max="100" value="45" step="1">
+      <div class="ends"><span>Healthy</span><span>Indulgent</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><label for="cPrice">Price point</label><span class="rule-val" id="cPriceVal">Middle</span></div>
+      <input type="range" id="cPrice" min="0" max="100" value="45" step="1">
+      <div class="ends"><span>Cheap</span><span>Splurge</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><label for="cEfficiency">Shopping</label><span class="rule-val" id="cEfficiencyVal">Balanced</span></div>
+      <input type="range" id="cEfficiency" min="0" max="100" value="50" step="1">
+      <div class="ends"><span>Variety</span><span>Share ingredients</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><label for="cTarget">Trip target</label><span class="rule-val" id="cTargetVal">$90</span></div>
+      <input type="range" id="cTarget" min="40" max="160" value="90" step="5">
+      <div class="ends"><span>$40</span><span>$160</span></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <div class="grow"></div>
+    <button type="button" class="pill-btn primary" id="cRulesDone">Done</button>
+  </div>
+</section>
+
+<!-- ========================= MEAL SHEET ========================= -->
+<section class="sheet tall" id="mealSheet" hidden aria-modal="true" role="dialog" aria-labelledby="mealSheetTitle">
+  <div class="sheet-grip"></div>
+  <div class="sheet-top">
+    <h3 class="sheet-title" id="mealSheetTitle">Meal</h3>
+    <div class="chips" id="mealChips"></div>
+  </div>
+  <div class="sheet-body" id="mealBody"></div>
+  <div class="sheet-foot">
+    <button type="button" class="pill-btn" id="mealSwap">Swap this card</button>
+    <div class="grow"></div>
+    <button type="button" class="pill-btn primary" id="mealDone">Done</button>
   </div>
 </section>
 
@@ -254,6 +350,8 @@
 <div id="toast" class="toast" hidden></div>
 
 <script src="data.js"></script>
+<script src="costco-data.js"></script>
+<script src="costco-engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

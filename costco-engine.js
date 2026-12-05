@@ -71,20 +71,47 @@ function packsNeeded(demandMap) {
   return out;
 }
 
-function priceOf(idx, id, count) {
-  var p = idx.packs[id];
-  return p && typeof p.price === 'number' ? p.price * count : 0;
+/* Not every pack has a pack price. Pork is sold by weight and cheese is
+   priced per cup, so for those "one whole pack" is the wrong unit and
+   p.price is absent. Charging zero would quietly flatter every total, so
+   they are charged at what the hand's own amounts cost, which the data
+   carries on each use. Four of the 47 packs are like this, and 37 of the
+   90 meals touch one, so it is not a rounding matter. */
+function looseCost(hand, idx, packId) {
+  var t = 0;
+  hand.forEach(function (ref) {
+    var meal = mealOf(idx, ref);
+    if (!meal) return;
+    (meal.uses || []).forEach(function (u) {
+      if (u.pack === packId && typeof u.cost === 'number') t += u.cost;
+    });
+  });
+  return t;
 }
 
-function sumPacks(idx, needed) {
+function priceOf(hand, idx, id, count) {
+  var p = idx.packs[id];
+  if (!p) return 0;
+  if (typeof p.price === 'number') return p.price * count;
+  return looseCost(hand, idx, id);
+}
+
+function sumPacks(hand, idx, needed) {
   return Object.keys(needed).reduce(function (t, id) {
-    return t + priceOf(idx, id, needed[id]);
+    return t + priceOf(hand, idx, id, needed[id]);
   }, 0);
+}
+
+/* True when a pack is charged by amount rather than by the pack, so the
+   UI can say so instead of implying a whole-pack buy. */
+function soldLoose(idx, id) {
+  var p = idx.packs[id];
+  return !!p && typeof p.price !== 'number';
 }
 
 /* What the Costco run costs, before any enhancement is ticked. */
 function costcoCost(hand, idx) {
-  return sumPacks(idx, packsNeeded(demand(hand, idx, null, false)));
+  return sumPacks(hand, idx, packsNeeded(demand(hand, idx, null, false)));
 }
 
 /* What the ticked enhancements add ON TOP of the run. A mixin pointing at a
@@ -93,7 +120,7 @@ function costcoCost(hand, idx) {
 function enhancementCost(hand, idx, ticked) {
   var base = packsNeeded(demand(hand, idx, ticked, false));
   var all  = packsNeeded(demand(hand, idx, ticked, true));
-  var extra = sumPacks(idx, all) - sumPacks(idx, base);
+  var extra = sumPacks(hand, idx, all) - sumPacks(hand, idx, base);
 
   hand.forEach(function (ref) {
     var meal = mealOf(idx, ref);
@@ -164,7 +191,8 @@ function groceryList(hand, idx, ticked) {
   var run = Object.keys(required).map(function (id) {
     var p = idx.packs[id] || { name: id };
     return { id: id, name: p.name, size: p.size, aisle: p.aisle || 'Other',
-             qty: required[id], price: round(priceOf(idx, id, required[id])),
+             qty: required[id], price: round(priceOf(hand, idx, id, required[id])),
+             loose: soldLoose(idx, id), unitPrice: p.unitPrice,
              forMeals: wantedBy[id] || [] };
   }).sort(byAisleThenName);
 
@@ -187,7 +215,8 @@ function groceryList(hand, idx, ticked) {
                             alreadyInCart: alreadyBought });
       } else {
         enhancements.push({ name: x.name, forMeal: meal.name, note: x.note,
-                            price: round(x.price || 0), alreadyInCart: false });
+                            store: x.store, price: round(x.price || 0),
+                            alreadyInCart: false });
       }
     });
   });
@@ -319,7 +348,8 @@ var api = { index: index, demand: demand, packsNeeded: packsNeeded,
             coverage: coverage, extra: extra, leftoverNotes: leftoverNotes,
             tripCost: tripCost, marginalCost: marginalCost,
             overlapShare: overlapShare, nightsCovered: nightsCovered,
-            groceryList: groceryList, portionOf: portionOf };
+            groceryList: groceryList, portionOf: portionOf,
+            soldLoose: soldLoose };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else root.CostcoEngine = api;

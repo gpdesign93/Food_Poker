@@ -8,6 +8,7 @@ var KEY = 'foodpoker.v1';
    and a stale list would quietly skew every deal. sessionStorage survives a
    reload but clears when the tab (or the installed app) closes. */
 var PANTRY_KEY = 'foodpoker.pantry';
+var HAVE_KEY   = 'foodpoker.costco.have';
 
 var EFFORT_LABEL     = ['', '15 minutes', 'Easy', 'Some work', 'A project', 'An event'];
 var INDULGENCE_LABEL = ['', 'Virtuous', 'Balanced', 'Middle', 'Rich', 'Full send'];
@@ -82,10 +83,31 @@ var state;
 
 var DEFAULT_SETTINGS = {
   count: 5, adventure: 35, indulgence: 45,
-  dateNight: false, deckView: 'list'
+  dateNight: false, deckView: 'list',
+  /* Costco haul: five cards at two nights each covers ten of
+     fourteen, and the target is a cold-start register figure — it falls
+     a long way once the staples are ticked as already in the kitchen. */
+  mode: 'week', price: 45, efficiency: 50, tripTarget: 160
 };
 
 var pantry = {};
+
+/* What the Costco list already has in the kitchen. Session-scoped on
+   purpose: the staples are the same every trip, so a saved set would go
+   stale and quietly drop things from the list. You re-tick instead. */
+var cHave = {};
+
+function loadHave() {
+  try {
+    var raw = sessionStorage.getItem(HAVE_KEY);
+    var p = raw ? JSON.parse(raw) : null;
+    return p && typeof p === 'object' ? p : {};
+  } catch (e) { return {}; }
+}
+
+function saveHave() {
+  try { sessionStorage.setItem(HAVE_KEY, JSON.stringify(cHave)); } catch (e) { /* private mode */ }
+}
 
 function loadPantry() {
   try {
@@ -122,7 +144,8 @@ function freshState() {
     settings: Object.assign({}, DEFAULT_SETTINGS),
     hand: [],
     checked: {},
-    history: []
+    history: [],
+    cHand: [], cTicked: {}, cRatings: {}
   };
 }
 
@@ -131,6 +154,10 @@ function normalize(s) {
   s.hand    = Array.isArray(s.hand) ? s.hand : [];
   s.checked = s.checked && typeof s.checked === 'object' ? s.checked : {};
   s.history = Array.isArray(s.history) ? s.history : [];
+  s.cHand    = Array.isArray(s.cHand) ? s.cHand : [];
+  s.cTicked  = s.cTicked  && typeof s.cTicked  === 'object' ? s.cTicked  : {};
+  delete s.cHave;      /* on-hand ticks are per session, never carried over */
+  s.cRatings = s.cRatings && typeof s.cRatings === 'object' ? s.cRatings : {};
   delete s.pantry;   /* pre-session-scope backups carried one; it is not saved now */
 
   /* Write-ins used to live only in the hand. They are kept meals now, so
@@ -170,7 +197,8 @@ function save() {
 
 function mealById(id) {
   for (var i = 0; i < state.meals.length; i++) if (state.meals[i].id === id) return state.meals[i];
-  return null;
+  var ci = costcoIndex();
+  return (ci && ci.meals[id]) || null;
 }
 
 /* A meal you write in is kept, so it is an ordinary deck meal from the
@@ -193,7 +221,7 @@ function mealByName(meals, name) {
 
 /* Hand slots can outlive the meals they point at (deleted from the deck). */
 function liveHand() {
-  return state.hand.filter(function (slot) { return !!mealById(slot.mealId); });
+  return theHand().filter(function (slot) { return !!mealById(slot.mealId); });
 }
 
 /* ================================================================
@@ -223,7 +251,7 @@ function pantryCount() { return Object.keys(pantry).length; }
 /* How much of a meal you can already cover. */
 function haveCount(meal) {
   var n = 0;
-  meal.notable.forEach(function (raw) { if (pantry[key(raw)]) n++; });
+  (meal.notable || []).forEach(function (raw) { if (pantry[key(raw)]) n++; });
   return n;
 }
 
@@ -313,6 +341,8 @@ function drawDateNight(used, opts) {
 }
 
 function deal() {
+  if (isCostco()) return dealCostco();
+
   var s = state.settings;
   var opts = dealOpts();
 
@@ -354,10 +384,21 @@ function deal() {
 /* Redraws one slot and swaps only that card's DOM node, so the rest of the
    hand neither re-renders nor re-animates. */
 function rerollSlot(slot, slotEl) {
-  var opts = dealOpts();
-  var used = new Set(state.hand.map(function (x) { return x.mealId; }));
-  var pick = slot.isDate ? drawDateNight(used, opts)
-                         : pickWeighted(state.meals, used, opts, weightFor);
+  var used = new Set(theHand().map(function (x) { return x.mealId; }));
+  var pick;
+
+  if (isCostco()) {
+    var idx = costcoIndex();
+    var o = costcoOpts(idx);
+    /* Weighed against the rest of the hand, so a swap can ride along on
+       packs the other cards already buy. */
+    o.soFar = handMeals(slot);
+    pick = pickWeighted(costcoMeals(), used, o, costcoWeight);
+  } else {
+    var opts = dealOpts();
+    pick = slot.isDate ? drawDateNight(used, opts)
+                       : pickWeighted(state.meals, used, opts, weightFor);
+  }
   if (!pick) { toast('Nothing left to swap in'); return; }
 
   slot.mealId = pick.id;
@@ -370,6 +411,7 @@ function rerollSlot(slot, slotEl) {
   remember([slot]);
   save();
   renderList();
+  renderTrip();
 }
 
 /* Recently dealt meals get down-weighted so weeks don't rhyme. */
@@ -447,6 +489,7 @@ function dialLabel(v) {
    ================================================================ */
 
 function cardEl(meal, isDate) {
+  if (meal.costco) return costcoCardEl(meal);
   var have = haveCount(meal);
   var el = document.createElement('div');
   el.className = 'card';
@@ -545,12 +588,13 @@ function buildSlot(slot) {
   $('[data-act=remove]', tools).addEventListener('click', function () {
     slotEl.classList.add('anim-drop');
     setTimeout(function () {
-      var idx = state.hand.indexOf(slot);
-      if (idx > -1) state.hand.splice(idx, 1);
+      var i = theHand().indexOf(slot);
+      if (i > -1) theHand().splice(i, 1);
       slotEl.remove();
       save();
-      $('#handEmpty').hidden = state.hand.length > 0;
+      $('#handEmpty').hidden = theHand().length > 0;
       renderList();
+      renderTrip();
     }, 190);
   });
 
@@ -560,7 +604,7 @@ function buildSlot(slot) {
 function renderHand(animate) {
   var wrap = $('#hand');
   var hand = liveHand();
-  if (hand.length !== state.hand.length) { state.hand = hand; save(); }
+  if (hand.length !== theHand().length) { setHand(hand); save(); }
 
   /* Keep any flipped cards flipped when we re-render for a non-deal reason. */
   var wasFlipped = $$('#hand .card').map(function (c) { return c.classList.contains('flipped'); });
@@ -579,7 +623,9 @@ function renderHand(animate) {
     wrap.appendChild(slotEl);
   });
 
-  wrap.appendChild(writeInPlaceholder());
+  /* Write-ins are a week-mode idea: the Costco deck is the dataset, and a
+     meal off it would have no packs, so no cost and no leftovers. */
+  if (!isCostco()) wrap.appendChild(writeInPlaceholder());
 }
 
 /* An always-present slot at the end of the hand, for a meal you already
@@ -792,6 +838,7 @@ function buildList() {
 }
 
 function renderList() {
+  if (isCostco()) return renderCostcoList();
   var items = buildList();
   var wrap = $('#shopList');
   wrap.innerHTML = '';
@@ -835,10 +882,166 @@ function renderList() {
 }
 
 function copyList() {
+  if (isCostco()) return copyCostcoList();
   var items = buildList().filter(function (it) { return !state.checked[it.key]; });
   if (!items.length) { toast('Nothing left to buy'); return; }
   var text = 'Shopping list\n' + items.map(function (it) { return '- ' + it.label; }).join('\n');
   copyText(text, items.length + ' items copied');
+}
+
+/* ------------------------------------------------------------ the shopping
+
+   Two sections, in the order you shop them: the Costco run, then the
+   grocery-store extras you opted into on the cards. Ticking something as
+   already in the kitchen takes it off the total but leaves the line
+   visible, struck through, so you can see you decided it rather than
+   wonder where it went. Ticks last the session and no longer — the
+   staples are the same every trip, and a saved set would go stale. */
+
+function costcoZone(pack) {
+  var id = pack.id || '';
+  if (/^frozen-/.test(id)) return '1 Frozen';
+  if (/chicken|beef|turkey|pork|bacon|sausage|salmon|shrimp|rotisserie/.test(id)) return '0 Meat & seafood';
+  if (/cheese|yogurt|milk|eggs|tortellini/.test(id)) return '2 Refrigerated';
+  if (/potato|carrot|pepper|cucumber|apple|sweet-potato/.test(id)) return '3 Produce';
+  return '4 Pantry';
+}
+
+function costcoListData() {
+  var idx = costcoIndex();
+  var meals = handMeals();
+  if (!idx || !meals.length) return null;
+  var ids = meals.map(function (m) { return m.id; });
+
+  var gl = CostcoEngine.groceryList(ids, idx, state.cTicked);
+  gl.costco.forEach(function (row) {
+    var p = idx.packs[row.id] || { id: row.id };
+    row.zone = costcoZone(p);
+    row.have = !!cHave[row.id];
+  });
+  gl.costco.sort(function (x, y) {
+    return x.zone.localeCompare(y.zone) || x.name.localeCompare(y.name);
+  });
+  gl.enhancements.forEach(function (row, i) {
+    row.key = 'x' + i + ':' + String(row.name).toLowerCase();
+    row.have = !!cHave[row.key];
+  });
+  return gl;
+}
+
+function renderCostcoList() {
+  var wrap = $('#shopList');
+  var badge = $('#listBadge');
+  var gl = costcoListData();
+  wrap.innerHTML = '';
+
+  if (!gl) {
+    badge.hidden = true;
+    $('#listActions').hidden = true;
+    $('#listSub').textContent = 'Deal a haul and the list fills itself.';
+    wrap.innerHTML = '<p class="empty">Deal a haul and the list fills itself.</p>';
+    return;
+  }
+
+  var rows = gl.costco.concat(gl.enhancements);
+  var open = rows.filter(function (r) { return !r.have; }).length;
+  badge.hidden = open === 0;
+  badge.textContent = open;
+  $('#listActions').hidden = false;
+
+  var toBuy = 0, already = 0;
+  rows.forEach(function (r) {
+    if (r.have) already += r.price || 0; else toBuy += r.price || 0;
+  });
+  $('#listSub').textContent = open + ' of ' + rows.length + ' still to grab · $' +
+    Math.round(toBuy) + ' to pay' +
+    (already ? ' · $' + Math.round(already) + ' already in your kitchen' : '');
+
+  function section(title, sub) {
+    var h = document.createElement('div');
+    h.className = 'shop-head';
+    h.innerHTML = '<span>' + esc(title) + '</span>' +
+                  (sub ? '<span class="shop-head-sub">' + esc(sub) + '</span>' : '');
+    wrap.appendChild(h);
+  }
+
+  function row(r, storeNote) {
+    var label = document.createElement('label');
+    label.className = 'shop-item' + (r.have ? ' is-have' : '');
+    var qty = r.qty > 1 ? r.qty + ' &times; ' : '';
+    var price = r.price ? '$' + r.price.toFixed(2) : (r.alreadyInCart ? 'already in the cart' : '');
+    label.innerHTML =
+      '<input type="checkbox"' + (r.have ? ' checked' : '') +
+        ' aria-label="Already have ' + esc(r.name) + '">' +
+      '<span class="box">&#10003;</span>' +
+      '<span class="shop-body">' +
+        '<span class="shop-name">' + qty + esc(r.name) +
+          (r.size ? ' <span class="shop-size">' + esc(r.size) + '</span>' : '') + '</span>' +
+        '<span class="shop-for">' + esc(storeNote ||
+          (r.forMeals || []).join(' · ')) + '</span>' +
+        (r.loose ? '<span class="shop-note">priced by the ' +
+          (String(r.unitPrice || '').indexOf('cup') > -1 ? 'cup' : 'pound') +
+          ', not the pack</span>' : '') +
+      '</span>' +
+      '<span class="shop-price">' + price + '</span>';
+    $('input', label).addEventListener('change', function (e) {
+      var k = r.id || r.key;
+      if (e.target.checked) cHave[k] = true; else delete cHave[k];
+      saveHave();
+      renderCostcoList();
+      renderTrip();
+    });
+    wrap.appendChild(label);
+  }
+
+  var zone = '';
+  gl.costco.forEach(function (r) {
+    if (r.zone !== zone) { zone = r.zone; section(zone.slice(2)); }
+    row(r);
+  });
+
+  if (gl.enhancements.length) {
+    section('Worth a detour', 'the extras you ticked on the cards');
+    gl.enhancements.forEach(function (r) {
+      row(r, (r.store ? r.store + ' · ' : '') + 'for ' + r.forMeal);
+    });
+  }
+
+  if (gl.staples && gl.staples.length) {
+    section('Also needs');
+    gl.staples.forEach(function (s) {
+      row({ name: s.name, key: 's:' + s.name.toLowerCase(),
+            have: !!cHave['s:' + s.name.toLowerCase()],
+            forMeals: s.forMeals, price: 0 });
+    });
+  }
+}
+
+function copyCostcoList() {
+  var gl = costcoListData();
+  if (!gl) { toast('Deal the meals first'); return; }
+  var lines = [], total = 0;
+
+  var run = gl.costco.filter(function (r) { return !cHave[r.id]; });
+  if (run.length) {
+    lines.push('COSTCO');
+    run.forEach(function (r) {
+      total += r.price || 0;
+      lines.push('- ' + (r.qty > 1 ? r.qty + ' x ' : '') + r.name +
+                 (r.size ? ' (' + r.size + ')' : ''));
+    });
+  }
+  var ex = gl.enhancements.filter(function (r) { return !cHave[r.key]; });
+  if (ex.length) {
+    lines.push('', 'WORTH A DETOUR');
+    ex.forEach(function (r) {
+      total += r.price || 0;
+      lines.push('- ' + r.name + (r.store ? ' (' + r.store + ')' : ''));
+    });
+  }
+  if (!lines.length) { toast('Nothing left to buy'); return; }
+  lines.push('', '~$' + Math.round(total));
+  copyText(lines.join('\n'), (run.length + ex.length) + ' items copied');
 }
 
 function copyText(text, okMsg) {
@@ -915,14 +1118,16 @@ function openSheet(el) {
 }
 
 function closeSheets() {
-  var wasPantry = !$('#pantrySheet').hidden;
+  var wasPantry    = !$('#pantrySheet').hidden;
+  var wasHaul = !$('#costcoSheet').hidden;
   $('#scrim').hidden = true;
-  $('#editSheet').hidden = true;
-  $('#menuSheet').hidden = true;
-  $('#pantrySheet').hidden = true;
-  $('#writeInSheet').hidden = true;
+  /* Every sheet, rather than a hand-kept list of them: the haul
+     sheet was missed here when it was added, and stayed open over the
+     page. Closing them all means the next new sheet cannot repeat it. */
+  $$('.sheet').forEach(function (el) { el.hidden = true; });
   document.body.style.overflow = '';
   if (wasPantry) applyPantry();
+  if (wasHaul) { cRulesText(); cHint(); }
 }
 
 function paintStars() {
@@ -1070,6 +1275,18 @@ function resetDeck() {
 
 function syncControls() {
   var s = state.settings;
+  $('#cCount').textContent = s.count;
+  $('#cCountVal').textContent = s.count;
+  $('#cEffort').value = s.adventure;
+  $('#cIndulgence').value = s.indulgence;
+  $('#cPrice').value = s.price;
+  $('#cEfficiency').value = s.efficiency;
+  $('#cTarget').value = s.tripTarget;
+  $('#cEffortVal').textContent = vibeLabel(s.adventure);
+  $('#cIndulgenceVal').textContent = dialLabel(s.indulgence);
+  $('#cPriceVal').textContent = priceLabel(s.price);
+  $('#cEfficiencyVal').textContent = shopLabel(s.efficiency);
+  $('#cTargetVal').textContent = '$' + s.tripTarget;
   $('#countInput').textContent = s.count;
   $('#adventure').value = s.adventure;
   $('#indulgence').value = s.indulgence;
@@ -1079,11 +1296,39 @@ function syncControls() {
 }
 
 function renderAll() {
+  applyMode();
   renderPantryTile();
   renderHand(false);
   renderBank();
   renderList();
+  renderTrip();
   hint(summaryText());
+  cHint();
+  cRulesText();
+}
+
+/* The two modes share one deal surface: the controls swap, the hand and
+   the list below them re-render against whichever deck is in play. */
+function applyMode() {
+  var on = isCostco();
+  $('#costcoTable').hidden = !on;
+  $$('.week-only').forEach(function (el) { el.hidden = on; });
+  $$('[data-mode]').forEach(function (b) {
+    b.classList.toggle('is-on', (b.getAttribute('data-mode') === 'costco') === on);
+  });
+  document.body.classList.toggle('is-costco', on);
+  $('#listTitle').textContent = on ? 'The run' : 'Shopping list';
+}
+
+function setMode(mode) {
+  if (state.settings.mode === mode) return;
+  state.settings.mode = mode;
+  save();
+  applyMode();
+  renderHand(false);
+  renderList();
+  renderTrip();
+  if (mode === 'costco') cRulesText(); else hint(summaryText());
 }
 
 function showView(name) {
@@ -1095,6 +1340,7 @@ function showView(name) {
 function init() {
   state = load();
   pantry = loadPantry();
+  cHave = loadHave();
   /* Persist straight away: a first run gets stable meal ids, and any
      migration done in load() is written down rather than redone next time. */
   save();
@@ -1105,7 +1351,7 @@ function init() {
     tab.addEventListener('click', function () { showView(tab.getAttribute('data-view')); });
   });
 
-  $$('.step').forEach(function (btn) {
+  $$('.step[data-step]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = state.settings.count + (+btn.getAttribute('data-step'));
       state.settings.count = Math.max(1, Math.min(10, next));
@@ -1151,11 +1397,61 @@ function init() {
   });
 
   $('#dealBtn').addEventListener('click', deal);
+  $('#cDealBtn').addEventListener('click', deal);
+
+  $$('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+
+  $('#cRulesOpen').addEventListener('click', function () { openSheet($('#costcoSheet')); });
+
+  $('#mealDone').addEventListener('click', closeSheets);
+  $('#mealSwap').addEventListener('click', function () {
+    if (!sheetMeal || !sheetMeal.card) return;
+    var slotEl = sheetMeal.card.closest('.slot');
+    var all = $$('#hand .slot');
+    var slot = theHand()[all.indexOf(slotEl)];
+    closeSheets();
+    if (slot && slotEl) rerollSlot(slot, slotEl);
+  });
+  $('#cRulesDone').addEventListener('click', closeSheets);
+
+  $$('.step[data-cstep]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = state.settings.count + (+btn.getAttribute('data-cstep'));
+      state.settings.count = Math.max(1, Math.min(7, next));
+      $('#cCount').textContent = state.settings.count;
+      $('#cCountVal').textContent = state.settings.count;
+      save();
+      cRulesText();
+      cHint();
+    });
+  });
+
+  [['#cEffort', 'adventure', vibeLabel, '#cEffortVal'],
+   ['#cIndulgence', 'indulgence', dialLabel, '#cIndulgenceVal'],
+   ['#cPrice', 'price', priceLabel, '#cPriceVal'],
+   ['#cEfficiency', 'efficiency', shopLabel, '#cEfficiencyVal']].forEach(function (d) {
+    $(d[0]).addEventListener('input', function (e) {
+      state.settings[d[1]] = +e.target.value;
+      $(d[3]).textContent = d[2](+e.target.value);
+      save();
+      cRulesText();
+    });
+  });
+
+  $('#cTarget').addEventListener('input', function (e) {
+    state.settings.tripTarget = +e.target.value;
+    $('#cTargetVal').textContent = '$' + state.settings.tripTarget;
+    save();
+    cRulesText();
+    renderTrip();
+  });
 
   $('#bankSearch').addEventListener('input', renderBank);
   $('#addBtn').addEventListener('click', function () { openEditor(null); });
 
-  $$('.seg-btn').forEach(function (b) {
+  $$('[data-deck]').forEach(function (b) {
     b.addEventListener('click', function () {
       state.settings.deckView = b.getAttribute('data-deck');
       save();
@@ -1200,14 +1496,507 @@ function init() {
 
   $('#copyListBtn').addEventListener('click', copyList);
   $('#uncheckBtn').addEventListener('click', function () {
-    state.checked = {};
-    save();
+    if (isCostco()) { cHave = {}; saveHave(); renderTrip(); }
+    else { state.checked = {}; save(); }
     renderList();
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeSheets();
   });
+}
+
+
+/* ================================================================
+   Costco haul mode
+
+   Two decks, two hands: switching modes never costs you the other one.
+   Everything here is arithmetic over the 90-meal dataset — the engine
+   does the whole-pack sums, this file decides what to show.
+
+   The number that matters is really two numbers. A 25 lb bag of rice
+   costs $24.99 at the register whether the haul eats 3 cups or
+   twenty, so the register total and the cost of the food you actually
+   eat differ by a lot on a cold start ($185 against $68 on a typical
+   five-card hand). Showing only the first looks absurd; showing only
+   the second gets you a shock at the till. So the bar shows both, and
+   names the gap for what it is: stock that keeps.
+   ================================================================ */
+
+var costcoIdx = null;
+
+function costcoIndex() {
+  if (!costcoIdx && typeof COSTCO_DATA !== 'undefined' &&
+      typeof CostcoEngine !== 'undefined') {
+    costcoIdx = CostcoEngine.index(COSTCO_DATA);
+  }
+  return costcoIdx;
+}
+
+function isCostco() { return state.settings.mode === 'costco'; }
+
+function costcoMeals() {
+  var i = costcoIndex();
+  return i ? (i.data.meals || []) : [];
+}
+
+/* The hand in play, whichever mode we are in. */
+function theHand() { return isCostco() ? state.cHand : state.hand; }
+function setHand(arr) { if (isCostco()) state.cHand = arr; else state.hand = arr; }
+
+/* Costco cards carry health from the source; stars are yours and start
+   empty, accruing as you cook them. */
+function ratingOf(meal) {
+  return meal.costco ? (state.cRatings[meal.id] || 0) : meal.rating;
+}
+
+function rateCostco(meal, n) {
+  if (!meal.costco) return;
+  if (state.cRatings[meal.id] === n) delete state.cRatings[meal.id];
+  else state.cRatings[meal.id] = n;
+  save();
+}
+
+function handMeals(except) {
+  return theHand().filter(function (x) { return x !== except; })
+    .map(function (x) { return mealById(x.mealId); })
+    .filter(function (m) { return !!m && m.costco; });
+}
+
+/* The first pack a meal leans on for protein. The dataset names the
+   protein ingredients in order, so the first use that matches one of them
+   is the main. */
+var PROTEIN_RE = /chicken|beef|turkey|pork|bacon|sausage|salmon|shrimp|tuna|egg|lentil|chickpea|bean|tofu|edamame/;
+
+function mainProtein(meal) {
+  var uses = meal.uses || [];
+  for (var i = 0; i < uses.length; i++) {
+    if (PROTEIN_RE.test(uses[i].pack)) return uses[i].pack;
+  }
+  return null;
+}
+
+function costcoOpts(idx) {
+  var s = state.settings;
+  return {
+    adventure: s.adventure, indulgence: s.indulgence, price: s.price,
+    efficiency: s.efficiency, tripTarget: s.tripTarget,
+    history: state.history, idx: idx, soFar: []
+  };
+}
+
+/* The odds, card by card.
+
+   Effort and the healthy/indulgent dial work exactly as they do in week
+   mode. Three more terms are Costco's own:
+
+   Price point   sweeps a target per-meal cost across the dataset's range
+                 and prefers cards near it. It never caps anything out, so
+                 a splurge can still turn up at the cheap end.
+   Shopping      scales how much the hand already buys for this card. At
+                 the variety end the term is off; at the other end a card
+                 that rides along on packs already in the cart is up to
+                 six times likelier.
+   Trip target   softens cards whose marginal cost overruns what is left of
+                 the target. Soft, because a target is a target.
+
+   The cuisine guard exists because chasing overlap alone deals three beef
+   dinners in a row — two of a cuisine is a coincidence, three is a rut. */
+function costcoWeight(meal, o) {
+  var targetEffort = 1 + (o.adventure / 100) * 4;
+  var d = meal.effort - targetEffort;
+  var w = Math.exp(-(d * d) / (2 * 1.35 * 1.35));
+
+  var ceiling = 1 + (o.indulgence / 100) * 4;
+  var over = meal.indulgence - (ceiling + 0.6);
+  if (over > 0) w *= Math.exp(-(over * over) * 2.2);
+
+  var targetPrice = 8 + (o.price / 100) * 20;
+  var dp = (meal.price - targetPrice) / 6.5;
+  w *= Math.exp(-(dp * dp) / 2);
+
+  if (o.soFar.length) {
+    var share = CostcoEngine.overlapShare(meal, o.soFar, o.idx);
+    w *= 1 + share * (o.efficiency / 100) * 5;
+
+    /* Two of a thing is a coincidence, three is a rut. Cuisine catches
+       the obvious case; the main protein catches the one the efficiency
+       dial actively causes, because sharing one 6 lb bag of thighs is
+       exactly what it is rewarding. Allowing two keeps that payoff and
+       still stops beef five nights running. */
+    var sameCuisine = 0, sameProtein = 0;
+    var mine = mainProtein(meal);
+    o.soFar.forEach(function (m) {
+      if (m.cuisine === meal.cuisine) sameCuisine++;
+      if (mine && mainProtein(m) === mine) sameProtein++;
+    });
+    if (sameCuisine >= 2) w *= 0.3;
+    if (sameProtein >= 2) w *= 0.22;
+
+    var spent = CostcoEngine.tripCost(o.soFar, o.idx, state.cTicked).total;
+    var room  = o.tripTarget - spent;
+    if (room <= 0) {
+      w *= 0.12;
+    } else {
+      var adds = CostcoEngine.marginalCost(o.soFar.concat([meal]), meal,
+                                           o.idx, state.cTicked);
+      if (adds > room) w *= Math.max(0.08, room / adds);
+    }
+  }
+
+  var seen = o.history.indexOf(meal.id);
+  if (seen > -1) w *= Math.min(1, 0.25 + 0.15 * seen);
+
+  return Math.max(w, 1e-4);
+}
+
+/* Dealt one at a time, because every card after the first is weighed
+   against what the hand already buys. */
+function dealCostco() {
+  var s = state.settings;
+  var idx = costcoIndex();
+  if (!idx) { toast('Costco data did not load'); return; }
+
+  var kept = theHand().filter(function (slot) { return slot.locked; });
+  var used = new Set(kept.map(function (slot) { return slot.mealId; }));
+  var out = kept.slice();
+  var o = costcoOpts(idx);
+
+  var guard = 0;
+  while (out.length < s.count && guard++ < 200) {
+    o.soFar = out.map(function (x) { return mealById(x.mealId); })
+                 .filter(function (m) { return !!m && m.costco; });
+    var pick = pickWeighted(costcoMeals(), used, o, costcoWeight);
+    if (!pick) break;
+    used.add(pick.id);
+    out.push({ mealId: pick.id, locked: false, isDate: false });
+  }
+
+  state.cHand = out;
+  remember(out);
+  save();
+  renderHand(true);
+  renderList();
+  renderTrip();
+  cHint(out.length < s.count ? 'Dealt ' + out.length +
+        ' — the deck ran out under these settings.' : '');
+}
+
+/* ---------------------------------------------------------------- the card
+
+   The front stays a card: a big name and little else. The back is where
+   the dataset earns its keep — what you are buying, how far each pack
+   goes, what the haul leaves behind, and the grocery-store extras
+   you can opt into. Stars start empty and are yours to award. */
+
+/* Shareability is a property of the ingredient at this meal's portion, so
+   it reads the same whether or not the haul exploits it — you can
+   freeze or pantry the rest for an unplanned meal later. Past about eight
+   meals' worth it stops being a number worth reading and starts being a
+   fact about the pack, so it is said that way instead. */
+/* A dish name trimmed to something that fits a one-line bar. Splitting on
+   "&" turned "Chickpea & Cauliflower Pasta" into "Chickpea", so only the
+   " with " clause goes, and the rest is cut on a word boundary. */
+function shortName(meal) {
+  var n = String(meal.name).split(' with ')[0];
+  if (n.length <= 30) return n;
+  var cut = n.slice(0, 30);
+  var sp = cut.lastIndexOf(' ');
+  return (sp > 12 ? cut.slice(0, sp) : cut) + '\u2026';
+}
+
+function shareNote(covers) {
+  if (covers > 8) return '<span class="use-share">a staple &mdash; one pack lasts months</span>';
+  if (covers >= 2) return '<span class="use-share">pack covers ' + covers +
+                          ' meals this size</span>';
+  return '';
+}
+
+function costcoCardEl(meal) {
+  var el = document.createElement('div');
+  el.className = 'card card-costco';
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', meal.name + ', open details');
+
+  var rating = ratingOf(meal);
+  var nights = meal.nights != null ? meal.nights : 2;
+
+  el.innerHTML =
+    '<div class="face front">' +
+      '<div class="front-pad">' +
+        '<div class="card-top">' +
+          '<span class="badge">' + (meal.prepMinutes ? meal.prepMinutes + ' min'
+                                                     : esc(meal.complexity || '')) + '</span>' +
+          '<span class="health-dot" style="background:' + healthColor(meal.health) + '" ' +
+            'title="Health score">' + meal.health + '</span>' +
+        '</div>' +
+        '<div class="' + nameClass(meal.name) + '">' + esc(meal.name) + '</div>' +
+        '<div class="card-costs">' +
+          '<span class="cost-nights">' + nights + ' nights</span>' +
+          '<span class="cost-price">$' + Math.round(meal.price) + '</span>' +
+        '</div>' +
+        '<div class="card-foot">' +
+          '<span class="stars' + (rating ? '' : ' unrated') + '">' + starRow(rating) + '</span>' +
+          '<span class="flip-hint">details &#8963;</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  function open() { openMealSheet(meal, el); }
+  el.addEventListener('click', open);
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+
+  return el;
+}
+
+/* ------------------------------------------------------- the detail sheet
+
+   There is more worth saying about one Costco meal than fits on the back
+   of a 5:7 card, and the extras have to be tickable, so the surface is a
+   real sheet rather than a flip. The card stays a card. */
+
+var sheetMeal = null;
+
+function openMealSheet(meal, cardEl) {
+  sheetMeal = { meal: meal, card: cardEl || null };
+  var idx = costcoIndex();
+  var nights = meal.nights != null ? meal.nights : 2;
+
+  $('#mealSheetTitle').textContent = meal.name;
+  $('#mealChips').innerHTML =
+    (meal.cuisine ? '<span class="chip">' + esc(meal.cuisine) + '</span>' : '') +
+    '<span class="chip">' + nights + ' nights</span>' +
+    (meal.prepMinutes ? '<span class="chip">' + meal.prepMinutes + ' min</span>' : '') +
+    '<span class="chip">$' + meal.price.toFixed(2) + '</span>' +
+    (meal.freezes === 'yes' ? '<span class="chip good">Freezes well</span>' :
+     meal.freezes === 'partial' ? '<span class="chip">Freezes in part</span>' : '');
+
+  var uses = (meal.uses || []).map(function (u) {
+    var p = (idx && idx.packs[u.pack]) || { name: u.pack };
+    var covers = idx ? CostcoEngine.coverage(meal, u.pack, idx) : 1;
+    return '<li>' +
+      '<span class="use-name">' + esc(p.name) + '</span>' +
+      '<span class="use-amt">' + esc(u.amount || '') + '</span>' +
+      shareNote(covers) +
+    '</li>';
+  }).join('');
+
+  var notes = (meal.uses || []).filter(function (u) { return u.leftover; });
+  var rating = ratingOf(meal);
+
+  var mixins = (meal.mixins || []).map(function (x, i) {
+    var on = !!state.cTicked[meal.id + '#' + i];
+    return '<label class="mixin' + (on ? ' on' : '') + '" data-mix="' + i + '">' +
+      '<input type="checkbox"' + (on ? ' checked' : '') + '>' +
+      '<span class="box" aria-hidden="true">&#10003;</span>' +
+      '<span class="mixin-body">' +
+        '<span class="mixin-name">' + esc(x.name) + '</span>' +
+        '<span class="mixin-meta">' + esc(x.store || '') +
+          (x.note ? ' &middot; ' + esc(x.note) : '') + '</span>' +
+      '</span>' +
+    '</label>';
+  }).join('');
+
+  $('#mealBody').innerHTML =
+    '<div class="metric">' +
+      '<div class="metric-row"><span>Health</span><span>' + meal.health + '/100</span></div>' +
+      '<div class="bar"><i style="width:' + meal.health + '%;background:' +
+        healthColor(meal.health) + '"></i></div>' +
+      (meal.healthNote ? '<p class="metric-note">' + esc(meal.healthNote) + '</p>' : '') +
+    '</div>' +
+    '<div class="need-title">From Costco</div>' +
+    '<ul class="uses">' + uses + '</ul>' +
+    (notes.length
+      ? '<div class="need-title">Leaves behind</div>' +
+        '<ul class="leftovers">' + notes.map(function (u) {
+            var p = (idx && idx.packs[u.pack]) || { name: u.pack };
+            return '<li>' + esc(p.name) + ' &mdash; ' + esc(u.leftover) + '</li>';
+          }).join('') + '</ul>'
+      : '') +
+    (meal.freezeNote ? '<p class="freeze-note">' + esc(meal.freezeNote) + '</p>' : '') +
+    (mixins
+      ? '<div class="need-title">Worth a detour' +
+          '<span class="need-sub">optional, from a regular store &mdash; ticked ones join the run</span></div>' +
+        '<div class="mixins">' + mixins + '</div>'
+      : '') +
+    '<div class="rate-row">' +
+      '<span class="rate-label">' + (rating ? 'Your rating' : 'Rate it once you cook it') + '</span>' +
+      '<span class="rate-stars" role="group" aria-label="Rate this meal">' +
+        [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" data-star="' + n + '"' +
+            (n <= rating ? ' class="on"' : '') +
+            ' aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">&#9733;</button>';
+        }).join('') +
+      '</span>' +
+    '</div>';
+
+  $$('#mealBody .mixin').forEach(function (lab) {
+    var i = lab.getAttribute('data-mix');
+    $('input', lab).addEventListener('change', function (e) {
+      var k = meal.id + '#' + i;
+      if (e.target.checked) state.cTicked[k] = true; else delete state.cTicked[k];
+      lab.classList.toggle('on', e.target.checked);
+      save();
+      renderTrip();
+      renderList();
+    });
+  });
+
+  $$('#mealBody [data-star]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      rateCostco(meal, +btn.getAttribute('data-star'));
+      var now = ratingOf(meal);
+      $$('#mealBody [data-star]').forEach(function (b) {
+        b.classList.toggle('on', +b.getAttribute('data-star') <= now);
+      });
+      $('#mealBody .rate-label').textContent = now ? 'Your rating' : 'Rate it once you cook it';
+      if (sheetMeal && sheetMeal.card) {
+        var front = $('.front .stars', sheetMeal.card);
+        if (front) { front.innerHTML = starRow(now); front.classList.toggle('unrated', !now); }
+      }
+    });
+  });
+
+  $('#mealSwap').hidden = !cardEl;
+  openSheet($('#mealSheet'));
+}
+
+/* ---------------------------------------------------------------- the bar */
+
+/* A pack the haul barely dents is stock, not a grocery. The split is
+   what explains the gap between the register and the eating. */
+function tripSplit() {
+  var idx = costcoIndex();
+  var ids = handMeals().map(function (m) { return m.id; });
+  if (!idx || !ids.length) return null;
+
+  var dem  = CostcoEngine.demand(ids, idx, state.cTicked, false);
+  var need = CostcoEngine.packsNeeded(dem);
+  var register = 0, have = 0;
+
+  Object.keys(need).forEach(function (id) {
+    var p = idx.packs[id] || {};
+    var line = typeof p.price === 'number' ? p.price * need[id]
+             : CostcoEngine.soldLoose(idx, id) ? looseLine(ids, idx, id) : 0;
+    if (cHave[id]) { have += line; return; }
+    register += line;
+  });
+
+  /* What the haul actually eats, at the amounts each meal uses. The
+     difference from the register is not a rounding error and not waste:
+     it is pack you keep. Those two do partition the register, so they can
+     safely be shown side by side. */
+  var eats = handMeals().reduce(function (t, m) {
+    return t + (m.computedPrice != null ? m.computedPrice : m.price);
+  }, 0);
+
+  var extras = 0;
+  handMeals().forEach(function (m) {
+    (m.mixins || []).forEach(function (x, i) {
+      if (state.cTicked[m.id + '#' + i]) extras++;
+    });
+  });
+
+  return {
+    register: Math.round(register),
+    stays: Math.max(0, Math.round(register - eats)),
+    eats: Math.round(eats),
+    have: Math.round(have),
+    extras: extras,
+    nights: CostcoEngine.nightsCovered(ids, idx),
+    notes: CostcoEngine.leftoverNotes(ids, idx),
+    freezers: handMeals().filter(function (m) { return m.freezes === 'yes'; })
+  };
+}
+
+function looseLine(ids, idx, packId) {
+  var t = 0;
+  ids.forEach(function (id) {
+    var m = idx.meals[id];
+    if (!m) return;
+    (m.uses || []).forEach(function (u) {
+      if (u.pack === packId && typeof u.cost === 'number') t += u.cost;
+    });
+  });
+  return t;
+}
+
+function renderTrip() {
+  var bar = $('#tripBar');
+  if (!isCostco()) { bar.hidden = true; return; }
+
+  var t = tripSplit();
+  if (!t) { bar.hidden = true; return; }
+  bar.hidden = false;
+
+  var s = state.settings;
+  $('#tripNights').textContent = t.nights + ' of 14 nights';
+
+  var cost = $('#tripCost');
+  cost.textContent = '$' + t.register;
+  cost.classList.toggle('over', t.register > s.tripTarget);
+  cost.title = t.register > s.tripTarget
+    ? '$' + (t.register - s.tripTarget) + ' over your $' + s.tripTarget + ' target'
+    : 'Under your $' + s.tripTarget + ' target';
+
+  /* The two figures do partition the register, so they sit directly under
+     it rather than reading as loose commentary: what the meals eat, and
+     what is pack you keep. */
+  $('#tripSplit').textContent = '$' + t.eats + ' of food · $' + t.stays + ' stays';
+
+  /* Leftovers lead the line below, because that is what a Costco run is
+     for. The curated notes are the good version — they name a real amount
+     of a real thing. With none, saying which cards freeze beats computing
+     a fraction nobody wants ("19.88 lb of rice extra"). The bar is pinned
+     over the cards, so this stays one line. */
+  var lead = '';
+  if (t.notes.length) {
+    lead = t.notes.slice(0, 2).map(function (n) {
+      return esc(n.name) + ' \u2014 ' + esc(n.note);
+    }).join(' · ') +
+    (t.notes.length > 2 ? ' <span class="trip-more">+' + (t.notes.length - 2) + ' more</span>' : '');
+  } else if (t.freezers.length) {
+    lead = t.freezers.length + (t.freezers.length === 1 ? ' of these freezes' : ' of these freeze') +
+           ' well \u2014 ' + esc(t.freezers.slice(0, 2).map(shortName).join(', '));
+  } else {
+    lead = 'Nothing notable left over.';
+  }
+  if (t.have)   lead += ' <span class="trip-more">· $' + t.have + ' on hand</span>';
+  if (t.extras) lead += ' <span class="trip-more">· ' + t.extras + ' extra' +
+                        (t.extras === 1 ? '' : 's') + '</span>';
+  $('#tripLeft').innerHTML = lead;
+}
+
+function cHint(msg) {
+  var s = state.settings;
+  $('#cDealHint').textContent = msg || (s.count + ' cards, ' +
+    (s.count * 2) + ' of 14 nights · tap a card for the detail');
+}
+
+function cRulesText() {
+  var s = state.settings;
+  $('#cRulesVal').textContent = (s.count * 2) + ' of 14 nights';
+  $('#cRulesSummary').textContent = s.count + ' cards · ' +
+    priceLabel(s.price).toLowerCase() + ' · $' + s.tripTarget + ' trip';
+}
+
+function priceLabel(v) {
+  if (v < 18) return 'Cheapest';
+  if (v < 38) return 'Thrifty';
+  if (v < 62) return 'Middle';
+  if (v < 82) return 'Treat it';
+  return 'Splurge';
+}
+
+function shopLabel(v) {
+  if (v < 18) return 'All variety';
+  if (v < 40) return 'Lean variety';
+  if (v < 62) return 'Balanced';
+  if (v < 84) return 'Lean sharing';
+  return 'Share hard';
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

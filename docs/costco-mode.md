@@ -14,7 +14,7 @@ hit Deal, you get cards. Costco mode changes what a good hand means.
 
 | | Week mode (today) | Costco mode |
 |---|---|---|
-| Horizon | one week | **a fortnight** |
+| Horizon | one week | **a haul** |
 | Cards | 5, one dinner each | **5, each stretching 2 nights** |
 | Covers | 5 of 7 nights | **10 of 14 nights** |
 | Cares about | effort, indulgence, health | the same, **plus pack overlap and trip cost** |
@@ -67,7 +67,7 @@ w *= pricePreference(meal, splurge)                     // cheap <-> splurge
 w *= budgetPressure(meal, spentSoFar, target)           // soft, never a filter
 ```
 
-`k(efficiency)` comes from a **variety ↔ efficiency** dial, so a lazy fortnight
+`k(efficiency)` comes from a **variety ↔ efficiency** dial, so a lazy haul
 can lean hard on one 6 lb bag of thighs and a more interesting one can ignore
 overlap entirely.
 
@@ -76,7 +76,7 @@ The **cheap ↔ splurge** dial does double duty: it biases which meals get dealt
 Costco baseline; at the splurge end the avocado and the cotija come with it.
 That keeps the dial doing real work rather than only filtering.
 
-A **trip total target** sits alongside it — a dollar figure for the fortnight
+A **trip total target** sits alongside it — a dollar figure for the haul
 that the trip bar counts against, and that `budgetPressure` leans on. Both, as
 asked: the dial shapes the hand, the target tells you where you landed.
 
@@ -115,10 +115,10 @@ So in Costco mode the controls collapse to the pattern the pantry tile already
 uses — a one-line summary that opens a sheet:
 
 ```
-  Costco fortnight                        [ on ]
+  Costco haul                        [ on ]
   5 cards · 10 of 14 nights · ~$180 · balanced · efficient   >
   Already in the kitchen — 3 on hand                         >
-  [            Deal the fortnight            ]
+  [            Deal the haul            ]
 ```
 
 Four things, Deal always in reach. Every dial still exists, one tap away, and
@@ -156,7 +156,7 @@ rather than hiding it. Ticking an enhancement should never silently do nothing.
    already-in-the-cart rule falls out of the arithmetic rather than needing a
    special case: cost the hand with and without the ticked mixins and subtract.
 2. Loader and normaliser; non-Costco deck meals get sensible shims.
-3. Mode toggle and the fortnight maths.
+3. Mode toggle and the haul maths.
 4. Sequential dealing with overlap and budget.
 5. Card face and trip bar.
 6. Shopping list v2.

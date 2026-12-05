@@ -123,13 +123,14 @@ show('WARNINGS — these import but lose a feature', warn);
 show('NOTES', note, 6);
 
 out.push('\nWhat this dataset supports');
-out.push(`  costing        ${costable}/${meals.length} meals can be priced from their packs`);
+out.push(`  costing        ${costable}/${meals.length} meals price straight from a pack price;`);
+out.push(`                 the rest are charged by amount (sold by weight, or per cup)`);
 out.push(`  bulk overlap   ${shared.length} packs are used by more than one meal` +
          (shared.length ? ` (best: ${shared.sort((a,b)=>b[1]-a[1]).slice(0,3)
            .map(([id,n]) => `${id} x${n}`).join(', ')})` : ''));
 out.push(`  enhancements   ${mixinCount} optional mixins across ${withMixins} meals, ` +
          `${mixinPriced}/${mixinCount} priced`);
-out.push(`  fortnight      ${nightsKnown}/${meals.length} meals state their nights; ` +
+out.push(`  two weeks      ${nightsKnown}/${meals.length} meals state their nights; ` +
          `average stretch ${(totalNights / (meals.length || 1)).toFixed(1)} nights`);
 out.push(`  a 5-card hand  would cover about ${(5 * totalNights / (meals.length || 1)).toFixed(0)} nights of 14`);
 if (orphan.length) out.push(`  unused packs   ${orphan.length} pack(s) no meal references`);
