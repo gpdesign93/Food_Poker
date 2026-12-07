@@ -4,44 +4,64 @@
    --------------------------------------------------------------- */
 
 :root {
-  /* A white-based surface set. The page is faintly grey so that white
-     cards and bars have something to sit on; everything raised is pure
-     white plus a hairline, which is what gives depth without shadow. */
-  --bg:#eef1f5;
-  --surface:#ffffff;
-  --raised:#ffffff;
-  --line:#dce2ea;
-  --ink:#10151c;
-  --ink-dim:#5a6573;
-  --ink-faint:#8b95a2;
+  /* The week deck's table: dark felt, gold, Lora. This is the app's
+     resting identity. Costco mode replaces the whole set below. */
+  --bg:#0a1410;
+  --surface:#0e1a14;
+  --raised:#132420;
+  --line:#20362e;
+  --ink:#f2f6f2;
+  --ink-dim:#93a89d;
+  --ink-faint:#63776e;
 
-  --card:#ffffff;
-  --card-2:#f6f8fa;
-  --card-ink:#10151c;
-  --card-ink-dim:#5a6573;
+  --card:#fbf7ee;
+  --card-2:#f2ebdc;
+  --card-ink:#1b241f;
+  --card-ink-dim:#6b7a70;
 
-  /* Costco blue is the resting accent; Costco mode swaps it for the red.
-     --gold keeps its name because 25 rules read it, and re-pointing one
-     token is what carries every control. */
-  --gold:#0033A0;
-  --red:#C8102E;
-  /* The accent never travels alone: text that sits ON it, and the dark
-     tint that pairs with it. Tokenising them is what lets Costco mode
-     re-point one accent and carry every control with it. */
-  --on-accent:#ffffff;
-  --accent-soft:#e8eefb;
-  --accent-deep:#00237a;
-  --accent-lo:#0a44ba;
-  --accent-hi:#0033A0;
+  --gold:#e7b45a;
+  --red:#d8543f;
+  /* The accent never travels alone: text that sits ON it, and the tint
+     that pairs with it. Tokenising them is what lets a mode re-point one
+     accent and carry every control with it. */
+  --on-accent:#241a06;
+  --accent-soft:#3d2c10;
+  --accent-deep:#9a6f1f;
+  --accent-lo:#f2c56d;
+  --accent-hi:#dda23f;
   --data:var(--gold);
-  --green:#1a7f4b;
-  --amber:#b4740b;
+  --green:#5fbf8b;
+  --amber:#e2a13c;
 
-  /* Archivo is a grotesque with the width and weight of American retail
-     signage, which is the register Costco's own wordmark sits in; Barlow
-     carries running text, and its condensed cut sets the type headers. */
-  --display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --sans:'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Theme-dependent surfaces that are not just a background colour.
+     Each one is somewhere a light page and a dark page genuinely differ
+     rather than invert. */
+  --page:
+    radial-gradient(120% 80% at 50% -10%, #16281f 0%, transparent 60%),
+    radial-gradient(90% 60% at 90% 110%, #10201a 0%, transparent 55%),
+    var(--surface);
+  --page-attach:fixed;
+  --card-line:#e2d9c4;      /* hairlines drawn ON a card face */
+  --chip-bg:#e9e0cb;        /* badges and metric pills on a card */
+  --bar-bg:#e2d9c4;         /* the track behind a health bar */
+  --star-off:#d3c9b2;
+  --tier-off:#cbc2ab;
+  --track:linear-gradient(90deg,#2b4a3d,#3c6553);
+  --scrim:rgba(19,36,32,.45);
+  --tabbar:rgba(10,20,16,.9);
+  --face-2:#eee6d4;         /* the card back's gradient end */
+  --lift:0 10px 22px rgba(0,0,0,.4);
+  --pop-ink:var(--card-ink);
+  --pop-fg:#e7e0cf;
+  --pop-fill:rgba(255,255,255,.09);
+  --good-bg:rgba(60,130,70,.16);
+  --good-fg:var(--card-ink);
+
+  /* The week table keeps Lora and the rounded system sans it was built
+     around. Costco mode swaps in the signage pair below. */
+  --display:'Lora', Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans:ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont,
+         'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --cond:'Barlow Condensed', 'Barlow', Arial Narrow, sans-serif;
 
   --tap:48px;
@@ -50,6 +70,7 @@
   --r-sm:10px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
+
 
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
@@ -64,7 +85,8 @@ body {
   padding-bottom:calc(74px + var(--safe-b));
   font-family:var(--sans);
   color:var(--ink);
-  background:var(--bg);
+  background:var(--page);
+  background-attachment:var(--page-attach);
 }
 
 h1,h2,h3 { margin:0; font-weight:750; letter-spacing:-.02em; }
@@ -86,7 +108,7 @@ button, input, .tab, .pchip { touch-action:manipulation; }
   position:sticky; top:0; z-index:20;
   display:flex; align-items:center; justify-content:space-between;
   gap:12px; padding:14px 16px 12px;
-  background:linear-gradient(var(--bg) 78%, transparent);
+  background:linear-gradient(var(--surface) 78%, transparent);
   backdrop-filter:blur(8px);
 }
 .wordmark { font-size:20px; display:flex; align-items:center; gap:9px; }
@@ -95,7 +117,7 @@ button, input, .tab, .pchip { touch-action:manipulation; }
   width:26px; height:26px; border-radius:8px;
   background:var(--gold); color:var(--on-accent); font-size:15px;
   line-height:1.05;                 /* centres the ♠ in the tile */
-  box-shadow:0 2px 8px rgba(0,51,160,.22);
+  box-shadow:0 2px 8px rgba(0,0,0,.28);
 }
 .ghost-btn {
   width:var(--tap); height:38px; border-radius:12px;
@@ -140,11 +162,11 @@ input[type=range] {
 }
 input[type=range]::-webkit-slider-runnable-track {
   height:8px; border-radius:99px;
-  background:linear-gradient(90deg,#c9d4e8,#9fb3d8);
+  background:var(--track);
 }
 input[type=range]::-moz-range-track {
   height:8px; border-radius:99px;
-  background:linear-gradient(90deg,#c9d4e8,#9fb3d8);
+  background:var(--track);
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance:none; appearance:none;
@@ -310,11 +332,11 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   display:flex; flex-direction:column;
   background:linear-gradient(160deg,var(--card),var(--card-2));
   color:var(--card-ink);
-  box-shadow:0 2px 6px rgba(16,21,28,.09), 0 10px 24px rgba(16,21,28,.06), inset 0 0 0 1px rgba(0,0,0,.07);
+  box-shadow:var(--lift), inset 0 0 0 1px rgba(0,0,0,.07);
 }
-.face.back { transform:rotateY(180deg); background:linear-gradient(160deg,#ffffff,#f3f6fa); }
+.face.back { transform:rotateY(180deg); background:linear-gradient(160deg,var(--card),var(--face-2)); }
 
-.slot.locked .face { box-shadow:0 2px 6px rgba(16,21,28,.09), 0 10px 24px rgba(16,21,28,.06), inset 0 0 0 2.5px var(--gold); }
+.slot.locked .face { box-shadow:var(--lift), inset 0 0 0 2.5px var(--gold); }
 
 /* front */
 .front-pad {
@@ -324,7 +346,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
 .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; min-height:22px; }
 .badge {
   font-size:9.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
-  padding:4px 7px; border-radius:99px; background:#eef1f6; color:var(--card-ink-dim);
+  padding:4px 7px; border-radius:99px; background:var(--chip-bg); color:var(--card-ink-dim);
 }
 .badge.date { background:var(--red); color:#fff; }
 .health-dot {
@@ -343,14 +365,14 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
 .card-name.xlong { font-size:clamp(14px,3.7vw,18px); }
 .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .stars { font-size:12px; letter-spacing:1px; color:var(--amber); white-space:nowrap; }
-.stars .off { color:#ccd3dd; }
+.stars .off { color:var(--star-off); }
 .flip-hint { font-size:10px; color:var(--card-ink-dim); font-weight:600; }
 
 /* back */
 .back-inner { padding:13px 13px 11px; overflow:auto; height:100%; }
 .back-title {
   font-size:14px; font-weight:600; letter-spacing:-.01em;
-  padding-bottom:8px; margin-bottom:9px; border-bottom:1px solid var(--line);
+  padding-bottom:8px; margin-bottom:9px; border-bottom:1px solid var(--card-line);
 }
 .metric { margin-bottom:9px; }
 .metric-row {
@@ -358,12 +380,12 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   font-size:10.5px; font-weight:700; color:var(--card-ink-dim);
   text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;
 }
-.bar { height:6px; border-radius:99px; background:#e4e9f0; overflow:hidden; }
+.bar { height:6px; border-radius:99px; background:var(--bar-bg); overflow:hidden; }
 .bar > i { display:block; height:100%; border-radius:99px; }
 .chips { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
 .chip {
   font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:99px;
-  background:#eef1f6; color:var(--card-ink-dim);
+  background:var(--chip-bg); color:var(--card-ink-dim);
 }
 .need-title {
   font-size:9.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
@@ -392,7 +414,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
   border-radius:var(--r-md);
   border:2px dashed var(--line);
-  background:rgba(16,21,28,.42);
+  background:var(--scrim);
   color:var(--ink-faint);
   transition:border-color .15s, color .15s, background .15s;
 }
@@ -514,7 +536,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   position:fixed; left:0; right:0; bottom:0; z-index:30;
   display:flex; gap:4px;
   padding:8px 10px calc(8px + var(--safe-b));
-  background:rgba(255,255,255,.92);
+  background:var(--tabbar);
   backdrop-filter:blur(14px);
   border-top:1px solid var(--line);
 }
@@ -793,7 +815,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   line-height: 1.4;
   color: var(--card-ink-dim);
 }
-.chip.good { background: #e4f3ea; color:#156b3f; }
+.chip.good { background: var(--good-bg); color: var(--good-fg); }
 
 .mixins { margin-bottom: 8px; }
 .mixin {
@@ -810,7 +832,7 @@ input[type=range]:active::-webkit-slider-thumb { transform:scale(1.12); }
   width: 17px;
   height: 17px;
   margin-top: 1px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--card-line);
   border-radius: 4px;
   display: grid;
   place-items: center;
@@ -901,7 +923,7 @@ body.is-costco .trip {
   background: var(--surface);
   padding: 9px 16px 10px;
   border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 18px rgba(16, 21, 28, .08);
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, .18);
 }
 body.is-costco { padding-bottom: calc(150px + var(--safe-b)); }
 
@@ -928,7 +950,7 @@ body.is-costco { padding-bottom: calc(150px + var(--safe-b)); }
 /* ---- the meal detail sheet ---- */
 #mealSheet .sheet-top .chips { margin-top: 8px; }
 #mealSheet .chip { background: var(--bg); border: 1px solid var(--line); color: var(--ink-dim); }
-#mealSheet .chip.good { background: #e4f3ea; border-color:#bfe0cc; color: #156b3f; }
+#mealSheet .chip.good { background: var(--good-bg); color: var(--good-fg); }
 #mealSheet .need-title {
   font-size: 11px; font-weight: 800; letter-spacing: .09em;
   text-transform: uppercase; color: var(--gold);
@@ -975,13 +997,57 @@ body.is-costco { padding-bottom: calc(150px + var(--safe-b)); }
    ================================================================ */
 
 body.is-costco {
+  /* A white-based surface set: the page is faintly grey so white cards
+     and bars have something to sit on, and everything raised is white
+     plus a hairline, which gives depth without shadow. Costco red is the
+     accent, Costco blue carries the figures and the section labels. */
+  --bg:#eef1f5;
+  --surface:#ffffff;
+  --raised:#ffffff;
+  --line:#dce2ea;
+  --ink:#10151c;
+  --ink-dim:#5a6573;
+  --ink-faint:#8b95a2;
+
+  --card:#ffffff;
+  --card-2:#f6f8fa;
+  --card-ink:#10151c;
+  --card-ink-dim:#5a6573;
+
   --gold:        #C8102E;
+  --red:         #C8102E;
   --on-accent:   #ffffff;
   --accent-soft: #fdeaed;
   --accent-deep: #8d0b20;
   --accent-lo:   #e0203f;
   --accent-hi:   #C8102E;
   --data:        #0033A0;
+  --green:       #1a7f4b;
+  --amber:       #b4740b;
+
+  --page:var(--bg);
+  --page-attach:scroll;
+  --card-line:var(--line);
+  --chip-bg:#eef1f6;
+  --bar-bg:#e4e9f0;
+  --star-off:#ccd3dd;
+  --tier-off:#c3cbd6;
+  --track:linear-gradient(90deg,#c9d4e8,#9fb3d8);
+  --scrim:rgba(16,21,28,.42);
+  --tabbar:rgba(255,255,255,.92);
+  --face-2:#f3f6fa;
+  --lift:var(--lift);
+  --pop-ink:var(--ink);
+  --pop-fg:#eef1f6;
+  --pop-fill:rgba(255,255,255,.13);
+  --good-bg:#e4f3ea;
+  --good-fg:#156b3f;
+
+  /* Archivo is a grotesque with the width and weight of American retail
+     signage, which is the register Costco's own wordmark sits in; Barlow
+     carries running text and its condensed cut sets the type headers. */
+  --display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --sans:'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* over budget was --red, which against a red accent stops reading as a
@@ -1007,7 +1073,7 @@ body.is-costco .trip { border-top: 2px solid var(--accent-hi); }
    the UI, and a tap always has thirty meals to draw from. */
 
 .cost-price .tier-on  { color: var(--card-ink); }
-.cost-price .tier-off { color: #c3cbd6; }
+.cost-price .tier-off { color: var(--tier-off); }
 .cost-price .tier-sep { color: var(--card-ink-dim); margin: 0 3px; }
 .price-btn {
   font: inherit; color: inherit; padding: 3px 5px; margin: -3px -5px;
@@ -1017,16 +1083,16 @@ body.is-costco .trip { border-top: 2px solid var(--accent-hi); }
 
 .price-pop {
   position: absolute; left: 7px; right: 7px; bottom: 7px; z-index: 6;
-  background: var(--ink); border-radius: 11px; padding: 5px;
+  background: var(--pop-ink); border-radius: 11px; padding: 5px;
   display: flex; gap: 4px;
-  box-shadow: 0 8px 22px rgba(16, 21, 28, .3);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
   animation: popIn .13s ease both;
 }
 @keyframes popIn { from { opacity: 0; transform: translateY(6px); } }
 .price-pop button {
   flex: 1; min-height: 38px; border-radius: 8px;
   font-size: 12.5px; font-weight: 800; letter-spacing: .5px;
-  color: #eef1f6; background: rgba(255, 255, 255, .13);
+  color: var(--pop-fg); background: var(--pop-fill);
 }
 .price-pop button.on { background: var(--gold); color: var(--on-accent); }
 .price-pop button:active { transform: scale(.94); }
@@ -1120,12 +1186,12 @@ body.is-costco .mode-seg .seg-btn.is-on {
   color: var(--on-accent);
   font-size: 30px; line-height: 1;
   display: grid; place-items: center;
-  box-shadow: 0 4px 14px rgba(16, 21, 28, .22), 0 1px 3px rgba(16, 21, 28, .18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
   transition: transform .09s, box-shadow .09s;
 }
 .fab:active {
   transform: translateY(2px) scale(.96);
-  box-shadow: 0 2px 8px rgba(16, 21, 28, .2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .26);
 }
 #view-bank .bank-list { padding-bottom: 76px; }
 
