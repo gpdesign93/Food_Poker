@@ -2130,6 +2130,11 @@ function tripSplit() {
   var dem  = CostcoEngine.demand(ids, idx, state.cTicked, false);
   var need = CostcoEngine.packsNeeded(dem);
   var register = 0, have = 0;
+  /* Distinct things to find, not units to buy: two bags of thighs is one
+     ingredient. Counted over the plan rather than the trolley, so ticking
+     something as already in the kitchen does not change what the meals
+     are made of. */
+  var items = Object.keys(need).length;
 
   Object.keys(need).forEach(function (id) {
     var p = idx.packs[id] || {};
@@ -2158,6 +2163,8 @@ function tripSplit() {
   });
 
   return {
+    meals: handMeals().length,
+    items: items + extras,
     register: Math.round(register),
     stays: Math.max(0, Math.round(register - eats)),
     eats: Math.round(eats),
@@ -2190,19 +2197,22 @@ function renderTrip() {
   bar.hidden = false;
 
   var s = state.settings;
-  $('#tripNights').textContent = t.nights + ' of 14 nights';
 
+  $('#tripMeals').textContent = t.meals;
+  $('#tripDinners').textContent = t.nights + ' of 14 dinners';
+  $('#tripItems').textContent = t.items;
+
+  /* Every figure here is prorated from pack prices that vary by
+     warehouse, so it is never the number on the receipt. Saying so is
+     cheaper than being quietly wrong by a few dollars. */
   var cost = $('#tripCost');
-  cost.textContent = '$' + t.register;
+  cost.textContent = '~$' + t.register + ' estimated';
   cost.classList.toggle('over', t.register > s.tripTarget);
-  cost.title = t.register > s.tripTarget
-    ? '$' + (t.register - s.tripTarget) + ' over your $' + s.tripTarget + ' target'
-    : 'Under your $' + s.tripTarget + ' target';
-
-  /* The two figures do partition the register, so they sit directly under
-     it rather than reading as loose commentary: what the meals eat, and
-     what is pack you keep. */
-  $('#tripSplit').textContent = '$' + t.eats + ' of food · $' + t.stays + ' stays';
+  cost.title = ($('#tripCost') && t.register > s.tripTarget
+    ? '$' + (t.register - s.tripTarget) + ' over your $' + s.tripTarget + ' target. '
+    : 'Under your $' + s.tripTarget + ' target. ') +
+    '$' + t.eats + ' of that is food these meals use; $' + t.stays +
+    ' stays in the freezer and pantry.';
 
   /* Leftovers lead the line below, because that is what a Costco run is
      for. The curated notes are the good version — they name a real amount
