@@ -1466,3 +1466,12 @@ body.is-costco #view-list { padding-bottom: 96px; }
   font-size: .85em;
   opacity: .62;
 }
+
+/* A meat you mean to buy, as against one you already have: outlined in
+   the data colour with a plus, where "have" is filled with a tick. */
+.pchip.want {
+  background: var(--surface);
+  border-color: var(--data);
+  color: var(--data);
+}
+.pchip.want::before { content: "+"; font-weight: 900; }

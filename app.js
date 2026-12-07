@@ -10,6 +10,7 @@ var KEY = 'foodpoker.v1';
 var PANTRY_KEY = 'foodpoker.pantry';
 var HAVE_KEY   = 'foodpoker.costco.have';
 var QTY_KEY    = 'foodpoker.costco.qty';
+var WANT_KEY   = 'foodpoker.costco.want';
 
 var EFFORT_LABEL     = ['', '15 minutes', 'Easy', 'Some work', 'A project', 'An event'];
 var INDULGENCE_LABEL = ['', 'Virtuous', 'Balanced', 'Middle', 'Rich', 'Full send'];
@@ -114,6 +115,23 @@ function loadQty() {
 
 function saveQty() {
   try { sessionStorage.setItem(QTY_KEY, JSON.stringify(cQty)); } catch (e) { /* private mode */ }
+}
+
+/* Meats you mean to buy, as opposed to ones you already own. Session
+   scoped like the rest of the kitchen state: what you fancy this week is
+   not what you will fancy next week. */
+var cWant = {};
+
+function loadWant() {
+  try {
+    var raw = sessionStorage.getItem(WANT_KEY);
+    var p = raw ? JSON.parse(raw) : null;
+    return p && typeof p === 'object' ? p : {};
+  } catch (e) { return {}; }
+}
+
+function saveWant() {
+  try { sessionStorage.setItem(WANT_KEY, JSON.stringify(cWant)); } catch (e) { /* private mode */ }
 }
 
 function loadHave() {
@@ -413,7 +431,7 @@ function rerollSlot(slot, slotEl) {
        packs the other cards already buy. */
     o.soFar = handMeals(slot);
     setMeatState(o);
-    pick = pickWeighted(withinBudget(used, o), used, o, costcoWeight);
+    pick = pickWeighted(withinBudget(used, o, 1), used, o, costcoWeight);
   } else {
     var opts = dealOpts();
     pick = slot.isDate ? drawDateNight(used, opts)
@@ -1641,6 +1659,7 @@ function init() {
   pantry = loadPantry();
   cHave = loadHave();
   cQty = loadQty();
+  cWant = loadWant();
   /* Persist straight away: a first run gets stable meal ids, and any
      migration done in load() is written down rather than redone next time. */
   save();
@@ -1927,6 +1946,18 @@ function meatOnHand() {
                     .map(function (p) { return p.id; });
 }
 
+function meatWanted() {
+  return meatPacks().filter(function (p) { return !!cWant[p.id] && !cHave[p.id]; })
+                    .map(function (p) { return p.id; });
+}
+
+/* Asking for four meats while the budget says two is a contradiction the
+   app should resolve rather than police: the request wins and the budget
+   rises to meet it, which the labels say out loud. */
+function effectiveMeats() {
+  return Math.max(state.settings.meats, meatWanted().length);
+}
+
 function handMeats(meals) {
   var seen = {};
   meals.forEach(function (m) { mealMeats(m).forEach(function (p) { seen[p] = 1; }); });
@@ -1956,12 +1987,20 @@ function mainProtein(meal) {
 
 function costcoOpts(idx) {
   return {
-    meatBudget: state.settings.meats,
+    meatBudget: effectiveMeats(),
     count: state.settings.count,
     owned: meatOnHand(),
+    wanted: meatWanted(),
     meatSet: {}, meatCount: 0,
     history: state.history, idx: idx, soFar: []
   };
+}
+
+/* Meats asked for that the hand has not covered yet. */
+function unmetWants(o) {
+  var inHand = {};
+  handMeats(o.soFar).forEach(function (p) { inHand[p] = 1; });
+  return o.wanted.filter(function (p) { return !inHand[p]; });
 }
 
 /* The cards that still fit the meat budget. A weighting penalty left it
@@ -1969,7 +2008,7 @@ function costcoOpts(idx) {
    two meats anyway - a number you set should hold. Filtering makes it
    exact, and falling back to the whole deck keeps a tight budget from
    dealing nothing when it cannot be satisfied. */
-function withinBudget(used, o) {
+function withinBudget(used, o, slotsLeft) {
   var all = costcoMeals();
   var fits = all.filter(function (m) {
     if (used.has(m.id)) return false;
@@ -1977,6 +2016,18 @@ function withinBudget(used, o) {
     mealMeats(m).forEach(function (p) { if (!o.meatSet[p]) fresh++; });
     return o.meatCount + fresh <= o.meatBudget;
   });
+
+  /* A meat you asked for has to actually arrive. Once there are only as
+     many cards left as meats still unaccounted for, the remaining draws
+     are reserved for them - otherwise a request could quietly lose to
+     the weighting on the last card. */
+  var unmet = unmetWants(o);
+  if (unmet.length && slotsLeft != null && unmet.length >= slotsLeft) {
+    var must = fits.filter(function (m) {
+      return mealMeats(m).some(function (p) { return unmet.indexOf(p) > -1; });
+    });
+    if (must.length) return must;
+  }
   return fits.length ? fits : all;
 }
 
@@ -1988,10 +2039,18 @@ function withinBudget(used, o) {
 function setMeatState(o) {
   o.meatSet = {};
   o.owned.forEach(function (p) { o.meatSet[p] = 1; });
+
+  /* A meat you asked for has its budget reserved from the first draw.
+     Without that it was just another new meat: the budget could fill up
+     with others first, and then no meal introducing the one you asked
+     for could pass the filter - the request was unsatisfiable by the
+     time anything tried to honour it. */
   var bought = 0;
+  o.wanted.forEach(function (p) {
+    if (!o.meatSet[p]) { o.meatSet[p] = 1; bought++; }
+  });
   handMeats(o.soFar).forEach(function (p) {
-    if (!o.meatSet[p]) bought++;
-    o.meatSet[p] = 1;
+    if (!o.meatSet[p]) { o.meatSet[p] = 1; bought++; }
   });
   o.meatCount = bought;
 }
@@ -2026,6 +2085,14 @@ function costcoWeight(meal, o) {
   mealMeats(meal).forEach(function (p) { if (!o.meatSet[p]) fresh++; });
   if (o.meatCount + fresh > o.meatBudget) w *= 0.004;
   else if (fresh === 0 && o.soFar.length) w *= 2.2;
+
+  /* Before the reservation has to force the issue, just prefer them. */
+  if (o.wanted.length) {
+    var unmet = unmetWants(o);
+    if (unmet.length && mealMeats(meal).some(function (p) { return unmet.indexOf(p) > -1; })) {
+      w *= 3;
+    }
+  }
 
   /* The rest of the trolley still wants to overlap - it is most of why a
      haul is cheaper than five separate dinners - but at a fixed, modest
@@ -2076,7 +2143,7 @@ function dealCostco() {
     o.soFar = out.map(function (x) { return mealById(x.mealId); })
                  .filter(function (m) { return !!m && m.costco; });
     setMeatState(o);
-    var pick = pickWeighted(withinBudget(used, o), used, o, costcoWeight);
+    var pick = pickWeighted(withinBudget(used, o, s.count - out.length), used, o, costcoWeight);
     if (!pick) break;
     used.add(pick.id);
     out.push({ mealId: pick.id, locked: false, isDate: false });
@@ -2631,18 +2698,23 @@ function renderMeatChips() {
   wrap.innerHTML = '';
 
   packs.forEach(function (p) {
-    var on = !!cHave[p.id];
+    var have = !!cHave[p.id];
+    var want = !!cWant[p.id] && !have;
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'pchip' + (on ? ' on' : '');
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.className = 'pchip' + (have ? ' on' : want ? ' want' : '');
+    b.setAttribute('aria-label', shortMeat(p) + ', ' +
+      (have ? 'already in the freezer' : want ? 'on the shopping trip' : 'not chosen'));
     b.innerHTML = esc(shortMeat(p)) +
       (typeof p.price === 'number'
         ? '<span class="pchip-x">$' + Math.round(p.price) + '</span>'
         : '<span class="pchip-x">by wt</span>');
     b.addEventListener('click', function () {
-      if (cHave[p.id]) delete cHave[p.id]; else cHave[p.id] = true;
-      saveHave();
+      /* nothing -> buying it -> already have it -> nothing */
+      if (have) { delete cHave[p.id]; delete cWant[p.id]; }
+      else if (want) { delete cWant[p.id]; cHave[p.id] = true; }
+      else { cWant[p.id] = true; }
+      saveHave(); saveWant();
       renderMeatChips();
       cRulesText();
       renderList();
@@ -2651,17 +2723,25 @@ function renderMeatChips() {
     wrap.appendChild(b);
   });
 
-  var have = meatOnHand().length;
-  $('#cFreezerVal').textContent = have ? have + ' of ' + packs.length : 'None';
+  var nHave = meatOnHand().length, nWant = meatWanted().length;
+  $('#cFreezerVal').textContent =
+    (nWant ? nWant + ' to buy' : '') +
+    (nWant && nHave ? ' · ' : '') +
+    (nHave ? nHave + ' on hand' : '') ||
+    'None chosen';
 }
 
 function cRulesText() {
   var s = state.settings;
   $('#cRulesVal').textContent = (s.count * 2) + ' of 14 dinners';
   var have = meatOnHand().length;
-  $('#cRulesSummary').textContent = s.count + ' meals · ' + s.meats +
-    (s.meats === 1 ? ' meat' : ' meats') +
+  var eff = effectiveMeats();
+  $('#cRulesSummary').textContent = s.count + ' meals · ' + eff +
+    (eff === 1 ? ' meat' : ' meats') +
+    (eff > s.meats ? ' (asked for)' : '') +
     (have ? ' · ' + have + ' on hand' : '');
+  $('#cMeatsVal').textContent = eff > s.meats
+    ? s.meats + ' · ' + eff + ' asked for' : s.meats;
   $('#cCountVal').textContent = s.count + ' · ' + (s.count * 2) + ' dinners';
 }
 
