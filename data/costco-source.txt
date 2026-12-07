@@ -6,9 +6,11 @@ Prices are prorated from the Costco pack, not the full pack checkout price.
 Prices are approximate 2026 US Costco averages and vary by warehouse.
 Enhancements are optional extras from Aldi, Trader Joe's, Price Chopper, or an Asian food store. They are not included in the meal price.
 Bell Peppers: one adult is sensitive to raw bell peppers - cook peppers before serving. Peppers are used in about 22 of 90 meals.
+Type: each meal starts with a 1-2 word type header (e.g. CURRY, GRAIN BOWL, SHEET PAN) on the line above its title.
 
 SET 1 - $15 MAX - 30 MEALS
 
+GRAIN BOWL
 1. Chicken, Black Bean & Rice Bowls - Mexican - $12.63 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -30,6 +32,7 @@ Enhancements (optional, smaller store):
 - Fresh Avocados - Price Chopper - creamy, kid-friendly
 - Chili Lime Seasoning - Trader Joe's - mild citrus heat, adults can add more
 
+FRIED RICE
 2. Egg Fried Rice with Edamame & Stir-Fry Vegetables - Chinese-inspired - $8.82 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -49,6 +52,7 @@ Enhancements (optional, smaller store):
 - Furikake - Asian food store / Trader Joe's - salty, seaweed crunch on rice
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+GREEK BOWL
 3. Rotisserie Chicken, Quinoa & Broccoli Bowls - Mediterranean - $12.60 for 2 nights
 Cuisine: Mediterranean
 Complexity: Easy
@@ -69,6 +73,7 @@ Enhancements (optional, smaller store):
 - Kalamata Olives - Trader Joe's - briny, Mediterranean
 - Fresh Lemons - Aldi - brightens chicken and quinoa
 
+TACOS
 4. Ground Turkey & Black Bean Tacos - Mexican - $13.64 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -89,6 +94,7 @@ Enhancements (optional, smaller store):
 - Salsa Verde - Trader Joe's - tangy, mild
 - Fresh Pico de Gallo - Price Chopper - fresh tomato, onion, cilantro
 
+CURRY
 5. Lentil & Sweet Potato Curry with Rice - Indian-inspired - $6.65 for 2 nights
 Cuisine: Indian-inspired
 Complexity: Easy
@@ -110,6 +116,7 @@ Enhancements (optional, smaller store):
 - Garam Masala - Asian food store - warm spice, no heat
 - Mango Chutney - Trader Joe's - sweet, kid-friendly
 
+GRAIN BOWL
 6. Tuna Rice Bowls with Edamame & Carrots - Japanese-inspired - $13.33 for 2 nights
 Cuisine: Japanese-inspired
 Complexity: Easy
@@ -130,6 +137,7 @@ Enhancements (optional, smaller store):
 - Rice Vinegar - Asian food store - light tang
 - Toasted Sesame Seeds - Trader Joe's - crunch
 
+SHEET PAN
 7. Chicken Thighs with Potatoes, Carrots & Green Beans - American - $10.74 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -149,6 +157,7 @@ Enhancements (optional, smaller store):
 - Dijon Mustard - Trader Joe's - tangy, for adults
 - Fresh Lemons - Price Chopper - brightens chicken
 
+QUESADILLAS
 8. Black Bean & Cheese Quesadillas with Corn - Mexican - $9.72 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -169,6 +178,7 @@ Enhancements (optional, smaller store):
 - Salsa Verde - Trader Joe's - mild, tangy
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 
+BREAKFAST
 9. Egg, Potato & Broccoli Breakfast for Dinner - American - $11.12 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -189,6 +199,7 @@ Enhancements (optional, smaller store):
 - Fresh Chives - Aldi - mild onion, kid-friendly
 - Hot Sauce - Aldi - adults only
 
+SOUP
 10. Turkey & Lentil Soup with Pasta, Carrots & Bread - Italian-inspired - $13.77 for 2 nights
 Cuisine: Italian-inspired
 Complexity: Medium
@@ -211,6 +222,7 @@ Enhancements (optional, smaller store):
 - Grated Parmesan - Trader Joe's - salty finish
 - Fresh Basil - Price Chopper - fresh, Italian
 
+CURRY
 11. Chickpea & Sweet Potato Curry with Rice & Cauliflower - Indian-inspired - $11.15 for 2 nights
 Cuisine: Indian-inspired
 Complexity: Easy
@@ -232,6 +244,7 @@ Enhancements (optional, smaller store):
 - Garam Masala - Asian food store - warm spice, no heat
 - Fresh Cilantro - Aldi - fresh, bright
 
+STIR-FRY
 12. Pork Loin Stir-Fry with Rice, Edamame & Stir-Fry Vegetables - Chinese-inspired - $10.50 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -251,6 +264,7 @@ Enhancements (optional, smaller store):
 - Fresh Ginger - Aldi - fresh, mild warmth
 - Chili Crisp - Asian food store - adults only, crunchy heat
 
+ENCHILADAS
 13. Turkey & Pinto Bean Enchiladas with Rice & Corn - Mexican - $14.27 for 2 nights
 Cuisine: Mexican
 Complexity: Medium
@@ -273,6 +287,7 @@ Enhancements (optional, smaller store):
 - Sour Cream - Aldi - cools enchiladas, kid-friendly
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 
+PASTA
 14. Rotisserie Chicken & Pea Pasta with Broccoli & Mozzarella - Italian - $11.23 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -293,6 +308,7 @@ Enhancements (optional, smaller store):
 - Fresh Spinach - Aldi - wilts into pasta
 - Fresh Basil - Price Chopper - fresh, Italian
 
+PASTA SALAD
 15. Tuna Pasta Salad with Peas, Carrots & Cucumber - Mediterranean - $11.36 for 2 nights
 Cuisine: Mediterranean
 Complexity: Easy
@@ -314,6 +330,7 @@ Enhancements (optional, smaller store):
 - Fresh Lemons - Aldi - brightens pasta salad
 - Capers - Trader Joe's - salty, briny, adults
 
+TAGINE
 16. Chicken Thigh & Chickpea Tagine with Rice, Carrots & Peas - Moroccan-inspired - $11.04 for 2 nights
 Cuisine: Moroccan-inspired
 Complexity: Medium
@@ -335,6 +352,7 @@ Enhancements (optional, smaller store):
 - Ground Cumin - Trader Joe's - warm, mild spice
 - Dried Apricots - Trader Joe's - sweet, kid-friendly
 
+TACOS
 17. Pork Tenderloin Tacos with Corn & Salsa - Mexican - $11.81 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -355,6 +373,7 @@ Enhancements (optional, smaller store):
 - Guacamole - Trader Joe's - ready-made, creamy
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 
+SPAGHETTI
 18. Lentil Bolognese with Spaghetti, Carrots & Peas - Italian-inspired - $8.57 for 2 nights
 Cuisine: Italian-inspired
 Complexity: Easy
@@ -376,6 +395,7 @@ Enhancements (optional, smaller store):
 - Grated Parmesan - Trader Joe's - salty finish
 - Italian Seasoning - Trader Joe's - herby, no heat
 
+SHEET PAN
 19. Chicken Thighs with Quinoa, Cauliflower & Green Beans - Mediterranean - $11.25 for 2 nights
 Cuisine: Mediterranean
 Complexity: Easy
@@ -396,6 +416,7 @@ Enhancements (optional, smaller store):
 - Feta Cheese - Trader Joe's - salty crumble
 - Kalamata Olives - Trader Joe's - briny, Mediterranean
 
+BURRITOS
 20. Egg & Pinto Bean Breakfast Burritos with Potatoes - Mexican - $9.87 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -417,6 +438,7 @@ Enhancements (optional, smaller store):
 - Hot Sauce - Aldi - adults only
 - Fresh Avocados - Price Chopper - creamy, kid-friendly
 
+FRIED RICE
 21. Ground Turkey & Cauliflower Fried Rice with Edamame & Carrots - Chinese-inspired - $11.38 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -437,6 +459,7 @@ Enhancements (optional, smaller store):
 - Furikake - Asian food store - salty, seaweed crunch on rice
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+FRIED RICE
 22. Pork Loin Fried Rice with Edamame, Carrots & Peas - Chinese-inspired - $9.99 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -457,6 +480,7 @@ Enhancements (optional, smaller store):
 - Green Onions - Aldi - fresh, mild onion
 - Hoisin Sauce - Asian food store - sweet-savory, kid-friendly
 
+PASTA
 23. Chickpea & Cauliflower Pasta with Peas & Mozzarella - Italian - $8.36 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -477,6 +501,7 @@ Enhancements (optional, smaller store):
 - Grated Parmesan - Trader Joe's - salty finish
 - Fresh Spinach - Aldi - wilts into pasta
 
+GRAIN BOWL
 24. Rotisserie Chicken, Sweet Potato & Broccoli Bowls with Rice & Carrots - American - $10.25 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -497,6 +522,7 @@ Enhancements (optional, smaller store):
 - Dijon Mustard - Trader Joe's - tangy, for adults
 - Fresh Rosemary - Aldi - earthy, with potatoes
 
+QUESADILLAS
 25. Tuna & Corn Quesadillas with Cheddar - Mexican - $11.83 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -517,6 +543,7 @@ Enhancements (optional, smaller store):
 - Salsa Verde - Trader Joe's - mild, tangy
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 
+HASH
 26. Turkey & Sweet Potato Hash with Apples, Peppers & Green Beans - American - $12.12 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -537,6 +564,7 @@ Enhancements (optional, smaller store):
 - Dijon Mustard - Trader Joe's - tangy, with turkey
 - Maple Syrup - Aldi - sweet glaze note, small amount
 
+SHEET PAN
 27. Chicken Thighs with Sweet Potatoes, Corn & Broccoli - American - $9.50 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -556,6 +584,7 @@ Enhancements (optional, smaller store):
 - Fresh Lemons - Price Chopper - brightens chicken
 - Hot Sauce - Aldi - adults only
 
+SHAKSHUKA
 28. Egg Shakshuka with Peppers, Tomatoes & Bread - Middle Eastern - $9.66 for 2 nights
 Cuisine: Middle Eastern
 Complexity: Easy
@@ -576,6 +605,7 @@ Enhancements (optional, smaller store):
 - Fresh Parsley - Aldi - fresh, bright
 - Hummus - Trader Joe's - creamy, mild
 
+SHEET PAN
 29. Pork Loin with Quinoa, Broccoli, Carrots & Apples - American - $12.09 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -596,6 +626,7 @@ Enhancements (optional, smaller store):
 - Fresh Sage - Price Chopper - earthy, with pork
 - Dijon Mustard - Trader Joe's - tangy, with pork
 
+TACOS
 30. Lentil & Pinto Bean Tacos with Rice, Salsa & Corn - Mexican - $7.39 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -619,6 +650,7 @@ Enhancements (optional, smaller store):
 
 SET 2 - $20 MAX - 30 MEALS
 
+CURRY
 31. Chicken Curry with Naan, Rice & Broccoli - Indian-inspired - $17.32 for 2 nights
 Cuisine: Indian-inspired
 Complexity: Easy
@@ -639,6 +671,7 @@ Enhancements (optional, smaller store):
 - Fresh Ginger - Asian food store - fresh warmth
 - Fresh Cilantro - Aldi - fresh, bright
 
+GRAIN BOWL
 32. Salmon, Rice & Edamame Bowls - Japanese-inspired - $19.57 for 2 nights
 Cuisine: Japanese-inspired
 Complexity: Easy
@@ -658,6 +691,7 @@ Enhancements (optional, smaller store):
 - Furikake - Asian food store - seaweed crunch
 - Seaweed Snacks - Trader Joe's - salty, kid-friendly crunch
 
+PASTA
 33. Beef Pasta with Tomatoes, Broccoli & Mozzarella - Italian - $17.48 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -678,6 +712,7 @@ Enhancements (optional, smaller store):
 - Grated Parmesan - Trader Joe's - salty finish
 - Fresh Mozzarella Pearls - Price Chopper - soft, mild cheese
 
+STIR-FRY
 34. Shrimp Stir-Fry with Rice & Vegetables - Chinese-inspired - $16.76 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -697,6 +732,7 @@ Enhancements (optional, smaller store):
 - Oyster Sauce - Asian food store - savory depth
 - Green Onions - Aldi - fresh, mild onion
 
+GRAIN BOWL
 35. Chicken Shawarma Bowls with Rice, Cucumber & Yogurt - Middle Eastern - $14.96 for 2 nights
 Cuisine: Middle Eastern
 Complexity: Easy
@@ -718,6 +754,7 @@ Enhancements (optional, smaller store):
 - Pickled Red Onions - Trader Joe's - tangy crunch
 - Fresh Parsley - Aldi - fresh, bright
 
+SHEET PAN
 36. Pork Tenderloin with Sweet Potatoes & Green Beans - American - $15.82 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -738,6 +775,7 @@ Enhancements (optional, smaller store):
 - Fresh Sage - Price Chopper - earthy, with sweet potatoes
 - Apple Butter - Trader Joe's - sweet, kid-friendly
 
+PASTA
 37. Cheese Tortellini with Broccoli, Tomatoes & Mozzarella - Italian - $19.24 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -757,6 +795,7 @@ Enhancements (optional, smaller store):
 - Fresh Spinach - Aldi - wilts into pasta
 - Fresh Basil - Price Chopper - fresh, Italian
 
+STIR-FRY
 38. Beef & Broccoli Stir-Fry with Rice - Chinese-inspired - $16.85 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -776,6 +815,7 @@ Enhancements (optional, smaller store):
 - Toasted Sesame Oil - Asian food store - nutty finish
 - Fresh Ginger - Aldi - fresh warmth
 
+FAJITAS
 39. Chicken Fajitas with Rice, Beans & Peppers - Mexican - $17.03 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -797,6 +837,7 @@ Enhancements (optional, smaller store):
 - Fresh Limes - Aldi - brightens fajitas
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 
+CHILI
 40. Turkey Chili with Rice, Beans & Corn - American / Mexican - $18.19 for 2 nights
 Cuisine: American / Mexican
 Complexity: Medium
@@ -818,6 +859,7 @@ Enhancements (optional, smaller store):
 - Sour Cream - Aldi - cools chili, kid-friendly
 - Fresh Cilantro - Price Chopper - fresh, bright
 
+PASTA
 41. Italian Sausage & Peppers Pasta - Italian - $16.02 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -838,6 +880,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Parmesan cheese - Trader Joe's - salty topping
 
+GRAIN BOWL
 42. Pork Loin Carnitas Bowls - Mexican - $14.59 for 2 nights
 Cuisine: Mexican
 Complexity: Medium
@@ -859,6 +902,7 @@ Enhancements (optional, smaller store):
 - Fresh cilantro - Aldi - fresh herb
 - Pickled jalapenos - Trader Joe's - mild tang for adults
 
+GRAIN BOWL
 43. Salmon, Quinoa & Stir-Fry Vegetable Bowls - Japanese - $19.67 for 2 nights
 Cuisine: Japanese
 Complexity: Easy
@@ -878,6 +922,7 @@ Enhancements (optional, smaller store):
 - Sesame seeds - Asian food store - nutty topping
 - Ginger - Asian food store - fresh aromatic
 
+CURRY
 44. Shrimp & Chickpea Curry - Indian - $18.69 for 2 nights
 Cuisine: Indian
 Complexity: Easy
@@ -898,6 +943,7 @@ Enhancements (optional, smaller store):
 - Fresh cilantro - Aldi - fresh herb
 - Lime - Aldi - bright citrus
 
+SPAGHETTI
 45. Ground Beef & Lentil Bolognese - Italian - $17.55 for 2 nights
 Cuisine: Italian
 Complexity: Medium
@@ -919,6 +965,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Parmesan cheese - Trader Joe's - salty topping
 
+TAGINE
 46. Chicken & Chickpea Tagine with Quinoa - Mediterranean - $15.54 for 2 nights
 Cuisine: Mediterranean
 Complexity: Medium
@@ -940,6 +987,7 @@ Enhancements (optional, smaller store):
 - Lemon - Aldi - bright citrus
 - Fresh parsley - Aldi - fresh herb
 
+STUFFED PEPPERS
 47. Ground Turkey Stuffed Peppers with Rice & Corn - American - $17.34 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -961,6 +1009,7 @@ Enhancements (optional, smaller store):
 - Salsa, Mild - Aldi - mild topping
 - Sour cream - Aldi - cool topping
 
+PASTA
 48. Cheese Tortellini with Peas, Carrots & Cheddar - Italian - $18.16 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -980,6 +1029,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Fresh parsley - Aldi - fresh herb
 
+SHEET PAN
 49. Pork Chops with Quinoa, Apples & Broccoli - American - $16.78 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1000,6 +1050,7 @@ Enhancements (optional, smaller store):
 - Cinnamon - Aldi - warm spice for apples
 - Lemon - Aldi - bright citrus
 
+ENCHILADAS
 50. Rotisserie Chicken Enchiladas with Beans & Corn - Mexican - $17.65 for 2 nights
 Cuisine: Mexican
 Complexity: Medium
@@ -1022,6 +1073,7 @@ Enhancements (optional, smaller store):
 - Sour cream - Aldi - cool topping
 - Fresh cilantro - Aldi - fresh herb
 
+PASTA
 51. Tuna Pasta with Peas, Tomatoes, Broccoli & Mozzarella - Mediterranean - $16.05 for 2 nights
 Cuisine: Mediterranean
 Complexity: Easy
@@ -1043,6 +1095,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Fresh basil - Trader Joe's - fresh herb
 
+BURRITOS
 52. Egg & Sausage Breakfast Burritos with Potatoes & Peppers - American - $18.06 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1064,6 +1117,7 @@ Enhancements (optional, smaller store):
 - Sour cream - Aldi - cool topping
 - Hot sauce - Aldi - heat for adults
 
+LO MEIN
 53. Shrimp Lo Mein with Stir-Fry Vegetables, Carrots & Edamame - Chinese - $17.78 for 2 nights
 Cuisine: Chinese
 Complexity: Easy
@@ -1084,6 +1138,7 @@ Enhancements (optional, smaller store):
 - Sesame oil - Asian food store - nutty finish
 - Ginger - Asian food store - fresh aromatic
 
+MAIN PLATE
 54. Chicken Thighs with Naan, Chickpeas & Cucumber - Middle Eastern - $15.79 for 2 nights
 Cuisine: Middle Eastern
 Complexity: Easy
@@ -1106,6 +1161,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Cumin - Aldi - warm spice
 
+SHEPHERD'S PIE
 55. Ground Beef Shepherd's Pie with Mixed Vegetables - American - $18.62 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -1127,6 +1183,7 @@ Enhancements (optional, smaller store):
 - Garlic - Aldi - fresh aromatic
 - Fresh thyme - Trader Joe's - fresh herb
 
+SHEET PAN
 56. Salmon with Rice, Corn & Green Beans - American - $18.91 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1146,6 +1203,7 @@ Enhancements (optional, smaller store):
 - Butter - Aldi - rich finish
 - Fresh dill - Trader Joe's - fresh herb
 
+STIR-FRY
 57. Pork Tenderloin Stir-Fry with Noodles, Edamame & Peppers - Chinese - $15.53 for 2 nights
 Cuisine: Chinese
 Complexity: Easy
@@ -1167,6 +1225,7 @@ Enhancements (optional, smaller store):
 - Sesame oil - Asian food store - nutty finish
 - Ginger - Asian food store - fresh aromatic
 
+SOUP
 58. Lentil & Sausage Soup with Bread, Carrots & Green Beans - Italian - $16.46 for 2 nights
 Cuisine: Italian
 Complexity: Medium
@@ -1188,6 +1247,7 @@ Enhancements (optional, smaller store):
 - Italian seasoning - Aldi - pantry spice blend
 - Parmesan cheese - Trader Joe's - salty topping
 
+HASH
 59. Ground Turkey & Sweet Potato Hash with Eggs & Peppers - American - $15.56 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1208,6 +1268,7 @@ Enhancements (optional, smaller store):
 - Salsa, Mild - Aldi - mild topping
 - Fresh cilantro - Aldi - fresh herb
 
+CURRY
 60. Chicken Curry with Lentils, Cauliflower & Naan - Indian - $16.01 for 2 nights
 Cuisine: Indian
 Complexity: Easy
@@ -1230,6 +1291,7 @@ Enhancements (optional, smaller store):
 
 SET 3 - $25 MAX - 30 MEALS
 
+SHEET PAN
 61. Salmon with Potatoes & Mixed Vegetables - American - $23.82 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1248,6 +1310,7 @@ Enhancements (optional, smaller store):
 - Fresh Lemons - Aldi - brightens salmon
 - Capers - Trader Joe's - salty, briny, adults
 
+ALFREDO PASTA
 62. Shrimp Alfredo Pasta with Broccoli - Italian, richer option - $22.27 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1268,6 +1331,7 @@ Enhancements (optional, smaller store):
 - Grated Parmesan - Trader Joe's - salty finish
 - Fresh Spinach - Aldi - wilts into pasta
 
+ALFREDO PASTA
 63. Chicken Alfredo Pasta with Broccoli - Italian, richer option - $20.63 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1288,6 +1352,7 @@ Enhancements (optional, smaller store):
 - Fresh Spinach - Aldi - wilts into pasta
 - Italian Seasoning - Trader Joe's - herby, no heat
 
+SHEET PAN
 64. Pork Chops with Apples, Potatoes & Green Beans - American - $20.94 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -1307,6 +1372,7 @@ Enhancements (optional, smaller store):
 - Fresh Sage - Price Chopper - earthy, with pork
 - Maple Syrup - Aldi - sweet glaze note, small amount
 
+BURRITOS
 65. Beef & Bean Burritos with Rice, Cheese & Peppers - Mexican, richer option - $23.69 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -1329,6 +1395,7 @@ Enhancements (optional, smaller store):
 - Fresh Pico de Gallo - Price Chopper - fresh crunch
 - Sour Cream - Aldi - cools burritos, kid-friendly
 
+TACOS
 66. Shrimp Tacos with Rice, Beans & Peppers - Mexican - $22.22 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -1351,6 +1418,7 @@ Enhancements (optional, smaller store):
 - Fresh Cabbage, shredded - Aldi - fresh crunch
 - Fresh Limes - Aldi - brightens shrimp tacos
 
+PASTA
 67. Salmon Pasta with Peas, Broccoli & Mozzarella - Italian - $20.53 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1371,6 +1439,7 @@ Enhancements (optional, smaller store):
 - Fresh Dill - Aldi - fresh, with salmon
 - Fresh Lemons - Aldi - brightens pasta
 
+JAMBALAYA
 68. Chicken & Sausage Jambalaya with Rice & Peppers - Cajun-inspired - $20.75 for 2 nights
 Cuisine: Cajun-inspired
 Complexity: Medium
@@ -1392,6 +1461,7 @@ Enhancements (optional, smaller store):
 - Green Onions - Aldi - fresh, mild onion
 - Hot Sauce - Trader Joe's - adults only
 
+MAC CHEESE
 69. Mac & Cheese with Chicken, Bacon & Broccoli - American, richer option - $21.59 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -1413,6 +1483,7 @@ Enhancements (optional, smaller store):
 - Fresh Chives - Aldi - mild onion
 - Hot Sauce - Trader Joe's - adults only
 
+STIR-FRY
 70. Beef Stir-Fry with Noodles, Peppers & Broccoli - Asian-inspired - $23.04 for 2 nights
 Cuisine: Asian-inspired
 Complexity: Easy
@@ -1433,6 +1504,7 @@ Enhancements (optional, smaller store):
 - Chili Crisp - Asian food store - adults only, crunchy heat
 - Fresh Ginger - Aldi - fresh warmth
 
+GRAIN BOWL
 71. Salmon, Quinoa & Stir-Fry Vegetable Bowls with Edamame - Japanese-inspired - $24.66 for 2 nights
 Cuisine: Japanese-inspired
 Complexity: Easy
@@ -1452,6 +1524,7 @@ Enhancements (optional, smaller store):
 - Toasted Sesame Oil - Asian food store - nutty finish
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+SKILLET
 72. Shrimp & Italian Sausage Skillet with Rice, Peppers & Corn - Cajun - $23.68 for 2 nights
 Cuisine: Cajun
 Complexity: Medium
@@ -1472,6 +1545,7 @@ Enhancements (optional, smaller store):
 - Fresh Lemons - Aldi - brightens the shrimp
 - Hot Sauce - Price Chopper - adults add heat at the table
 
+GREEK BOWL
 73. Mediterranean Ground Beef & Chickpea Bowls with Quinoa, Cucumber & Yogurt - Mediterranean - $19.84 for 2 nights
 Cuisine: Mediterranean
 Complexity: Easy
@@ -1494,6 +1568,7 @@ Enhancements (optional, smaller store):
 - Kalamata Olives - Trader Joe's - briny, Mediterranean
 - Dried Oregano - Aldi - herby, no heat
 
+SHEET PAN
 74. Chicken Thighs with Bacon, Sweet Potatoes, Apples & Green Beans - American - $20.62 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -1515,6 +1590,7 @@ Enhancements (optional, smaller store):
 - Fresh Thyme - Price Chopper - earthy, with chicken
 - Dijon Mustard - Trader Joe's - tangy, with pork and chicken
 
+PASTA
 75. Pork Loin & Italian Sausage Pasta with Tomatoes, Broccoli & Mozzarella - Italian - $22.30 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1536,6 +1612,7 @@ Enhancements (optional, smaller store):
 - Fresh Basil - Aldi - fresh, Italian
 - Garlic Bread - Price Chopper - kid-friendly side
 
+ENCHILADAS
 76. Rotisserie Chicken & Pinto Bean Enchiladas with Rice & Peppers - Mexican - $24.53 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -1559,6 +1636,7 @@ Enhancements (optional, smaller store):
 - Fresh Limes - Aldi - brightens the enchiladas
 - Sour Cream - Price Chopper - cool, kid-friendly topping
 
+CURRY
 77. Chicken, Lentil & Chickpea Curry with Naan, Rice & Cauliflower - Indian-inspired - $21.95 for 2 nights
 Cuisine: Indian-inspired
 Complexity: Medium
@@ -1582,6 +1660,7 @@ Enhancements (optional, smaller store):
 - Garam Masala - Asian food store - warm spice, no heat
 - Canned Coconut Milk - Asian food store - richer, milder curry
 
+CASSEROLE
 78. Tuna Noodle Casserole with Peas, Corn, Broccoli & Cheddar - American - $21.65 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1604,6 +1683,7 @@ Enhancements (optional, smaller store):
 - Fresh Parsley - Aldi - fresh, bright
 - Dijon Mustard - Trader Joe's - tangy, mild depth
 
+BURRITO BOWL
 79. Ground Turkey & Pinto Bean Burrito Bowls with Quinoa, Corn & Peppers - Mexican - $21.53 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -1627,6 +1707,7 @@ Enhancements (optional, smaller store):
 - Fresh Limes - Aldi - brightens the bowls
 - Taco Seasoning - Trader Joe's - mild, kid-friendly
 
+SHEET PAN
 80. Pork Tenderloin with Potatoes, Green Beans & Apples - American - $21.55 for 2 nights
 Cuisine: American
 Complexity: Medium
@@ -1649,6 +1730,7 @@ Enhancements (optional, smaller store):
 - Fresh Sage - Price Chopper - earthy, with apples
 - Apple Butter - Trader Joe's - sweet, kid-friendly
 
+PASTA
 81. Pork Loin Chops with Pasta, Tomatoes, Broccoli & Mozzarella - Italian - $21.92 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1670,6 +1752,7 @@ Enhancements (optional, smaller store):
 - Fresh Basil - Aldi - fresh, Italian
 - Garlic Bread - Price Chopper - kid-friendly side
 
+BURRITOS
 82. Egg, Sausage & Bacon Breakfast Burritos with Potatoes, Peppers & Cheese - Mexican-inspired - $23.47 for 2 nights
 Cuisine: Mexican-inspired
 Complexity: Easy
@@ -1693,6 +1776,7 @@ Enhancements (optional, smaller store):
 - Fresh Avocados - Aldi - creamy burrito filling
 - Hot Sauce - Price Chopper - adults add heat at the table
 
+PASTA
 83. Cheese Tortellini with Italian Sausage, Tomatoes & Green Beans - Italian - $22.08 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1713,6 +1797,7 @@ Enhancements (optional, smaller store):
 - Fresh Basil - Aldi - fresh, Italian
 - Sun-Dried Tomatoes - Trader Joe's - sweet-tart, Italian
 
+SHEET PAN
 84. Salmon with Sweet Potatoes, Green Beans & Corn - American - $23.80 for 2 nights
 Cuisine: American
 Complexity: Easy
@@ -1732,6 +1817,7 @@ Enhancements (optional, smaller store):
 - Fresh Dill - Price Chopper - mild, with salmon
 - Honey - Aldi - sweet glaze note, small amount
 
+FRIED RICE
 85. Shrimp Fried Rice with Eggs, Edamame & Stir-Fry Vegetables - Chinese-inspired - $23.87 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -1752,6 +1838,7 @@ Enhancements (optional, smaller store):
 - Toasted Sesame Oil - Asian food store - nutty finish
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+TACOS
 86. Ground Beef & Pinto Bean Tacos with Salsa, Cheese & Peppers - Mexican - $23.50 for 2 nights
 Cuisine: Mexican
 Complexity: Easy
@@ -1774,6 +1861,7 @@ Enhancements (optional, smaller store):
 - Fresh Limes - Aldi - brightens the tacos
 - Taco Seasoning - Trader Joe's - mild, kid-friendly
 
+STIR-FRY
 87. Pork Loin & Italian Sausage Stir-Fry with Rice, Peppers & Edamame - Chinese-inspired - $21.28 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -1796,6 +1884,7 @@ Enhancements (optional, smaller store):
 - Toasted Sesame Oil - Asian food store - nutty finish
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+ALFREDO PASTA
 88. Rotisserie Chicken Alfredo Pasta with Broccoli, Peas & Bacon - Italian - $24.30 for 2 nights
 Cuisine: Italian
 Complexity: Easy
@@ -1818,6 +1907,7 @@ Enhancements (optional, smaller store):
 - Fresh Spinach - Aldi - wilts into pasta
 - Garlic Bread - Price Chopper - kid-friendly side
 
+STIR-FRY
 89. Ground Beef, Cauliflower & Green Bean Stir-Fry with Rice & Carrots - Chinese-inspired - $22.62 for 2 nights
 Cuisine: Chinese-inspired
 Complexity: Easy
@@ -1839,6 +1929,7 @@ Enhancements (optional, smaller store):
 - Toasted Sesame Oil - Asian food store - nutty finish
 - Fresh Ginger - Aldi - fresh, mild warmth
 
+MAC CHEESE
 90. Mac & Cheese with Ground Beef, Bacon & Peas - American - $22.47 for 2 nights
 Cuisine: American
 Complexity: Easy

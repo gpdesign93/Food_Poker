@@ -9,6 +9,7 @@ var KEY = 'foodpoker.v1';
    reload but clears when the tab (or the installed app) closes. */
 var PANTRY_KEY = 'foodpoker.pantry';
 var HAVE_KEY   = 'foodpoker.costco.have';
+var QTY_KEY    = 'foodpoker.costco.qty';
 
 var EFFORT_LABEL     = ['', '15 minutes', 'Easy', 'Some work', 'A project', 'An event'];
 var INDULGENCE_LABEL = ['', 'Virtuous', 'Balanced', 'Middle', 'Rich', 'Full send'];
@@ -96,6 +97,23 @@ var pantry = {};
    purpose: the staples are the same every trip, so a saved set would go
    stale and quietly drop things from the list. You re-tick instead. */
 var cHave = {};
+
+/* A hand-set quantity for one line of the run. Session-scoped like the
+   on-hand ticks: the arithmetic should go back to being the arithmetic
+   next time, not inherit last trip's "actually grab two". */
+var cQty = {};
+
+function loadQty() {
+  try {
+    var raw = sessionStorage.getItem(QTY_KEY);
+    var p = raw ? JSON.parse(raw) : null;
+    return p && typeof p === 'object' ? p : {};
+  } catch (e) { return {}; }
+}
+
+function saveQty() {
+  try { sessionStorage.setItem(QTY_KEY, JSON.stringify(cQty)); } catch (e) { /* private mode */ }
+}
 
 function loadHave() {
   try {
@@ -743,14 +761,24 @@ function applyPantry() {
    Render — the deck
    ================================================================ */
 
+/* Which deck the Deck tab is showing. In Costco mode the week deck is not
+   what you are planning from, so browsing it there is misleading. */
+function deckPool() {
+  return isCostco() ? costcoMeals().slice() : state.meals.slice();
+}
+
 function deckMatches() {
   var q = $('#bankSearch').value.trim().toLowerCase();
-  var list = state.meals.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+  var list = deckPool().sort(function (a, b) { return a.name.localeCompare(b.name); });
   if (!q) return list;
+  /* Costco meals carry a type and a cuisine where week meals carry chips
+     and a notable list, so search whichever the meal actually has. */
   return list.filter(function (m) {
-    return m.name.toLowerCase().indexOf(q) > -1 ||
-           m.notable.join(' ').toLowerCase().indexOf(q) > -1 ||
-           m.chips.join(' ').toLowerCase().indexOf(q) > -1;
+    var hay = [m.name, m.type, m.cuisine]
+      .concat(m.notable || [], m.chips || [],
+              (m.uses || []).map(function (u) { return u.pack; }))
+      .join(' ').toLowerCase();
+    return hay.indexOf(q) > -1;
   });
 }
 
@@ -758,12 +786,19 @@ function renderBank() {
   var list = deckMatches();
   var cards = state.settings.deckView === 'cards';
 
-  $('#bankCount').textContent = state.meals.length + ' meals in the deck' +
-    (list.length !== state.meals.length ? ' · ' + list.length + ' matching' : '');
+  var total = deckPool().length;
+  $('#bankCount').textContent = total + (isCostco() ? ' Costco meals' : ' meals in the deck') +
+    (list.length !== total ? ' · ' + list.length + ' matching' : '');
 
-  $$('.seg-btn').forEach(function (b) {
+  /* [data-deck], not .seg-btn: the mode toggle shares that class, and the
+     broader selector was stripping its highlight on every deck re-render. */
+  $$('[data-deck]').forEach(function (b) {
     b.classList.toggle('is-on', b.getAttribute('data-deck') === state.settings.deckView);
   });
+
+  /* Writing a meal into the Costco deck would give it no packs, so no cost
+     and no leftovers. The deck there is the dataset, and it is read-only. */
+  $('#addBtn').hidden = isCostco();
 
   var wrap = $('#bankList');
   wrap.className = 'bank-list' + (cards ? ' as-cards' : '');
@@ -779,10 +814,36 @@ function renderBank() {
   });
 }
 
+/* The dataset's own facts, in the order you would scan them: type, name,
+   then what it costs and how long it takes. Tapping opens the detail
+   sheet rather than an editor, because none of it is yours to change. */
+function costcoDeckRow(meal) {
+  var row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'bank-row';
+  var rating = ratingOf(meal);
+  row.innerHTML =
+    '<span class="bank-dot" style="background:' + healthColor(meal.health) + '"></span>' +
+    '<span class="bank-main">' +
+      '<span class="bank-type">' + esc(meal.type || meal.cuisine || '') + '</span>' +
+      '<span class="bank-name">' + esc(meal.name) + '</span>' +
+      '<span class="bank-meta">' + esc(meal.cuisine || '') +
+        (meal.prepMinutes ? ' · ' + meal.prepMinutes + ' min' : '') +
+        ' · $' + meal.price.toFixed(2) + '</span>' +
+    '</span>' +
+    (rating ? '<span class="bank-stars">' + starRow(rating) + '</span>' : '');
+  row.addEventListener('click', function () { openMealSheet(meal, null); });
+  return row;
+}
+
 function deckCard(meal) {
   var slotEl = document.createElement('div');
   slotEl.className = 'slot';
   slotEl.appendChild(cardEl(meal, meal.dateNight));
+
+  /* A Costco card is already its own button into the detail sheet, and
+     there is nothing on it to edit, so it gets no tools row. */
+  if (meal.costco) return slotEl;
 
   var tools = document.createElement('div');
   tools.className = 'slot-tools';
@@ -794,6 +855,7 @@ function deckCard(meal) {
 }
 
 function deckRow(meal) {
+  if (meal.costco) return costcoDeckRow(meal);
   var have = haveCount(meal);
   var row = document.createElement('button');
   row.type = 'button';
@@ -922,6 +984,13 @@ function costcoListData() {
     var p = idx.packs[row.id] || { id: row.id };
     row.zone = costcoZone(p);
     row.have = !!cHave[row.id];
+    /* The computed quantity is the whole-pack arithmetic; an override
+       replaces it and the line price follows it proportionally, which is
+       right for a per-pack price and for a by-weight one alike. */
+    row.calcQty = row.qty;
+    row.unit = row.qty ? row.price / row.qty : row.price;
+    if (cQty[row.id] != null) row.qty = cQty[row.id];
+    row.price = +(row.unit * row.qty).toFixed(2);
   });
   gl.costco.sort(function (x, y) {
     return x.zone.localeCompare(y.zone) || x.name.localeCompare(y.name);
@@ -929,6 +998,10 @@ function costcoListData() {
   gl.enhancements.forEach(function (row, i) {
     row.key = 'x' + i + ':' + String(row.name).toLowerCase();
     row.have = !!cHave[row.key];
+    row.calcQty = row.qty = 1;
+    row.unit = row.price;
+    if (cQty[row.key] != null) row.qty = cQty[row.key];
+    row.price = +(row.unit * row.qty).toFixed(2);
   });
   return gl;
 }
@@ -969,33 +1042,59 @@ function renderCostcoList() {
     wrap.appendChild(h);
   }
 
-  function row(r, storeNote) {
-    var label = document.createElement('label');
-    label.className = 'shop-item' + (r.have ? ' is-have' : '');
-    var qty = r.qty > 1 ? r.qty + ' &times; ' : '';
-    var price = r.price ? '$' + r.price.toFixed(2) : (r.alreadyInCart ? 'already in the cart' : '');
-    label.innerHTML =
-      '<input type="checkbox"' + (r.have ? ' checked' : '') +
-        ' aria-label="Already have ' + esc(r.name) + '">' +
-      '<span class="box">&#10003;</span>' +
+  /* A shopping list is read at arm's length in a warehouse aisle, so the
+     line is only what you need there: what it is, how many, what it costs.
+     Which meals wanted it is on the cards; carrying it here made every row
+     three lines deep. The by-weight note survives as a tooltip rather than
+     a fourth line. */
+  function row(r) {
+    var k = r.id || r.key;
+    var item = document.createElement('div');
+    item.className = 'shop-item' + (r.have ? ' is-have' : '');
+
+    var price = r.price ? '$' + r.price.toFixed(2)
+                        : (r.alreadyInCart ? 'in the cart' : '');
+
+    item.innerHTML =
+      '<label class="shop-tick">' +
+        '<input type="checkbox"' + (r.have ? ' checked' : '') +
+          ' aria-label="Already have ' + esc(r.name) + '">' +
+        '<span class="box">&#10003;</span>' +
+      '</label>' +
       '<span class="shop-body">' +
-        '<span class="shop-name">' + qty + esc(r.name) +
-          (r.size ? ' <span class="shop-size">' + esc(r.size) + '</span>' : '') + '</span>' +
-        '<span class="shop-for">' + esc(storeNote ||
-          (r.forMeals || []).join(' · ')) + '</span>' +
-        (r.loose ? '<span class="shop-note">priced by the ' +
-          (String(r.unitPrice || '').indexOf('cup') > -1 ? 'cup' : 'pound') +
-          ', not the pack</span>' : '') +
+        '<span class="shop-name">' + esc(r.name) + '</span>' +
+        (r.size ? '<span class="shop-size">' + esc(r.size) + '</span>' : '') +
+      '</span>' +
+      '<span class="qty" role="group" aria-label="Quantity of ' + esc(r.name) + '">' +
+        '<button type="button" class="qty-btn" data-q="-1" aria-label="One fewer">&minus;</button>' +
+        '<span class="qty-n' + (r.qty !== r.calcQty ? ' is-set' : '') + '">' + r.qty + '</span>' +
+        '<button type="button" class="qty-btn" data-q="1" aria-label="One more">+</button>' +
       '</span>' +
       '<span class="shop-price">' + price + '</span>';
-    $('input', label).addEventListener('change', function (e) {
-      var k = r.id || r.key;
+
+    if (r.loose) {
+      item.title = 'Priced by the ' +
+        (String(r.unitPrice || '').indexOf('cup') > -1 ? 'cup' : 'pound') + ', not the pack';
+    }
+
+    $('input', item).addEventListener('change', function (e) {
       if (e.target.checked) cHave[k] = true; else delete cHave[k];
       saveHave();
       renderCostcoList();
       renderTrip();
     });
-    wrap.appendChild(label);
+
+    $$('.qty-btn', item).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = Math.max(1, Math.min(99, r.qty + (+b.getAttribute('data-q'))));
+        if (next === r.calcQty) delete cQty[k]; else cQty[k] = next;
+        saveQty();
+        renderCostcoList();
+        renderTrip();
+      });
+    });
+
+    wrap.appendChild(item);
   }
 
   var zone = '';
@@ -1006,17 +1105,15 @@ function renderCostcoList() {
 
   if (gl.enhancements.length) {
     section('Worth a detour', 'the extras you ticked on the cards');
-    gl.enhancements.forEach(function (r) {
-      row(r, (r.store ? r.store + ' · ' : '') + 'for ' + r.forMeal);
-    });
+    gl.enhancements.forEach(function (r) { row(r); });
   }
 
   if (gl.staples && gl.staples.length) {
     section('Also needs');
     gl.staples.forEach(function (s) {
-      row({ name: s.name, key: 's:' + s.name.toLowerCase(),
-            have: !!cHave['s:' + s.name.toLowerCase()],
-            forMeals: s.forMeals, price: 0 });
+      var k = 's:' + s.name.toLowerCase();
+      row({ name: s.name, key: k, have: !!cHave[k],
+            qty: cQty[k] != null ? cQty[k] : 1, calcQty: 1, unit: 0, price: 0 });
     });
   }
 }
@@ -1322,6 +1419,7 @@ function applyMode() {
   });
   document.body.classList.toggle('is-costco', on);
   $('#listTitle').textContent = on ? 'The run' : 'Shopping list';
+  $('#modeMark').hidden = !on;
 }
 
 function setMode(mode) {
@@ -1330,6 +1428,7 @@ function setMode(mode) {
   save();
   applyMode();
   renderHand(false);
+  renderBank();          /* the Deck tab shows whichever deck is in play */
   renderList();
   renderTrip();
   if (mode === 'costco') cRulesText(); else hint(summaryText());
@@ -1345,6 +1444,7 @@ function init() {
   state = load();
   pantry = loadPantry();
   cHave = loadHave();
+  cQty = loadQty();
   /* Persist straight away: a first run gets stable meal ids, and any
      migration done in load() is written down rather than redone next time. */
   save();
@@ -1500,7 +1600,7 @@ function init() {
 
   $('#copyListBtn').addEventListener('click', copyList);
   $('#uncheckBtn').addEventListener('click', function () {
-    if (isCostco()) { cHave = {}; saveHave(); renderTrip(); }
+    if (isCostco()) { cHave = {}; cQty = {}; saveHave(); saveQty(); renderTrip(); }
     else { state.checked = {}; save(); }
     renderList();
   });
@@ -1777,6 +1877,9 @@ function costcoCardEl(meal) {
           '<span class="health-dot" style="background:' + healthColor(meal.health) + '" ' +
             'title="Health score">' + meal.health + '</span>' +
         '</div>' +
+        /* The type leads, because at a glance "SHEET PAN" tells you more
+           about tonight than the first three words of a long dish name. */
+        (meal.type ? '<div class="card-type">' + esc(meal.type) + '</div>' : '') +
         '<div class="' + nameClass(meal.name) + '">' + esc(meal.name) + '</div>' +
         '<div class="card-costs">' +
           '<span class="cost-nights">' + nights + ' nights</span>' +
@@ -1788,7 +1891,7 @@ function costcoCardEl(meal) {
           '</button>' +
         '</div>' +
         '<div class="card-foot">' +
-          '<span class="stars' + (rating ? '' : ' unrated') + '">' + starRow(rating) + '</span>' +
+          (rating ? '<span class="stars">' + starRow(rating) + '</span>' : '<span></span>') +
           '<span class="flip-hint">details &#8963;</span>' +
         '</div>' +
       '</div>' +
@@ -1865,6 +1968,8 @@ function openMealSheet(meal, cardEl) {
   var nights = meal.nights != null ? meal.nights : 2;
 
   $('#mealSheetTitle').textContent = meal.name;
+  var mk = $('#mealSheetType');
+  if (mk) { mk.textContent = meal.type || ''; mk.hidden = !meal.type; }
   $('#mealChips').innerHTML =
     (meal.cuisine ? '<span class="chip">' + esc(meal.cuisine) + '</span>' : '') +
     '<span class="chip">' + nights + ' nights</span>' +
@@ -2030,6 +2135,9 @@ function tripSplit() {
     var p = idx.packs[id] || {};
     var line = typeof p.price === 'number' ? p.price * need[id]
              : CostcoEngine.soldLoose(idx, id) ? looseLine(ids, idx, id) : 0;
+    /* A hand-set quantity is the quantity: the bar has to agree with the
+       list, or the total stops matching what you will actually pay. */
+    if (cQty[id] != null && need[id]) line = line / need[id] * cQty[id];
     if (cHave[id]) { have += line; return; }
     register += line;
   });

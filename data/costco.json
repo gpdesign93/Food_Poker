@@ -681,6 +681,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "GRAIN BOWL",
       "price": 12.63,
       "uses": [
         {
@@ -769,6 +770,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "FRIED RICE",
       "price": 8.82,
       "uses": [
         {
@@ -843,6 +845,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "GREEK BOWL",
       "price": 12.6,
       "uses": [
         {
@@ -924,6 +927,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "TACOS",
       "price": 13.64,
       "uses": [
         {
@@ -1005,6 +1009,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "CURRY",
       "price": 6.65,
       "uses": [
         {
@@ -1093,6 +1098,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "GRAIN BOWL",
       "price": 13.33,
       "uses": [
         {
@@ -1174,6 +1180,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SHEET PAN",
       "price": 10.74,
       "uses": [
         {
@@ -1248,6 +1255,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "QUESADILLAS",
       "price": 9.72,
       "uses": [
         {
@@ -1329,6 +1337,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "BREAKFAST",
       "price": 11.12,
       "uses": [
         {
@@ -1410,6 +1419,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SOUP",
       "price": 13.77,
       "uses": [
         {
@@ -1505,6 +1515,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "CURRY",
       "price": 11.15,
       "uses": [
         {
@@ -1593,6 +1604,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "STIR-FRY",
       "price": 10.5,
       "uses": [
         {
@@ -1667,6 +1679,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "ENCHILADAS",
       "price": 14.27,
       "uses": [
         {
@@ -1762,6 +1775,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "PASTA",
       "price": 11.23,
       "uses": [
         {
@@ -1843,6 +1857,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "PASTA SALAD",
       "price": 11.36,
       "uses": [
         {
@@ -1931,6 +1946,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "TAGINE",
       "price": 11.04,
       "uses": [
         {
@@ -2019,6 +2035,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "TACOS",
       "price": 11.81,
       "uses": [
         {
@@ -2101,6 +2118,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SPAGHETTI",
       "price": 8.57,
       "uses": [
         {
@@ -2189,6 +2207,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SHEET PAN",
       "price": 11.25,
       "uses": [
         {
@@ -2270,6 +2289,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "BURRITOS",
       "price": 9.87,
       "uses": [
         {
@@ -2358,6 +2378,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "FRIED RICE",
       "price": 11.38,
       "uses": [
         {
@@ -2439,6 +2460,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "FRIED RICE",
       "price": 9.99,
       "uses": [
         {
@@ -2520,6 +2542,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "PASTA",
       "price": 8.36,
       "uses": [
         {
@@ -2601,6 +2624,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "GRAIN BOWL",
       "price": 10.25,
       "uses": [
         {
@@ -2682,6 +2706,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "QUESADILLAS",
       "price": 11.83,
       "uses": [
         {
@@ -2763,6 +2788,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "HASH",
       "price": 12.12,
       "uses": [
         {
@@ -2845,6 +2871,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SHEET PAN",
       "price": 9.5,
       "uses": [
         {
@@ -2919,6 +2946,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SHAKSHUKA",
       "price": 9.66,
       "uses": [
         {
@@ -3001,6 +3029,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "SHEET PAN",
       "price": 12.09,
       "uses": [
         {
@@ -3082,6 +3111,7 @@
       "nights": 2,
       "priceTier": 1,
       "tierCap": 15,
+      "type": "TACOS",
       "price": 7.39,
       "uses": [
         {
@@ -3170,6 +3200,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "CURRY",
       "price": 17.32,
       "uses": [
         {
@@ -3251,6 +3282,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "GRAIN BOWL",
       "price": 19.57,
       "uses": [
         {
@@ -3325,6 +3357,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "PASTA",
       "price": 17.48,
       "uses": [
         {
@@ -3406,6 +3439,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "STIR-FRY",
       "price": 16.76,
       "uses": [
         {
@@ -3481,6 +3515,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "GRAIN BOWL",
       "price": 14.96,
       "uses": [
         {
@@ -3569,6 +3604,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SHEET PAN",
       "price": 15.82,
       "uses": [
         {
@@ -3652,6 +3688,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "PASTA",
       "price": 19.24,
       "uses": [
         {
@@ -3726,6 +3763,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "STIR-FRY",
       "price": 16.85,
       "uses": [
         {
@@ -3800,6 +3838,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "FAJITAS",
       "price": 17.03,
       "uses": [
         {
@@ -3889,6 +3928,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "CHILI",
       "price": 18.19,
       "uses": [
         {
@@ -3979,6 +4019,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "PASTA",
       "price": 16.02,
       "uses": [
         {
@@ -4062,6 +4103,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "GRAIN BOWL",
       "price": 14.59,
       "uses": [
         {
@@ -4150,6 +4192,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "GRAIN BOWL",
       "price": 19.67,
       "uses": [
         {
@@ -4224,6 +4267,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "CURRY",
       "price": 18.69,
       "uses": [
         {
@@ -4305,6 +4349,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SPAGHETTI",
       "price": 17.55,
       "uses": [
         {
@@ -4393,6 +4438,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "TAGINE",
       "price": 15.54,
       "uses": [
         {
@@ -4481,6 +4527,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "STUFFED PEPPERS",
       "price": 17.34,
       "uses": [
         {
@@ -4570,6 +4617,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "PASTA",
       "price": 18.16,
       "uses": [
         {
@@ -4644,6 +4692,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SHEET PAN",
       "price": 16.78,
       "uses": [
         {
@@ -4726,6 +4775,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "ENCHILADAS",
       "price": 17.65,
       "uses": [
         {
@@ -4822,6 +4872,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "PASTA",
       "price": 16.05,
       "uses": [
         {
@@ -4910,6 +4961,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "BURRITOS",
       "price": 18.06,
       "uses": [
         {
@@ -5000,6 +5052,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "LO MEIN",
       "price": 17.78,
       "uses": [
         {
@@ -5081,6 +5134,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "MAIN PLATE",
       "price": 15.79,
       "uses": [
         {
@@ -5176,6 +5230,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SHEPHERD'S PIE",
       "price": 18.62,
       "uses": [
         {
@@ -5264,6 +5319,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SHEET PAN",
       "price": 18.91,
       "uses": [
         {
@@ -5338,6 +5394,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "STIR-FRY",
       "price": 15.53,
       "uses": [
         {
@@ -5428,6 +5485,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "SOUP",
       "price": 16.46,
       "uses": [
         {
@@ -5517,6 +5575,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "HASH",
       "price": 15.56,
       "uses": [
         {
@@ -5599,6 +5658,7 @@
       "nights": 2,
       "priceTier": 2,
       "tierCap": 20,
+      "type": "CURRY",
       "price": 16.01,
       "uses": [
         {
@@ -5680,6 +5740,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SHEET PAN",
       "price": 23.82,
       "uses": [
         {
@@ -5748,6 +5809,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "ALFREDO PASTA",
       "price": 22.27,
       "uses": [
         {
@@ -5830,6 +5892,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "ALFREDO PASTA",
       "price": 20.63,
       "uses": [
         {
@@ -5911,6 +5974,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SHEET PAN",
       "price": 20.94,
       "uses": [
         {
@@ -5986,6 +6050,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "BURRITOS",
       "price": 23.69,
       "uses": [
         {
@@ -6076,6 +6141,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "TACOS",
       "price": 22.22,
       "uses": [
         {
@@ -6165,6 +6231,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "PASTA",
       "price": 20.53,
       "uses": [
         {
@@ -6246,6 +6313,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "JAMBALAYA",
       "price": 20.75,
       "uses": [
         {
@@ -6336,6 +6404,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "MAC CHEESE",
       "price": 21.59,
       "uses": [
         {
@@ -6424,6 +6493,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "STIR-FRY",
       "price": 23.04,
       "uses": [
         {
@@ -6507,6 +6577,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "GRAIN BOWL",
       "price": 24.66,
       "uses": [
         {
@@ -6582,6 +6653,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SKILLET",
       "price": 23.68,
       "uses": [
         {
@@ -6665,6 +6737,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "GREEK BOWL",
       "price": 19.84,
       "uses": [
         {
@@ -6760,6 +6833,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SHEET PAN",
       "price": 20.62,
       "uses": [
         {
@@ -6848,6 +6922,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "PASTA",
       "price": 22.3,
       "uses": [
         {
@@ -6937,6 +7012,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "ENCHILADAS",
       "price": 24.53,
       "uses": [
         {
@@ -7040,6 +7116,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "CURRY",
       "price": 21.95,
       "uses": [
         {
@@ -7142,6 +7219,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "CASSEROLE",
       "price": 21.65,
       "uses": [
         {
@@ -7238,6 +7316,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "BURRITO BOWL",
       "price": 21.53,
       "uses": [
         {
@@ -7335,6 +7414,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SHEET PAN",
       "price": 21.55,
       "uses": [
         {
@@ -7432,6 +7512,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "PASTA",
       "price": 21.92,
       "uses": [
         {
@@ -7521,6 +7602,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "BURRITOS",
       "price": 23.47,
       "uses": [
         {
@@ -7625,6 +7707,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "PASTA",
       "price": 22.08,
       "uses": [
         {
@@ -7707,6 +7790,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "SHEET PAN",
       "price": 23.8,
       "uses": [
         {
@@ -7782,6 +7866,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "FRIED RICE",
       "price": 23.87,
       "uses": [
         {
@@ -7863,6 +7948,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "TACOS",
       "price": 23.5,
       "uses": [
         {
@@ -7953,6 +8039,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "STIR-FRY",
       "price": 21.28,
       "uses": [
         {
@@ -8050,6 +8137,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "ALFREDO PASTA",
       "price": 24.3,
       "uses": [
         {
@@ -8145,6 +8233,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "STIR-FRY",
       "price": 22.62,
       "uses": [
         {
@@ -8235,6 +8324,7 @@
       "nights": 2,
       "priceTier": 3,
       "tierCap": 25,
+      "type": "MAC CHEESE",
       "price": 22.47,
       "uses": [
         {

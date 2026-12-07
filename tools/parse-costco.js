@@ -34,14 +34,29 @@ const matchPack = (text) => names.find((n) => text.startsWith(n + ',') || text =
 /* ---------- 2. meals ------------------------------------------------------ */
 const meals = [];
 let cur = null, section = null, tier = null, inSupplies = false, inEnh = false;
+/* The type header sits on its own line ABOVE the numbered title, so it has
+   to be carried forward rather than read out of the title line. Anything
+   short, upper-case and outside a block is one. */
+let pendingType = null;
 
 const flush = () => { if (cur) meals.push(cur); cur = null; };
 
 for (const raw of lines) {
   const l = raw.trim();
 
+  /* A blank line is the only thing separating meals, so it is what closes
+     the supplies and enhancement blocks. Without this the type header,
+     which sits above the next title, is still read as inside the previous
+     meal's enhancements and never seen. */
+  if (!l) { inSupplies = inEnh = false; continue; }
+
   const set = l.match(/^SET (\d) - \$(\d+) MAX/);
   if (set) { tier = +set[1]; section = +set[2]; continue; }
+
+  if (/^[A-Z][A-Z'& -]{1,22}$/.test(l) && !/^SET /.test(l) && !inSupplies && !inEnh) {
+    pendingType = l;
+    continue;
+  }
 
   const head = l.match(/^(\d+)\. (.+) - (.+) - \$([\d.]+) for 2 nights$/);
   if (head) {
@@ -51,10 +66,12 @@ for (const raw of lines) {
       id: null, number: +head[1], name: head[2].trim(),
       costco: true, nights: 2,
       priceTier: tier, tierCap: section,
+      type: pendingType || null,
       price: +head[4],
       uses: [], mixins: [], alsoNeeds: []
     };
     cur.id = slug(cur.name);
+    pendingType = null;
     continue;
   }
   if (!cur) continue;
