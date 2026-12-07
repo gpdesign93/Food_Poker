@@ -1703,7 +1703,10 @@ function init() {
     b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
   });
 
-  $('#cRulesOpen').addEventListener('click', function () { openSheet($('#costcoSheet')); });
+  $('#cRulesOpen').addEventListener('click', function () {
+    renderMeatChips();
+    openSheet($('#costcoSheet'));
+  });
 
   $('#tripToggle').addEventListener('click', function () { toggleTripPanel(); });
   $('#trayToggle').addEventListener('click', function () { toggleTray(); });
@@ -1890,6 +1893,40 @@ function mealMeats(meal) {
   return out;
 }
 
+/* Every meat the dataset knows about, alphabetical, because this list is
+   read while looking in a freezer rather than at a budget. */
+function meatPacks() {
+  var idx = costcoIndex();
+  if (!idx) return [];
+  return (idx.data.packs || [])
+    .filter(function (p) { return MEAT_PACK.test(p.id); })
+    .sort(function (x, y) { return x.name.localeCompare(y.name); });
+}
+
+/* Chip labels, not new names: the full pack names run to five words and
+   wrapped two to a row. The trip and the cards still say the pack name
+   in full, because that is what is on the label in the warehouse. */
+var MEAT_SHORT = {
+  'boneless-skinless-chicken-thighs': 'Chicken Thighs',
+  'pork-loin-top-loin-chops-boneless': 'Pork Chops',
+  'pork-loin-boneless': 'Pork Loin',
+  'frozen-salmon-fillets': 'Salmon',
+  'frozen-shrimp-raw': 'Shrimp',
+  'ground-beef-85-lean': 'Ground Beef',
+  'ground-turkey-93-lean': 'Ground Turkey',
+  'italian-sausage-mild': 'Italian Sausage',
+  'canned-tuna': 'Tuna'
+};
+
+function shortMeat(pack) { return MEAT_SHORT[pack.id] || pack.name; }
+
+/* On-hand meats live in the same session store the shopping trip reads,
+   so one tap both steers the deal and strikes the line off the trip. */
+function meatOnHand() {
+  return meatPacks().filter(function (p) { return !!cHave[p.id]; })
+                    .map(function (p) { return p.id; });
+}
+
 function handMeats(meals) {
   var seen = {};
   meals.forEach(function (m) { mealMeats(m).forEach(function (p) { seen[p] = 1; }); });
@@ -1921,6 +1958,7 @@ function costcoOpts(idx) {
   return {
     meatBudget: state.settings.meats,
     count: state.settings.count,
+    owned: meatOnHand(),
     meatSet: {}, meatCount: 0,
     history: state.history, idx: idx, soFar: []
   };
@@ -1944,10 +1982,18 @@ function withinBudget(used, o) {
 
 /* Recomputed before each draw, because what counts as a free meat depends
    on what the hand has already bought. */
+/* meatSet is everything that costs nothing more to use - owned already,
+   or bought earlier in this hand. meatCount is only what this trip is
+   buying, so a freezer full of chicken does not eat the budget. */
 function setMeatState(o) {
   o.meatSet = {};
-  handMeats(o.soFar).forEach(function (p) { o.meatSet[p] = 1; });
-  o.meatCount = Object.keys(o.meatSet).length;
+  o.owned.forEach(function (p) { o.meatSet[p] = 1; });
+  var bought = 0;
+  handMeats(o.soFar).forEach(function (p) {
+    if (!o.meatSet[p]) bought++;
+    o.meatSet[p] = 1;
+  });
+  o.meatCount = bought;
 }
 
 /* The odds, card by card.
@@ -2578,11 +2624,44 @@ function cHint(msg) {
     (s.meats === 1 ? ' meat' : ' meats') + ' · tap a card for the detail');
 }
 
+function renderMeatChips() {
+  var wrap = $('#meatChips');
+  if (!wrap) return;
+  var packs = meatPacks();
+  wrap.innerHTML = '';
+
+  packs.forEach(function (p) {
+    var on = !!cHave[p.id];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pchip' + (on ? ' on' : '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = esc(shortMeat(p)) +
+      (typeof p.price === 'number'
+        ? '<span class="pchip-x">$' + Math.round(p.price) + '</span>'
+        : '<span class="pchip-x">by wt</span>');
+    b.addEventListener('click', function () {
+      if (cHave[p.id]) delete cHave[p.id]; else cHave[p.id] = true;
+      saveHave();
+      renderMeatChips();
+      cRulesText();
+      renderList();
+      renderTrip();
+    });
+    wrap.appendChild(b);
+  });
+
+  var have = meatOnHand().length;
+  $('#cFreezerVal').textContent = have ? have + ' of ' + packs.length : 'None';
+}
+
 function cRulesText() {
   var s = state.settings;
   $('#cRulesVal').textContent = (s.count * 2) + ' of 14 dinners';
+  var have = meatOnHand().length;
   $('#cRulesSummary').textContent = s.count + ' meals · ' + s.meats +
-    (s.meats === 1 ? ' meat' : ' meats');
+    (s.meats === 1 ? ' meat' : ' meats') +
+    (have ? ' · ' + have + ' on hand' : '');
   $('#cCountVal').textContent = s.count + ' · ' + (s.count * 2) + ' dinners';
 }
 

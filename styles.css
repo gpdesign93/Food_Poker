@@ -1449,3 +1449,20 @@ body.is-costco #view-list { padding-bottom: 96px; }
   background: var(--line);
 }
 .bank-list > .deck-head:first-child { margin-top: 2px; }
+
+/* ---- the meats you already have ---- */
+.meat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+.meat-chips .pchip {
+  font-size: 12px;
+  gap: 5px;
+}
+.pchip-x {
+  font-variant-numeric: tabular-nums;
+  font-size: .85em;
+  opacity: .62;
+}
