@@ -1378,3 +1378,74 @@ body.is-costco .mode-seg .seg-btn.is-on {
   font-size: .76rem; line-height: 1.45;
   color: var(--ink-faint);
 }
+
+/* ================================================================
+   The shopping tray, and the deck's controls
+   ================================================================ */
+
+/* The tray is the trip bar's twin, so it inherits .trip and only says
+   where it sits: the list view scrolls under it the same way. */
+.trip.tray { position: fixed; left: 0; right: 0; }
+body.is-costco #view-list { padding-bottom: 96px; }
+
+/* ---- filter / group / sort ---- */
+.deck-controls {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.dc {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+}
+.dc > span {
+  display: block;
+  font-family: var(--cond);
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 3px;
+}
+.dc select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 26px 0 10px;
+  border-radius: var(--r-sm);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  /* the chevron is drawn rather than loaded, so it follows the theme */
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 13px center, right 8px center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.dc select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---- a group heading in the deck ---- */
+.deck-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 6px;
+  font-family: var(--cond);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent-hi);
+}
+.deck-head::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+.bank-list > .deck-head:first-child { margin-top: 2px; }

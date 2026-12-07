@@ -141,6 +141,20 @@
   <div class="bank-tools">
     <input type="search" id="bankSearch" class="search" placeholder="Search the deck" aria-label="Search meals">
   </div>
+  <div class="deck-controls">
+    <label class="dc">
+      <span>Group</span>
+      <select id="deckGroup"></select>
+    </label>
+    <label class="dc">
+      <span>Sort</span>
+      <select id="deckSort"></select>
+    </label>
+    <label class="dc">
+      <span>Show</span>
+      <select id="deckFilter"></select>
+    </label>
+  </div>
   <div class="bank-sub">
     <p class="bank-count" id="bankCount"></p>
     <div class="seg" role="group" aria-label="Deck layout">
@@ -165,6 +179,24 @@
     <button id="copyListBtn" class="pill-btn">Copy list</button>
     <button id="uncheckBtn" class="pill-btn">Uncheck all</button>
   </div>
+
+  <section class="trip tray" id="shopTray" hidden>
+    <button type="button" class="trip-toggle" id="trayToggle" aria-expanded="false"
+            aria-controls="trayPanel" aria-label="Show the trip broken down by section">
+      <span class="trip-chev" id="trayChev" aria-hidden="true">&#8963;</span>
+      <span class="trip-top">
+        <span class="trip-stat">
+          <span class="trip-fig"><b id="trayLeft">0</b> to grab</span>
+          <span class="trip-sub" id="trayOf">of 0 items</span>
+        </span>
+        <span class="trip-stat is-right">
+          <span class="trip-fig"><b id="trayCost">$0</b></span>
+          <span class="trip-sub" id="trayNote">estimated</span>
+        </span>
+      </span>
+    </button>
+    <div class="trip-panel" id="trayPanel" hidden></div>
+  </section>
 </main>
 
 <footer class="credit">vibe coded by <em>Grayson &ndash; Creative</em></footer>

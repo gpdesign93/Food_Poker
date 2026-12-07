@@ -88,7 +88,8 @@ var DEFAULT_SETTINGS = {
   /* Costco haul: five cards at two nights each covers ten of
      fourteen, and the target is a cold-start register figure — it falls
      a long way once the staples are ticked as already in the kitchen. */
-  mode: 'week', meats: 3, price: 45, efficiency: 50, tripTarget: 160
+  mode: 'week', meats: 3,
+  deckGroup: 'type', deckSort: 'name', deckFilter: 'all', price: 45, efficiency: 50, tripTarget: 160
 };
 
 var pantry = {};
@@ -768,9 +769,102 @@ function deckPool() {
   return isCostco() ? costcoMeals().slice() : state.meals.slice();
 }
 
+/* The deck is 90 meals in Costco mode, which is a wall without a way to
+   cut it. Options differ by deck because the two carry different facts:
+   a week meal has no type, cuisine or price, and a Costco meal has no
+   date-night flag. */
+var DECK_OPTS = {
+  costco: {
+    group: [['type', 'Category'], ['cuisine', 'Cuisine'], ['price', 'Price'],
+            ['meat', 'Meat'], ['none', 'Nothing']],
+    sort:  [['name', 'Name'], ['priceUp', 'Cheapest first'], ['priceDown', 'Dearest first'],
+            ['prep', 'Quickest first'], ['health', 'Healthiest first']],
+    filter:[['all', 'Everything'], ['t1', 'Under $15'], ['t2', '$15-20'], ['t3', 'Over $20'],
+            ['meatless', 'Meatless'], ['freezes', 'Freezes well'], ['quick', '20 min or less']]
+  },
+  week: {
+    group: [['none', 'Nothing'], ['effort', 'Effort'], ['rating', 'Rating']],
+    sort:  [['name', 'Name'], ['rating', 'Best rated'], ['health', 'Healthiest first']],
+    filter:[['all', 'Everything'], ['date', 'Date night'], ['quick', 'Quick ones']]
+  }
+};
+
+function deckOpts() { return DECK_OPTS[isCostco() ? 'costco' : 'week']; }
+
+/* A setting that means nothing in the deck you are looking at falls back
+   to that deck's first option rather than silently matching nothing. */
+function deckSetting(kind) {
+  var want = state.settings['deck' + kind.charAt(0).toUpperCase() + kind.slice(1)];
+  var opts = deckOpts()[kind];
+  return opts.some(function (o) { return o[0] === want; }) ? want : opts[0][0];
+}
+
+function deckFilterFn(meal) {
+  switch (deckSetting('filter')) {
+    case 't1': return tierOf(meal) === 1;
+    case 't2': return tierOf(meal) === 2;
+    case 't3': return tierOf(meal) === 3;
+    case 'meatless': return mealMeats(meal).length === 0;
+    case 'freezes': return meal.freezes === 'yes';
+    case 'quick': return (meal.prepMinutes || 99) <= 20 || meal.effort <= 2;
+    case 'date': return !!meal.dateNight;
+    default: return true;
+  }
+}
+
+function deckSortFn(a, b) {
+  switch (deckSetting('sort')) {
+    case 'priceUp':   return a.price - b.price || a.name.localeCompare(b.name);
+    case 'priceDown': return b.price - a.price || a.name.localeCompare(b.name);
+    case 'prep':      return (a.prepMinutes || 99) - (b.prepMinutes || 99) ||
+                             a.name.localeCompare(b.name);
+    case 'health':    return b.health - a.health || a.name.localeCompare(b.name);
+    case 'rating':    return ratingOf(b) - ratingOf(a) || a.name.localeCompare(b.name);
+    default:          return a.name.localeCompare(b.name);
+  }
+}
+
+/* Grouping has to drive the sort as well as the headings, or the groups
+   fragment: sorted by name, the deck emitted a fresh heading every time
+   the category happened to change - 77 of them across 30 categories.
+   Price, effort and rating sort by their own order rather than by the
+   label, so $ comes before $$ and five stars before one. */
+function deckGroupKey(meal) {
+  switch (deckSetting('group')) {
+    case 'price':  return String(tierOf(meal));
+    case 'effort': return String(meal.effort);
+    case 'rating': return String(9 - ratingOf(meal));
+    default:       return String(deckGroupOf(meal) || '').toLowerCase();
+  }
+}
+
+function deckGroupOf(meal) {
+  var idx = costcoIndex();
+  switch (deckSetting('group')) {
+    case 'type':    return meal.type || 'Other';
+    case 'cuisine': return meal.cuisine || 'Other';
+    case 'price':   return TIERS[tierOf(meal) - 1].glyph + '  ' + TIERS[tierOf(meal) - 1].band;
+    case 'meat': {
+      var m = mealMeats(meal);
+      if (!m.length) return 'Meatless';
+      return ((idx && idx.packs[m[0]]) || { name: m[0] }).name;
+    }
+    case 'effort':  return EFFORT_LABEL[meal.effort] || 'Other';
+    case 'rating':  return ratingOf(meal) ? ratingOf(meal) + ' stars' : 'Not rated yet';
+    default:        return null;
+  }
+}
+
 function deckMatches() {
   var q = $('#bankSearch').value.trim().toLowerCase();
-  var list = deckPool().sort(function (a, b) { return a.name.localeCompare(b.name); });
+  var grouped = deckSetting('group') !== 'none';
+  var list = deckPool().filter(deckFilterFn).sort(function (a, b) {
+    if (grouped) {
+      var ka = deckGroupKey(a), kb = deckGroupKey(b);
+      if (ka !== kb) return ka < kb ? -1 : 1;
+    }
+    return deckSortFn(a, b);
+  });
   if (!q) return list;
   /* Costco meals carry a type and a cuisine where week meals carry chips
      and a notable list, so search whichever the meal actually has. */
@@ -789,7 +883,8 @@ function renderBank() {
 
   var total = deckPool().length;
   $('#bankCount').textContent = total + (isCostco() ? ' Costco meals' : ' meals in the deck') +
-    (list.length !== total ? ' · ' + list.length + ' matching' : '');
+    (list.length !== total ? ' · ' + list.length + ' showing' : '');
+  syncDeckControls();
 
   /* [data-deck], not .seg-btn: the mode toggle shares that class, and the
      broader selector was stripping its highlight on every deck re-render. */
@@ -810,8 +905,37 @@ function renderBank() {
     return;
   }
 
+  /* Grouped, the deck reads as a menu rather than an inventory. The
+     headings are drawn in source order of the sorted list, so the sort
+     still decides what comes first inside each group and which group
+     leads. */
+  var seen = null;
   list.forEach(function (meal) {
+    var g = deckGroupOf(meal);
+    if (g !== null && g !== seen) {
+      seen = g;
+      var head = document.createElement('div');
+      head.className = 'deck-head';
+      head.textContent = g;
+      wrap.appendChild(head);
+    }
     wrap.appendChild(cards ? deckCard(meal) : deckRow(meal));
+  });
+}
+
+function syncDeckControls() {
+  var opts = deckOpts();
+  [['Group', 'group'], ['Sort', 'sort'], ['Filter', 'filter']].forEach(function (d) {
+    var el = $('#deck' + d[0]);
+    var want = deckSetting(d[1]);
+    var sig = opts[d[1]].map(function (o) { return o[0]; }).join(',');
+    if (el.getAttribute('data-sig') !== sig) {
+      el.setAttribute('data-sig', sig);
+      el.innerHTML = opts[d[1]].map(function (o) {
+        return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>';
+      }).join('');
+    }
+    el.value = want;
   });
 }
 
@@ -823,10 +947,12 @@ function costcoDeckRow(meal) {
   row.type = 'button';
   row.className = 'bank-row';
   var rating = ratingOf(meal);
+  /* Under a "CURRY" heading, every row saying CURRY is noise. */
+  var showType = deckSetting('group') !== 'type';
   row.innerHTML =
     '<span class="bank-dot" style="background:' + healthColor(meal.health) + '"></span>' +
     '<span class="bank-main">' +
-      '<span class="bank-type">' + esc(meal.type || meal.cuisine || '') + '</span>' +
+      (showType ? '<span class="bank-type">' + esc(meal.type || meal.cuisine || '') + '</span>' : '') +
       '<span class="bank-name">' + esc(meal.name) + '</span>' +
       '<span class="bank-meta">' + esc(meal.cuisine || '') +
         (meal.prepMinutes ? ' · ' + meal.prepMinutes + ' min' : '') +
@@ -905,7 +1031,8 @@ function buildList() {
 }
 
 function renderList() {
-  if (isCostco()) return renderCostcoList();
+  if (isCostco()) { renderCostcoList(); renderShopTray(); return; }
+  $('#shopTray').hidden = true;
   var items = buildList();
   var wrap = $('#shopList');
   wrap.innerHTML = '';
@@ -1031,9 +1158,10 @@ function renderCostcoList() {
   rows.forEach(function (r) {
     if (r.have) already += r.price || 0; else toBuy += r.price || 0;
   });
-  $('#listSub').textContent = open + ' of ' + rows.length + ' still to grab · $' +
-    Math.round(toBuy) + ' to pay' +
-    (already ? ' · $' + Math.round(already) + ' already in your kitchen' : '');
+  /* The counting is the tray's job now, so the subtitle says what the
+     list is instead of repeating it. */
+  $('#listSub').textContent = 'Everything these ' + handMeals().length +
+    ' meals need, grouped the way you walk the warehouse.';
 
   function section(title, sub) {
     var h = document.createElement('div');
@@ -1082,6 +1210,7 @@ function renderCostcoList() {
       if (e.target.checked) cHave[k] = true; else delete cHave[k];
       saveHave();
       renderCostcoList();
+      renderShopTray();
       renderTrip();
     });
 
@@ -1091,6 +1220,7 @@ function renderCostcoList() {
         if (next === r.calcQty) delete cQty[k]; else cQty[k] = next;
         saveQty();
         renderCostcoList();
+        renderShopTray();
         renderTrip();
       });
     });
@@ -1117,6 +1247,80 @@ function renderCostcoList() {
             qty: cQty[k] != null ? cQty[k] : 1, calcQty: 1, unit: 0, price: 0 });
     });
   }
+}
+
+/* The run's own summary, pinned the way the deal screen's is: in a
+   warehouse you want what is left and what it comes to without scrolling
+   back to a heading. Opened, it breaks the trip down by section, which
+   is the order you actually walk it. */
+function renderShopTray() {
+  var tray = $('#shopTray');
+  if (!isCostco()) { tray.hidden = true; return; }
+
+  var gl = costcoListData();
+  if (!gl) { tray.hidden = true; return; }
+  tray.hidden = false;
+
+  var rows = gl.costco.concat(gl.enhancements);
+  var left = 0, toBuy = 0, already = 0;
+  rows.forEach(function (r) {
+    if (r.have) { already += r.price || 0; return; }
+    left++;
+    toBuy += r.price || 0;
+  });
+
+  $('#trayLeft').textContent = left;
+  $('#trayOf').textContent = 'of ' + rows.length + ' item' + (rows.length === 1 ? '' : 's');
+  $('#trayCost').textContent = '~$' + Math.round(toBuy);
+  $('#trayNote').textContent = already
+    ? 'estimated · $' + Math.round(already) + ' on hand'
+    : 'estimated';
+
+  if (tray.classList.contains('is-open')) renderTrayPanel();
+}
+
+function renderTrayPanel() {
+  var panel = $('#trayPanel');
+  var gl = costcoListData();
+  if (!gl) { panel.innerHTML = ''; return; }
+
+  var zones = {};
+  gl.costco.forEach(function (r) {
+    var z = r.zone.slice(2);
+    var g = zones[z] = zones[z] || { n: 0, left: 0, cost: 0 };
+    g.n++;
+    if (!r.have) { g.left++; g.cost += r.price || 0; }
+  });
+  if (gl.enhancements.length) {
+    var g = zones['Worth a detour'] = { n: 0, left: 0, cost: 0 };
+    gl.enhancements.forEach(function (r) {
+      g.n++;
+      if (!r.have) { g.left++; g.cost += r.price || 0; }
+    });
+  }
+
+  panel.innerHTML = '<div class="an-grid">' +
+    Object.keys(zones).map(function (z) {
+      var g = zones[z];
+      return '<div class="an-row">' +
+        '<span class="an-k">' + esc(z) + '</span>' +
+        '<span class="an-v">' + (g.cost ? '~$' + g.cost.toFixed(2) : 'nothing to buy') +
+          '<em>' + (g.left ? g.left + ' of ' + g.n + ' still to grab'
+                           : 'all ' + g.n + ' already in your kitchen') + '</em>' +
+        '</span>' +
+      '</div>';
+    }).join('') + '</div>' +
+    '<p class="an-foot">Prices are prorated from Costco pack prices and vary by ' +
+      'warehouse, so this is an estimate, not a receipt.</p>';
+}
+
+function toggleTray(force) {
+  var tray = $('#shopTray');
+  var open = force != null ? force : !tray.classList.contains('is-open');
+  if (open) renderTrayPanel();
+  tray.classList.toggle('is-open', open);
+  $('#trayPanel').hidden = !open;
+  $('#trayToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function copyCostcoList() {
@@ -1410,7 +1614,7 @@ function applyMode() {
     b.classList.toggle('is-on', (b.getAttribute('data-mode') === 'costco') === on);
   });
   document.body.classList.toggle('is-costco', on);
-  $('#listTitle').textContent = on ? 'The run' : 'Shopping list';
+  $('#listTitle').textContent = on ? 'Your Shopping Trip' : 'Shopping list';
   $('#modeMark').hidden = !on;
 }
 
@@ -1502,6 +1706,7 @@ function init() {
   $('#cRulesOpen').addEventListener('click', function () { openSheet($('#costcoSheet')); });
 
   $('#tripToggle').addEventListener('click', function () { toggleTripPanel(); });
+  $('#trayToggle').addEventListener('click', function () { toggleTray(); });
 
   $('#mealDone').addEventListener('click', closeSheets);
   $('#mealSwap').addEventListener('click', function () {
@@ -1537,6 +1742,15 @@ function init() {
   });
 
   $('#bankSearch').addEventListener('input', renderBank);
+
+  [['#deckGroup', 'deckGroup'], ['#deckSort', 'deckSort'], ['#deckFilter', 'deckFilter']]
+    .forEach(function (d) {
+      $(d[0]).addEventListener('change', function (e) {
+        state.settings[d[1]] = e.target.value;
+        save();
+        renderBank();
+      });
+    });
   $('#addBtn').addEventListener('click', function () { openEditor(null); });
 
   $$('[data-deck]').forEach(function (b) {
@@ -2302,10 +2516,12 @@ function renderTripPanel() {
 
   var tiers = [0, 0, 0];
   meals.forEach(function (m) { tiers[tierOf(m) - 1]++; });
-  /* "1$ 4$$" read as a price, not a tally, so the multiplier is explicit. */
-  var tierStr = tiers.map(function (n, i) {
-    return n ? TIERS[i].glyph + '<span class="an-x">&times;' + n + '</span>' : null;
-  }).filter(Boolean).join(' ');
+  /* Glyph tallies read as prices, not counts: "$x2 $$x2 $$$x1" is a
+     puzzle. The figure people want is what a meal costs on average, and
+     the spread belongs underneath it in words. */
+  var spread = tiers.map(function (n, i) {
+    return n ? n + ' ' + ['under $15', 'at $15-20', 'over $20'][i] : null;
+  }).filter(Boolean).join(' · ');
 
   var prep = Math.round(avg(function (m) { return m.prepMinutes || 0; }));
   var freezes = meals.filter(function (m) { return m.freezes === 'yes'; }).length;
@@ -2324,8 +2540,9 @@ function renderTripPanel() {
       stat('Effort', prep + ' min', 'average over ' + meals.length + ' meals') +
       stat('Health', Math.round(avg(function (m) { return m.health; })) + '/100',
            dialLabel(avg(function (m) { return m.indulgence; }) / 5 * 100) + ' on the dial') +
-      stat('Price point', tierStr || '&mdash;', '~$' +
-           (Math.round(avg(function (m) { return m.price; }) * 100) / 100).toFixed(2) + ' a meal') +
+      stat('Price point',
+           '~$' + (Math.round(avg(function (m) { return m.price; }) * 100) / 100).toFixed(2) +
+           ' <span class="an-x">a meal</span>', spread) +
       stat('Sharing', shared + ' of ' + packIds.length,
            'ingredients used by more than one meal') +
       stat('The money', '~$' + t.register,
