@@ -939,7 +939,7 @@ body.is-costco .trip {
   /* opaque, not translucent: cards scrolling underneath a blurred panel
      read as a rendering fault rather than depth */
   background: var(--surface);
-  padding: 9px 16px 10px;
+  padding: 17px 16px 10px;
   border-top: 1px solid var(--line);
   box-shadow: 0 -8px 20px rgba(0, 0, 0, .18);
 }
@@ -1275,3 +1275,106 @@ body.is-costco .mode-seg .seg-btn.is-on {
 /* a quantity you set by hand, rather than the one the arithmetic produced */
 .qty-n.is-set { color: var(--gold); }
 .shop-item.is-have .qty { opacity: .4; }
+
+/* ================================================================
+   The summary card, opened out
+   ================================================================ */
+
+.trip { position: relative; }
+
+/* The collapsed summary is itself the button. An overlay pinned across
+   the card could not work: once the panel opened it sat on top of the
+   overlay, and the card could no longer be closed. */
+.trip-toggle {
+  display: block; width: 100%;
+  background: none; border: 0; padding: 0;
+  text-align: left; color: inherit; font: inherit;
+  border-radius: var(--r-sm);
+}
+.trip-toggle:active { background: rgba(127, 127, 127, .07); }
+.trip-top { display: flex; }
+.trip-left { display: -webkit-box; }
+
+/* Centred at the top edge, where it reads as a pull-up handle and does
+   not collide with the right-hand figure, which it did on the right. */
+.trip-chev {
+  position: absolute;
+  top: 1px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px; line-height: 1;
+  color: var(--ink-faint);
+  transition: transform .18s ease;
+}
+.trip.is-open .trip-chev { transform: translateX(-50%) rotate(180deg); }
+
+/* Opened, it stops being a strip and becomes a panel, so it scrolls
+   rather than growing past the top of the screen on a short phone. */
+.trip.is-open {
+  max-height: min(72dvh, 560px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.trip.is-open .trip-left {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.trip-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.an-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.an-row:last-child { border-bottom: 0; }
+.an-k {
+  flex: 0 0 auto;
+  font-family: var(--cond);
+  font-size: 12.5px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--data);
+}
+.an-v {
+  flex: 1 1 auto;
+  text-align: right;
+  font-size: .92rem; font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.an-x { font-size: .78em; color: var(--ink-faint); margin-left: 1px; }
+.an-v em {
+  display: block;
+  font-style: normal;
+  font-size: .74rem; font-weight: 400;
+  color: var(--ink-faint);
+  margin-top: 1px;
+}
+
+.an-left { margin-top: 10px; }
+.an-left ul {
+  list-style: none;
+  margin: 5px 0 0; padding: 0;
+  font-size: .82rem; color: var(--ink-dim);
+}
+.an-left li { padding: 3px 0; }
+
+.an-foot {
+  margin: 10px 0 0;
+  font-size: .72rem; line-height: 1.45;
+  color: var(--ink-faint);
+}
+
+/* the note under a stepper in the settings sheet */
+.rule-note {
+  margin: 8px 0 0;
+  font-size: .76rem; line-height: 1.45;
+  color: var(--ink-faint);
+}

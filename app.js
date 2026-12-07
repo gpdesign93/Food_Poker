@@ -88,7 +88,7 @@ var DEFAULT_SETTINGS = {
   /* Costco haul: five cards at two nights each covers ten of
      fourteen, and the target is a cold-start register figure — it falls
      a long way once the staples are ticked as already in the kitchen. */
-  mode: 'week', price: 45, efficiency: 50, tripTarget: 160
+  mode: 'week', meats: 3, price: 45, efficiency: 50, tripTarget: 160
 };
 
 var pantry = {};
@@ -411,7 +411,8 @@ function rerollSlot(slot, slotEl) {
     /* Weighed against the rest of the hand, so a swap can ride along on
        packs the other cards already buy. */
     o.soFar = handMeals(slot);
-    pick = pickWeighted(costcoMeals(), used, o, costcoWeight);
+    setMeatState(o);
+    pick = pickWeighted(withinBudget(used, o), used, o, costcoWeight);
   } else {
     var opts = dealOpts();
     pick = slot.isDate ? drawDateNight(used, opts)
@@ -1377,17 +1378,8 @@ function resetDeck() {
 function syncControls() {
   var s = state.settings;
   $('#cCount').textContent = s.count;
-  $('#cCountVal').textContent = s.count;
-  $('#cEffort').value = s.adventure;
-  $('#cIndulgence').value = s.indulgence;
-  $('#cPrice').value = s.price;
-  $('#cEfficiency').value = s.efficiency;
-  $('#cTarget').value = s.tripTarget;
-  $('#cEffortVal').textContent = vibeLabel(s.adventure);
-  $('#cIndulgenceVal').textContent = dialLabel(s.indulgence);
-  $('#cPriceVal').textContent = priceLabel(s.price);
-  $('#cEfficiencyVal').textContent = shopLabel(s.efficiency);
-  $('#cTargetVal').textContent = '$' + s.tripTarget;
+  $('#cMeats').textContent = s.meats;
+  $('#cMeatsVal').textContent = s.meats;
   $('#countInput').textContent = s.count;
   $('#adventure').value = s.adventure;
   $('#indulgence').value = s.indulgence;
@@ -1509,6 +1501,8 @@ function init() {
 
   $('#cRulesOpen').addEventListener('click', function () { openSheet($('#costcoSheet')); });
 
+  $('#tripToggle').addEventListener('click', function () { toggleTripPanel(); });
+
   $('#mealDone').addEventListener('click', closeSheets);
   $('#mealSwap').addEventListener('click', function () {
     if (!sheetMeal || !sheetMeal.card) return;
@@ -1525,31 +1519,21 @@ function init() {
       var next = state.settings.count + (+btn.getAttribute('data-cstep'));
       state.settings.count = Math.max(1, Math.min(7, next));
       $('#cCount').textContent = state.settings.count;
-      $('#cCountVal').textContent = state.settings.count;
       save();
       cRulesText();
       cHint();
     });
   });
 
-  [['#cEffort', 'adventure', vibeLabel, '#cEffortVal'],
-   ['#cIndulgence', 'indulgence', dialLabel, '#cIndulgenceVal'],
-   ['#cPrice', 'price', priceLabel, '#cPriceVal'],
-   ['#cEfficiency', 'efficiency', shopLabel, '#cEfficiencyVal']].forEach(function (d) {
-    $(d[0]).addEventListener('input', function (e) {
-      state.settings[d[1]] = +e.target.value;
-      $(d[3]).textContent = d[2](+e.target.value);
+  $$('.step[data-mstep]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = state.settings.meats + (+btn.getAttribute('data-mstep'));
+      state.settings.meats = Math.max(1, Math.min(8, next));
+      $('#cMeats').textContent = state.settings.meats;
+      $('#cMeatsVal').textContent = state.settings.meats;
       save();
       cRulesText();
     });
-  });
-
-  $('#cTarget').addEventListener('input', function (e) {
-    state.settings.tripTarget = +e.target.value;
-    $('#cTargetVal').textContent = '$' + state.settings.tripTarget;
-    save();
-    cRulesText();
-    renderTrip();
   });
 
   $('#bankSearch').addEventListener('input', renderBank);
@@ -1679,6 +1663,25 @@ function handMeals(except) {
 /* Families, not pack ids. Pork loin, pork tenderloin and loin chops are
    three packs but one meat, and a hand of all three reads as three pork
    dinners however the data files them. */
+/* The twelve packs that carry the cost. Beans, lentils, eggs and cheese
+   are protein too, but they are a dollar or two a meal; these run $5 to
+   $30 a pack and are what a haul is really deciding between. */
+var MEAT_PACK = /chicken|beef|turkey|pork|bacon|sausage|salmon|shrimp|tuna/;
+
+function mealMeats(meal) {
+  var seen = {}, out = [];
+  (meal.uses || []).forEach(function (u) {
+    if (MEAT_PACK.test(u.pack) && !seen[u.pack]) { seen[u.pack] = 1; out.push(u.pack); }
+  });
+  return out;
+}
+
+function handMeats(meals) {
+  var seen = {};
+  meals.forEach(function (m) { mealMeats(m).forEach(function (p) { seen[p] = 1; }); });
+  return Object.keys(seen);
+}
+
 var PROTEIN_FAMILY = [
   [/pork|sausage/,                  'pork'],
   [/chicken/,                       'chicken'],
@@ -1701,12 +1704,36 @@ function mainProtein(meal) {
 }
 
 function costcoOpts(idx) {
-  var s = state.settings;
   return {
-    adventure: s.adventure, indulgence: s.indulgence, price: s.price,
-    efficiency: s.efficiency, tripTarget: s.tripTarget,
+    meatBudget: state.settings.meats,
+    count: state.settings.count,
+    meatSet: {}, meatCount: 0,
     history: state.history, idx: idx, soFar: []
   };
+}
+
+/* The cards that still fit the meat budget. A weighting penalty left it
+   soft, and about one hand in sixteen at a budget of one came back with
+   two meats anyway - a number you set should hold. Filtering makes it
+   exact, and falling back to the whole deck keeps a tight budget from
+   dealing nothing when it cannot be satisfied. */
+function withinBudget(used, o) {
+  var all = costcoMeals();
+  var fits = all.filter(function (m) {
+    if (used.has(m.id)) return false;
+    var fresh = 0;
+    mealMeats(m).forEach(function (p) { if (!o.meatSet[p]) fresh++; });
+    return o.meatCount + fresh <= o.meatBudget;
+  });
+  return fits.length ? fits : all;
+}
+
+/* Recomputed before each draw, because what counts as a free meat depends
+   on what the hand has already bought. */
+function setMeatState(o) {
+  o.meatSet = {};
+  handMeats(o.soFar).forEach(function (p) { o.meatSet[p] = 1; });
+  o.meatCount = Object.keys(o.meatSet).length;
 }
 
 /* The odds, card by card.
@@ -1727,29 +1754,27 @@ function costcoOpts(idx) {
    The cuisine guard exists because chasing overlap alone deals three beef
    dinners in a row — two of a cuisine is a coincidence, three is a rut. */
 function costcoWeight(meal, o) {
-  var targetEffort = 1 + (o.adventure / 100) * 4;
-  var d = meal.effort - targetEffort;
-  var w = Math.exp(-(d * d) / (2 * 1.35 * 1.35));
+  var w = 1;
 
-  var ceiling = 1 + (o.indulgence / 100) * 4;
-  var over = meal.indulgence - (ceiling + 0.6);
-  if (over > 0) w *= Math.exp(-(over * over) * 2.2);
+  /* The meat budget is the whole shape of the haul. A card that needs a
+     meat you have not bought yet spends one; a card that rides along on
+     a pack already in the trolley is nearly free, and is preferred once
+     the budget is tight. The over-budget case is a heavy penalty rather
+     than a filter, so a short deck can still fill the hand instead of
+     dealing nothing. */
+  var fresh = 0;
+  mealMeats(meal).forEach(function (p) { if (!o.meatSet[p]) fresh++; });
+  if (o.meatCount + fresh > o.meatBudget) w *= 0.004;
+  else if (fresh === 0 && o.soFar.length) w *= 2.2;
 
-  if (!o.tierPicked) {
-    var targetPrice = 8 + (o.price / 100) * 20;
-    var dp = (meal.price - targetPrice) / 6.5;
-    w *= Math.exp(-(dp * dp) / 2);
-  }
-
+  /* The rest of the trolley still wants to overlap - it is most of why a
+     haul is cheaper than five separate dinners - but at a fixed, modest
+     weight now that the dial is gone. */
   if (o.soFar.length) {
-    var share = CostcoEngine.overlapShare(meal, o.soFar, o.idx);
-    w *= 1 + share * (o.efficiency / 100) * 5;
+    w *= 1 + CostcoEngine.overlapShare(meal, o.soFar, o.idx) * 1.5;
 
-    /* Two of a thing is a coincidence, three is a rut. Cuisine catches
-       the obvious case; the main protein catches the one the efficiency
-       dial actively causes, because sharing one 6 lb bag of thighs is
-       exactly what it is rewarding. Allowing two keeps that payoff and
-       still stops beef five nights running. */
+    /* Two of a thing is a coincidence, three is a rut. Cuisine catches the
+       obvious case; the protein family catches the one sharing causes. */
     var sameCuisine = 0, sameProtein = 0;
     var mine = mainProtein(meal);
     o.soFar.forEach(function (m) {
@@ -1757,17 +1782,15 @@ function costcoWeight(meal, o) {
       if (mine && mainProtein(m) === mine) sameProtein++;
     });
     if (sameCuisine >= 2) w *= 0.3;
-    if (sameProtein >= 2) w *= 0.22;
 
-    var spent = CostcoEngine.tripCost(o.soFar, o.idx, state.cTicked).total;
-    var room  = o.tripTarget - spent;
-    if (room <= 0) {
-      w *= 0.12;
-    } else {
-      var adds = CostcoEngine.marginalCost(o.soFar.concat([meal]), meal,
-                                           o.idx, state.cTicked);
-      if (adds > room) w *= Math.max(0.08, room / adds);
-    }
+    /* The protein guard has to yield to the meat budget, or the two pull
+       against each other: asking for one meat across five meals makes
+       repeating that protein the whole point, and a flat "never three of
+       a protein" starved the compliant pool until over-budget cards won
+       anyway. The budget says how much repetition is required; the guard
+       only polices what is above it. */
+    var allowed = Math.max(2, Math.ceil(o.count / o.meatBudget));
+    if (sameProtein >= allowed) w *= 0.22;
   }
 
   var seen = o.history.indexOf(meal.id);
@@ -1792,7 +1815,8 @@ function dealCostco() {
   while (out.length < s.count && guard++ < 200) {
     o.soFar = out.map(function (x) { return mealById(x.mealId); })
                  .filter(function (m) { return !!m && m.costco; });
-    var pick = pickWeighted(costcoMeals(), used, o, costcoWeight);
+    setMeatState(o);
+    var pick = pickWeighted(withinBudget(used, o), used, o, costcoWeight);
     if (!pick) break;
     used.add(pick.id);
     out.push({ mealId: pick.id, locked: false, isDate: false });
@@ -1801,6 +1825,7 @@ function dealCostco() {
   state.cHand = out;
   remember(out);
   save();
+  toggleTripPanel(false);
   renderHand(true);
   renderList();
   renderTrip();
@@ -2099,7 +2124,10 @@ function retierSlot(slot, slotEl, tier) {
 
   var o = costcoOpts(idx);
   o.soFar = handMeals(slot);
-  o.tierPicked = true;
+  setMeatState(o);
+  /* A price band chosen by hand outranks the meat budget: you asked for
+     this card to be dear or cheap, so it is allowed to buy a meat. */
+  o.meatBudget = Math.max(o.meatBudget, o.meatCount + 1);
 
   var pool = costcoMeals().filter(function (m) { return tierOf(m) === tier; });
   var pick = pickWeighted(pool, used, o, costcoWeight);
@@ -2235,19 +2263,110 @@ function renderTrip() {
   if (t.extras) lead += ' <span class="trip-more">· ' + t.extras + ' extra' +
                         (t.extras === 1 ? '' : 's') + '</span>';
   $('#tripLeft').innerHTML = lead;
+
+  if (bar.classList.contains('is-open')) renderTripPanel();
+}
+
+/* What the dials used to set, measured instead. Effort, healthiness,
+   price point and sharing are properties of the hand you were dealt, so
+   they are worth reading after the deal rather than guessing at before
+   it. Opens out of the summary card, which is already the place you look
+   to see how the haul is going. */
+function renderTripPanel() {
+  var panel = $('#tripPanel');
+  var t = tripSplit();
+  var idx = costcoIndex();
+  var meals = handMeals();
+  if (!t || !meals.length || !idx) { panel.innerHTML = ''; return; }
+
+  function avg(f) { return meals.reduce(function (s, m) { return s + f(m); }, 0) / meals.length; }
+
+  var meats = handMeats(meals).map(function (p) {
+    return (idx.packs[p] || { name: p }).name;
+  }).sort();
+
+  /* How much of the trolley is pulling double duty: the packs more than
+     one meal in this hand draws on. It is the reason a haul beats five
+     separate dinners, and it was never visible before. */
+  var useCount = {};
+  meals.forEach(function (m) {
+    var seen = {};
+    (m.uses || []).forEach(function (u) {
+      if (seen[u.pack]) return;
+      seen[u.pack] = 1;
+      useCount[u.pack] = (useCount[u.pack] || 0) + 1;
+    });
+  });
+  var packIds = Object.keys(useCount);
+  var shared = packIds.filter(function (p) { return useCount[p] > 1; }).length;
+
+  var tiers = [0, 0, 0];
+  meals.forEach(function (m) { tiers[tierOf(m) - 1]++; });
+  /* "1$ 4$$" read as a price, not a tally, so the multiplier is explicit. */
+  var tierStr = tiers.map(function (n, i) {
+    return n ? TIERS[i].glyph + '<span class="an-x">&times;' + n + '</span>' : null;
+  }).filter(Boolean).join(' ');
+
+  var prep = Math.round(avg(function (m) { return m.prepMinutes || 0; }));
+  var freezes = meals.filter(function (m) { return m.freezes === 'yes'; }).length;
+
+  function stat(label, value, note) {
+    return '<div class="an-row">' +
+      '<span class="an-k">' + esc(label) + '</span>' +
+      '<span class="an-v">' + value + (note ? '<em>' + esc(note) + '</em>' : '') + '</span>' +
+    '</div>';
+  }
+
+  panel.innerHTML =
+    '<div class="an-grid">' +
+      stat('Meats', meats.length + ' of ' + state.settings.meats,
+           meats.join(', ') || 'none - every meal here is meatless') +
+      stat('Effort', prep + ' min', 'average over ' + meals.length + ' meals') +
+      stat('Health', Math.round(avg(function (m) { return m.health; })) + '/100',
+           dialLabel(avg(function (m) { return m.indulgence; }) / 5 * 100) + ' on the dial') +
+      stat('Price point', tierStr || '&mdash;', '~$' +
+           (Math.round(avg(function (m) { return m.price; }) * 100) / 100).toFixed(2) + ' a meal') +
+      stat('Sharing', shared + ' of ' + packIds.length,
+           'ingredients used by more than one meal') +
+      stat('The money', '~$' + t.register,
+           '$' + t.eats + ' is food these meals use, $' + t.stays +
+           ' stays in the freezer and pantry') +
+      stat('Freezes well', freezes + ' of ' + meals.length,
+           freezes ? 'cook once, eat later' : 'nothing here banks a second dinner') +
+    '</div>' +
+    (t.notes.length
+      ? '<div class="an-left"><span class="an-k">Leaves behind</span><ul>' +
+          t.notes.map(function (n) {
+            return '<li>' + esc(n.name) + ' &mdash; ' + esc(n.note) + '</li>';
+          }).join('') + '</ul></div>'
+      : '') +
+    '<p class="an-foot">Prices are prorated from Costco pack prices and vary by ' +
+      'warehouse, so every figure here is an estimate.</p>';
+}
+
+function toggleTripPanel(force) {
+  var bar = $('#tripBar');
+  var open = force != null ? force : bar.classList.contains('is-open') === false;
+  if (open) renderTripPanel();
+  bar.classList.toggle('is-open', open);
+  $('#tripPanel').hidden = !open;
+  $('#tripToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('#tripToggle').setAttribute('aria-label',
+    open ? 'Hide haul analytics' : 'Show haul analytics');
 }
 
 function cHint(msg) {
   var s = state.settings;
-  $('#cDealHint').textContent = msg || (s.count + ' cards, ' +
-    (s.count * 2) + ' of 14 nights · tap a card for the detail');
+  $('#cDealHint').textContent = msg || (s.count + ' meals, ' + s.meats +
+    (s.meats === 1 ? ' meat' : ' meats') + ' · tap a card for the detail');
 }
 
 function cRulesText() {
   var s = state.settings;
-  $('#cRulesVal').textContent = (s.count * 2) + ' of 14 nights';
-  $('#cRulesSummary').textContent = s.count + ' cards · ' +
-    priceLabel(s.price).toLowerCase() + ' · $' + s.tripTarget + ' trip';
+  $('#cRulesVal').textContent = (s.count * 2) + ' of 14 dinners';
+  $('#cRulesSummary').textContent = s.count + ' meals · ' + s.meats +
+    (s.meats === 1 ? ' meat' : ' meats');
+  $('#cCountVal').textContent = s.count + ' · ' + (s.count * 2) + ' dinners';
 }
 
 function priceLabel(v) {

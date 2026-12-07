@@ -20,7 +20,7 @@
 
 <header class="topbar">
   <h1 class="wordmark"><span class="pip">&#9824;</span>Food Poker</h1>
-  <span class="mode-mark" id="modeMark" hidden><span class="costco-word">Costco</span> haul</span>
+  <span class="mode-mark" id="modeMark" hidden><span class="costco-word">Costco</span> Haul</span>
   <button class="ghost-btn" id="menuBtn" aria-label="Data options">&#8942;</button>
 </header>
 
@@ -28,14 +28,14 @@
 <main id="view-deal" class="view is-active">
 
   <div class="seg mode-seg" role="group" aria-label="Planning mode">
-    <button type="button" class="seg-btn is-on" data-mode="week">Week</button>
-    <button type="button" class="seg-btn" data-mode="costco">Costco haul</button>
+    <button type="button" class="seg-btn is-on" data-mode="week">Standard</button>
+    <button type="button" class="seg-btn" data-mode="costco">Costco Haul</button>
   </div>
 
   <section class="table costco-only" id="costcoTable" hidden aria-label="Haul settings">
     <div class="rule rule--pantry">
       <div class="rule-head">
-        <label id="cRulesLabel">The haul</label>
+        <label id="cRulesLabel">The Haul</label>
         <span class="rule-val" id="cRulesVal">10 of 14 nights</span>
       </div>
       <button type="button" class="pantry-open" id="cRulesOpen" aria-labelledby="cRulesLabel">
@@ -50,17 +50,22 @@
   </section>
 
   <section class="trip" id="tripBar" hidden>
-    <div class="trip-top">
-      <span class="trip-stat">
-        <span class="trip-fig"><b id="tripMeals">0</b> meals</span>
-        <span class="trip-sub" id="tripDinners">0 dinners</span>
+    <button type="button" class="trip-toggle" id="tripToggle" aria-expanded="false"
+            aria-controls="tripPanel" aria-label="Show haul analytics">
+      <span class="trip-chev" id="tripChev" aria-hidden="true">&#8963;</span>
+      <span class="trip-top">
+        <span class="trip-stat">
+          <span class="trip-fig"><b id="tripMeals">0</b> meals</span>
+          <span class="trip-sub" id="tripDinners">0 dinners</span>
+        </span>
+        <span class="trip-stat is-right">
+          <span class="trip-fig"><b id="tripItems">0</b> ingredients</span>
+          <span class="trip-sub" id="tripCost">&mdash;</span>
+        </span>
       </span>
-      <span class="trip-stat is-right">
-        <span class="trip-fig"><b id="tripItems">0</b> ingredients</span>
-        <span class="trip-sub" id="tripCost">&mdash;</span>
-      </span>
-    </div>
-    <p class="trip-left" id="tripLeft"></p>
+      <span class="trip-left" id="tripLeft"></span>
+    </button>
+    <div class="trip-panel" id="tripPanel" hidden></div>
   </section>
 
   <section class="table week-only" aria-label="Deal settings">
@@ -193,42 +198,28 @@
 <section class="sheet tall" id="costcoSheet" hidden aria-modal="true" role="dialog" aria-label="Haul settings">
   <div class="sheet-grip"></div>
   <div class="sheet-top">
-    <h3 class="sheet-title">The haul</h3>
+    <h3 class="sheet-title">The Haul</h3>
     <p class="sheet-note">Five cards at two nights each covers ten of fourteen. The rest is weekends and whatever turns up.</p>
   </div>
   <div class="sheet-body">
     <div class="rule">
-      <div class="rule-head"><label for="cCount">Cards</label><span class="rule-val" id="cCountVal">5</span></div>
+      <div class="rule-head"><label for="cCount">Meals</label><span class="rule-val" id="cCountVal">5 &middot; 10 dinners</span></div>
       <div class="stepper">
-        <button type="button" class="step" data-cstep="-1" aria-label="One fewer card">&minus;</button>
+        <button type="button" class="step" data-cstep="-1" aria-label="One fewer meal">&minus;</button>
         <output id="cCount" class="step-val">5</output>
-        <button type="button" class="step" data-cstep="1" aria-label="One more card">+</button>
+        <button type="button" class="step" data-cstep="1" aria-label="One more meal">+</button>
       </div>
     </div>
     <div class="rule">
-      <div class="rule-head"><label for="cEffort">Effort</label><span class="rule-val" id="cEffortVal">Balanced</span></div>
-      <input type="range" id="cEffort" min="0" max="100" value="35" step="1">
-      <div class="ends"><span>Quick</span><span>Worth the work</span></div>
-    </div>
-    <div class="rule">
-      <div class="rule-head"><label for="cIndulgence">Dial</label><span class="rule-val" id="cIndulgenceVal">Mostly good</span></div>
-      <input type="range" id="cIndulgence" min="0" max="100" value="45" step="1">
-      <div class="ends"><span>Healthy</span><span>Indulgent</span></div>
-    </div>
-    <div class="rule">
-      <div class="rule-head"><label for="cPrice">Price point</label><span class="rule-val" id="cPriceVal">Middle</span></div>
-      <input type="range" id="cPrice" min="0" max="100" value="45" step="1">
-      <div class="ends"><span>Cheap</span><span>Splurge</span></div>
-    </div>
-    <div class="rule">
-      <div class="rule-head"><label for="cEfficiency">Shopping</label><span class="rule-val" id="cEfficiencyVal">Balanced</span></div>
-      <input type="range" id="cEfficiency" min="0" max="100" value="50" step="1">
-      <div class="ends"><span>Variety</span><span>Share ingredients</span></div>
-    </div>
-    <div class="rule">
-      <div class="rule-head"><label for="cTarget">Trip target</label><span class="rule-val" id="cTargetVal">$90</span></div>
-      <input type="range" id="cTarget" min="40" max="160" value="90" step="5">
-      <div class="ends"><span>$40</span><span>$160</span></div>
+      <div class="rule-head"><label for="cMeats">Meats</label><span class="rule-val" id="cMeatsVal">3</span></div>
+      <div class="stepper">
+        <button type="button" class="step" data-mstep="-1" aria-label="One fewer meat">&minus;</button>
+        <output id="cMeats" class="step-val">3</output>
+        <button type="button" class="step" data-mstep="1" aria-label="One more meat">+</button>
+      </div>
+      <p class="rule-note">Meat is the dearest thing in the trolley, so how many
+        different ones you buy sets most of the bill. Fewer means more meals
+        share a pack.</p>
     </div>
   </div>
   <div class="sheet-foot">
